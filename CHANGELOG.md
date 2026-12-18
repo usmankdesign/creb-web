@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.3.0 — 2026-12-18
+
+- Display serif set to Sanomat Web (licensed). Compound Arizona removed from the token stack.
+- Spec: serif numerals are proportional (Sanomat has no tnum/lnum); changing figures use fixed-width boxes.
+
 ## 0.2.0 — 2026-12-18
 
 - Design system made fully independent of the legacy Webflow system: variables renamed to the `ds/` namespace (CSS `--ds--…`), collections `DS 1 · Primitives` … `DS 5 · Effects`, classes `c- l- t- u-`.

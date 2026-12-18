@@ -1,6 +1,6 @@
 # CREB Design System — canonical specification
 
-**Version 2.0 (draft) · 18 Dec 2026 · Owner: Usman (Outcraft) · Maintainer: Claude**
+**Version 2.1 (draft) · 18 Dec 2026 · Owner: Usman (Outcraft) · Maintainer: Claude**
 
 This document is the source of truth for the redesigned compoundrealestatebonds.com. Webflow (variables, classes, components) and the code repo (`tokens/`, `src/`) implement it; when they disagree, this document wins and the implementation is fixed. Any new page, section or component starts here.
 
@@ -98,7 +98,7 @@ Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on gr
 
 | Token | Value |
 |---|---|
-| `family/display` | ⚑ `"Sanomat Web", "Compound Arizona", Georgia, serif`. The artifacts render Compound Arizona; Webflow is set to Sanomat. One must be chosen; see §11. |
+| `family/display` | `"Sanomat Web", Georgia, "Times New Roman", serif` — **Sanomat (Commercial Type), licensed Dec 2026**, Regular 400, web file `Sanomat-Regular-Web.woff2`. Replaces Compound Arizona, which the artifacts render; display sizes, leading and tracking are re-checked on the dev build against the artifacts. |
 | `family/text` | `"Compound Season Sans", system-ui, -apple-system, "Segoe UI", sans-serif` |
 
 **Weights**: `weight/regular 400` · `weight/medium 500` · `weight/semibold 600` (⚑ Season Sans Medium/SemiBold files not supplied yet; until then 500/600 render Regular. The browser is not allowed to fake bold.)
@@ -115,7 +115,7 @@ Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on gr
 | `numeral-lg` | `clamp(32px, calc(25.90px + 2.590vw), 72px)` (36 → 63.2) | 1.00 | −0.014em | Calculator result, hero rate |
 | `numeral` | `clamp(24px, calc(21.07px + 1.314vw), 44px)` (26.2 → 40) | 1.00 | −0.01em | Stats strip, KPI cards |
 
-Numerals always use `font-variant-numeric: tabular-nums lining-nums`.
+Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-numeric: tabular-nums lining-nums`. **Sanomat has no tabular or lining figure features** (it ships `case, frac, numr, dnom, ordn`), so serif numerals are proportional: static figures (stats, rates) are fine; figures that change in place (calculator result, counters) sit in a fixed-width box, right-aligned, so the layout never shifts.
 
 **Text scale (Season Sans)**
 
@@ -297,12 +297,13 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 11. Open decisions ⚑
 
-1. Display serif: Sanomat Web or Compound Arizona.
-2. Season Sans Medium / SemiBold files.
-3. Development environment and migration architecture (`docs/MIGRATION.md`).
-4. Designs for Group A pages that have no artifact (see `docs/MIGRATION.md` §3).
+1. Season Sans Medium / SemiBold files.
+2. Development environment and migration architecture (`docs/MIGRATION.md`).
+3. Designs for Group A pages that have no artifact (see `docs/MIGRATION.md` §3).
 
 ## 12. Changelog
+
+- 2.1.0 (18 Dec 2026): Sanomat Web confirmed as the display serif (licensed); serif numeral rule.
 
 - 2.0.0-draft (18 Dec 2026, later): independent namespace (`ds/` variables, `c- l- t- u-` classes), no reuse of legacy variables, classes or components.
 - 2.0.0-draft (18 Dec 2026): unified spec from Group A measurements; Season Sans; CREB Type and CREB Effects collections; action green #37845e (AA-corrected from #38855f); one section rhythm; container rule; component inventory; migration map.
