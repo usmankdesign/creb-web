@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Base — tag-level styles the Webflow API cannot set (body, headings, rich
+   text, links, focus, selection, reduced motion). Everything reads tokens.
+   Spec: docs/DESIGN-SYSTEM.md §2.3, §6.
+   Webflow classes always win over these (tag selectors, wrapped in :where).
+   ========================================================================== */
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--header--h, 124px);
+}
+
+:where(body) {
+  margin: 0;
+  background-color: var(--surface--page);
+  color: var(--text--primary);
+  font-family: var(--family--text);
+  font-size: var(--size--body);
+  line-height: var(--leading--body);
+  font-weight: var(--weight--regular);
+  letter-spacing: var(--tracking--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis-weight: none;
+}
+
+/* Season Sans tracking on every text element without its own value.
+   Zero specificity: any class that sets letter-spacing wins. */
+:where(body *) {
+  letter-spacing: var(--tracking--text);
+}
+
+/* Headings default to the display scale; classes (creb-type-*) override. */
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-family: var(--family--display);
+  font-weight: var(--weight--regular);
+  color: inherit;
+  text-wrap: balance;
+}
+:where(h1) { font-size: var(--size--display); line-height: var(--leading--display); letter-spacing: var(--tracking--display); }
+:where(h2) { font-size: var(--size--h2); line-height: var(--leading--h2); letter-spacing: var(--tracking--h2); }
+:where(h3) { font-size: var(--size--h3); line-height: var(--leading--h3); letter-spacing: var(--tracking--h3); }
+:where(h4) { font-size: var(--size--h4); line-height: var(--leading--h4); letter-spacing: var(--tracking--h4); }
+:where(h5, h6) { font-size: var(--size--h5); line-height: var(--leading--h5); letter-spacing: var(--tracking--serif-sm); }
+
+:where(p) { margin: 0; text-wrap: pretty; }
+
+:where(a) {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:where(img, svg, video) { max-width: 100%; height: auto; }
+
+/* Numerals: lining, tabular, so rates and balances never shift width. */
+:where(.creb-type-numeral, .creb-type-numeral-lg, [data-creb-num]) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Uppercase labels get the caps tracking. */
+:where(.is-caps) {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking--caps);
+}
+
+/* Rich text (blog posts, help articles, legal pages) */
+:where(.w-richtext, .creb-prose) {
+  font-size: var(--size--body);
+  line-height: var(--leading--body);
+  color: var(--text--secondary);
+}
+:where(.w-richtext, .creb-prose) > * + * { margin-top: 1em; }
+:where(.w-richtext, .creb-prose) :is(h2, h3, h4) { color: var(--text--primary); margin-top: 1.6em; }
+:where(.w-richtext, .creb-prose) :is(h2, h3, h4) + * { margin-top: 0.6em; }
+:where(.w-richtext, .creb-prose) a {
+  color: var(--text--accent);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color var(--duration--fast) ease;
+}
+:where(.w-richtext, .creb-prose) a:hover { text-decoration-color: currentColor; }
+:where(.w-richtext, .creb-prose) :is(ul, ol) { padding-left: 1.25em; }
+:where(.w-richtext, .creb-prose) li + li { margin-top: 0.4em; }
+:where(.w-richtext, .creb-prose) blockquote {
+  margin-left: 0;
+  padding-left: var(--space--20);
+  border-left: 2px solid var(--border--default);
+  font-family: var(--family--display);
+  font-size: var(--size--h4);
+  line-height: var(--leading--h4);
+  color: var(--text--primary);
+}
+:where(.w-richtext, .creb-prose) table { width: 100%; border-collapse: collapse; font-size: var(--size--body-sm); }
+:where(.w-richtext, .creb-prose) :is(th, td) { padding: var(--space--12) var(--space--8); border-bottom: 1px solid var(--border--divider); text-align: left; }
+
+/* Focus: visible ring for keyboard users only. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus--ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus--ring) 35%, transparent);
+}
+
+::selection {
+  background: var(--surface--accent-subtle);
+  color: var(--text--primary);
+}
+
+/* Skip link (first element in the Header component) */
+.creb-skip {
+  position: absolute;
+  left: var(--space--16);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space--12) var(--space--16);
+  border-radius: var(--radius--btn);
+  background: var(--action--secondary);
+  color: var(--action--on-secondary);
+  font-size: var(--size--ui);
+  text-decoration: none;
+}
+.creb-skip:focus { top: var(--space--16); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

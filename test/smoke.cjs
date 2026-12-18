@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Smoke test — runs dist/creb.min.js in a simulated browser (jsdom)
+   1. Empty page: no module may throw when its elements are missing
+   2. Full page: every module initialises and responds to basic interaction
+   Run: npm test   (after npm run build)
+   ========================================================================== */
+
+const { JSDOM, VirtualConsole } = require('jsdom');
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+
+const bundle = fs.readFileSync(path.join(__dirname, '..', 'dist', 'creb.min.js'), 'utf8');
+
+function load(html, url) {
+  const errors = [];
+  const dom = new JSDOM('<!doctype html><html><body>' + html + '</body></html>', {
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+    virtualConsole: new VirtualConsole(),
+    url: url || 'https://www.compoundrealestatebonds.com/'
+  });
+  const w = dom.window;
+  w.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
+  w.cancelAnimationFrame = clearTimeout;
+  w.matchMedia = w.matchMedia || ((q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+  w.console.error = (...args) => errors.push(args.join(' '));
+  w.fetch = () => Promise.resolve({ status: 202, ok: true, json: () => Promise.resolve({}) });
+  w.eval(bundle);
+  return { w, d: w.document, errors };
+}
+
+const FULL_PAGE = `
+  <main>
+    <section data-creb-hero>
+      <div data-creb="hero-calc">
+        <span data-creb-out="interest">+$850</span>
+        <span data-creb-out="amount">$10,000.00</span>
+        <input type="range" min="0" max="1000" step="1" value="434" data-creb-in="amount">
+        <b data-creb-out="balance">$10,850</b>
+      </div>
+    </section>
+    <div data-creb-reveal-group><div data-creb-reveal>a</div><div data-creb-reveal>b</div></div>
+    <div data-creb="faq">
+      <div class="creb-faq-item"><button class="creb-faq-trigger">Q1<span class="creb-faq-icon"></span></button><div class="creb-faq-panel"><div>A1</div></div></div>
+      <div class="creb-faq-item"><button class="creb-faq-trigger">Q2</button><div class="creb-faq-panel"><div>A2</div></div></div>
+    </div>
+    <div data-creb="marquee" data-creb-speed="30"><div class="creb-marquee-track"><img alt="Forbes"><img alt="Yahoo"></div></div>
+    <p data-creb="fine-fit">Illustration only. Not FDIC insured.</p>
+    <div data-creb="blog-filter" data-creb-page-size="2">
+      <button data-creb-topic="All" class="is-active">All</button><button data-creb-topic="IRA">IRA</button>
+      <input type="search" data-creb-search>
+      <div data-creb-grid>
+        <a data-creb-topic="IRA">Roth IRA eligibility</a>
+        <a data-creb-topic="Bonds">Zero coupon bond</a>
+        <a data-creb-topic="IRA">What is an IRA</a>
+        <a data-creb-topic="Bonds">Surety bonds</a>
+      </div>
+      <p data-creb-empty hidden>None</p>
+      <button data-creb-more>More</button>
+    </div>
+  </main>
+  <div data-creb="bottom-bar" class="is-hidden"></div>
+  <form><input type="tel" name="phone"></form>
+  <form class="klaviyo-form" data-klaviyo-list-id="TEST"><input name="email" value="a@b.co"></form>
+  <span class="copyright-year"></span>
+  <div id="cookie-popup"></div>
+  <a id="applink" href="https://app.compoundbanc.com/signup">Open account</a>
+`;
+
+(async () => {
+  // 1. Empty page
+  const empty = load('');
+  assert.deepStrictEqual(empty.errors, [], 'Errors on empty page: ' + empty.errors.join(' | '));
+  assert.ok(empty.d.documentElement.classList.contains('creb-js'), 'creb-js flag set');
+
+  // 2. Full page
+  const { w, d, errors } = load(FULL_PAGE, 'https://www.compoundrealestatebonds.com/?utm_source=google&gclid=abc123');
+  const $ = (s) => d.querySelector(s);
+  const $$ = (s) => Array.from(d.querySelectorAll(s));
+
+  // Calculator: default position = $10,000 → +$850 / $10,850 (matches artifact)
+  assert.strictEqual($('[data-creb-out="amount"]').textContent, '$10,000.00', 'Calc amount at 434');
+  assert.strictEqual($('[data-creb-out="interest"]').textContent, '+$850', 'Calc interest');
+  assert.strictEqual($('[data-creb-out="balance"]').textContent, '$10,850', 'Calc balance');
+  const range = $('[data-creb-in="amount"]');
+  range.value = '1000';
+  range.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.strictEqual($('[data-creb-out="amount"]').textContent, '$500,000.00', 'Calc max');
+  assert.strictEqual($('[data-creb-out="interest"]').textContent, '+$42,500', 'Calc max interest');
+  range.value = '0';
+  range.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.strictEqual($('[data-creb-out="amount"]').textContent, '$500.00', 'Calc min');
+  assert.ok(w.dataLayer.some((e) => e.event === 'calculator_interact'), 'Calc dataLayer event');
+
+  // Reveal: jsdom has no IntersectionObserver → everything shown
+  assert.ok($$('[data-creb-reveal]').every((e) => e.classList.contains('is-in')), 'Reveal fallback shows all');
+
+  // FAQ: ARIA wired, one open at a time
+  const triggers = $$('.creb-faq-trigger');
+  assert.strictEqual(triggers[0].getAttribute('aria-expanded'), 'false', 'FAQ starts closed');
+  assert.ok(triggers[0].getAttribute('aria-controls'), 'FAQ aria-controls');
+  triggers[0].click();
+  assert.strictEqual(triggers[0].getAttribute('aria-expanded'), 'true', 'FAQ opens');
+  triggers[1].click();
+  assert.strictEqual(triggers[0].getAttribute('aria-expanded'), 'false', 'FAQ closes the other');
+  assert.strictEqual(triggers[1].getAttribute('aria-expanded'), 'true', 'FAQ second open');
+
+  // Marquee: track duplicated once, clones hidden from AT
+  assert.strictEqual($$('.creb-marquee-track > img').length, 4, 'Marquee cloned');
+  assert.strictEqual($$('.creb-marquee-track > [aria-hidden="true"]').length, 2, 'Marquee clones aria-hidden');
+
+  // Blog filter: page size 2, topic filter, search, show more
+  const visible = () => $$('[data-creb-grid] > a').filter((a) => !a.hidden).length;
+  assert.strictEqual(visible(), 2, 'Blog first page');
+  assert.ok(!$('[data-creb-more]').hidden, 'Show more visible');
+  $('[data-creb-more]').click();
+  assert.strictEqual(visible(), 4, 'Show more adds a page');
+  $('button[data-creb-topic="IRA"]').click();
+  assert.strictEqual(visible(), 2, 'Topic filter');
+  assert.strictEqual($('button[data-creb-topic="IRA"]').getAttribute('aria-pressed'), 'true', 'Chip pressed');
+  $('button[data-creb-topic="All"]').click();
+  const s = $('[data-creb-search]');
+  s.value = 'surety';
+  s.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.strictEqual(visible(), 1, 'Search');
+  s.value = 'zzz';
+  s.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.ok(!$('[data-creb-empty]').hidden, 'Empty state');
+
+  // Carried-over modules
+  assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');
+  assert.ok($('.creb-tel-wrap .creb-tel-flag'), 'Phone input enhanced');
+  assert.ok(d.getElementById('cookie-close'), 'Cookie close button injected');
+
+  // Attribution: click IDs + UTMs appended to app links (business critical)
+  d.getElementById('applink').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  const href = d.getElementById('applink').getAttribute('href');
+  assert.ok(href.includes('gclid=abc123') && href.includes('utm_source=google'), 'Attribution appended: ' + href);
+
+  await new Promise((r) => setTimeout(r, 450));
+  assert.deepStrictEqual(errors, [], 'Errors on full page: ' + errors.join(' | '));
+
+  console.log('✓ Smoke test passed — empty page clean, all modules initialise and respond');
+  process.exit(0);
+})().catch((err) => {
+  console.error('✗ Smoke test failed:', err.message);
+  process.exit(1);
+});

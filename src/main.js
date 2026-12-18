@@ -1,0 +1,66 @@
+/* ==========================================================================
+   CREB web — site scripts (entry)
+   Bundled + minified to dist/creb.min.js. Webflow loads it in the site footer
+   with `defer`, pinned to a release tag (see docs/DEPLOYMENT.md).
+
+   Rules (docs/DESIGN-SYSTEM.md §3, §8):
+   - Every module finds its own elements via data attributes and exits quietly
+     when they are not on the page (the bundle loads on every page).
+   - Each module runs isolated: an error in one can never stop the others.
+   - Attribution runs first so click IDs/UTMs are stored before anything else.
+   ========================================================================== */
+
+import { onReady } from './utils/dom.js';
+
+// Tracking (carried over unchanged from creb-site-code — business critical)
+import { initAttribution } from './modules/tracking/attribution.js';
+
+// Forms (carried over unchanged)
+import { initPhoneInputs } from './modules/forms/phone-input.js';
+import { initKlaviyoForms } from './modules/forms/klaviyo-forms.js';
+import { initBondGuideForms } from './modules/forms/bond-guide-form.js';
+
+// UI
+import { initCookieBanner } from './modules/ui/cookie-banner.js';
+import { initCopyrightYear } from './modules/ui/copyright-year.js';
+import { initReveal } from './modules/ui/reveal.js';
+import { initFaq } from './modules/ui/faq.js';
+import { initMarquee } from './modules/ui/marquee.js';
+import { initFineFit } from './modules/ui/fine-fit.js';
+import { initBottomBar } from './modules/ui/bottom-bar.js';
+import { initBlogFilter } from './modules/ui/blog-filter.js';
+
+// Calculators
+import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
+
+// Mark JS as available before modules run, so reveal styles only apply when
+// the script that reveals them is present.
+document.documentElement.classList.add('creb-js');
+
+export var MODULES = [
+  ['attribution',     initAttribution],
+  ['phone-inputs',    initPhoneInputs],
+  ['klaviyo-forms',   initKlaviyoForms],
+  ['bond-guide-forms', initBondGuideForms],
+  ['cookie-banner',   initCookieBanner],
+  ['copyright-year',  initCopyrightYear],
+  ['reveal',          initReveal],
+  ['faq',             initFaq],
+  ['marquee',         initMarquee],
+  ['fine-fit',        initFineFit],
+  ['bottom-bar',      initBottomBar],
+  ['blog-filter',     initBlogFilter],
+  ['hero-calculator', initHeroCalculator]
+];
+
+function run(name, init) {
+  try {
+    init();
+  } catch (err) {
+    console.error('[CREB] ' + name + ' failed to initialise:', err);
+  }
+}
+
+onReady(function () {
+  MODULES.forEach(function (m) { run(m[0], m[1]); });
+});

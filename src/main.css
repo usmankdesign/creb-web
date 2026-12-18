@@ -1,0 +1,15 @@
+/* ==========================================================================
+   CREB web — site styles (entry)
+   Bundled + minified to dist/creb.min.css. Webflow loads it in the site head
+   (render-blocking, avoids unstyled flashes), pinned to a release tag.
+
+   Order: tokens (zero-specificity fallbacks for Webflow variables) → base
+   (tag-level styles the Webflow API can't set) → motion → feature styles.
+   Component appearance lives in Webflow classes, not here.
+   ========================================================================== */
+
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/motion.css';
+@import './styles/cookie-banner.css';
+@import './styles/phone-input.css';

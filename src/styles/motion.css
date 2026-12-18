@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Motion — reveal-on-scroll states and shared transitions.
+   JS: modules/ui/reveal.js adds .is-in. Without JS everything stays visible
+   (html.creb-js is set by the bundle before the first paint it can reach).
+   Spec: docs/DESIGN-SYSTEM.md §2.5.
+   ========================================================================== */
+
+.creb-js [data-creb-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--duration--slow) var(--ease--out),
+    transform var(--duration--slow) var(--ease--out);
+  transition-delay: calc(var(--creb-reveal-i, 0) * 60ms);
+}
+
+.creb-js [data-creb-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creb-js [data-creb-reveal] { opacity: 1; transform: none; }
+}
+
+/* Logo marquee */
+[data-creb="marquee"] { overflow: hidden; }
+[data-creb="marquee"] .creb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: creb-marquee var(--creb-marquee-speed, 40s) linear infinite;
+}
+[data-creb="marquee"]:hover .creb-marquee-track,
+[data-creb="marquee"]:focus-within .creb-marquee-track { animation-play-state: paused; }
+@keyframes creb-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-creb="marquee"] .creb-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+}
+
+/* FAQ disclosure panel height transition */
+[data-creb="faq"] .creb-faq-panel {
+  overflow: hidden;
+  transition: height var(--duration--base) var(--ease--standard);
+}
+[data-creb="faq"] .creb-faq-icon { transition: transform var(--duration--base) var(--ease--standard); }
+[data-creb="faq"] .is-open .creb-faq-icon { transform: rotate(45deg); }
+
+/* Mobile bottom bar */
+[data-creb="bottom-bar"] {
+  transition: transform var(--duration--slow) var(--ease--standard), visibility 0s linear var(--duration--slow);
+}
+[data-creb="bottom-bar"].is-hidden {
+  transform: translate3d(0, 100%, 0);
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-creb="bottom-bar"]:not(.is-hidden) {
+  transition: transform var(--duration--slow) var(--ease--standard), visibility 0s;
+}
