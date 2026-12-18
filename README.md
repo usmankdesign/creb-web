@@ -5,6 +5,7 @@ Design tokens and custom CSS/JS for the **redesigned compoundrealestatebonds.com
 - **Design system spec (source of truth):** [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md)
 - **Deployment workflow:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - **Webflow implementation guide:** [`docs/WEBFLOW.md`](docs/WEBFLOW.md)
+- **Migration architecture and Phase A plan:** [`docs/MIGRATION.md`](docs/MIGRATION.md)
 - **Agent / contributor rules:** [`CLAUDE.md`](CLAUDE.md)
 
 The live site still runs on [`usmankdesign/creb-site-code`](https://github.com/usmankdesign/creb-site-code) until cutover. This repo serves only the redesign; the two are never mixed.
@@ -16,7 +17,7 @@ tokens/tokens.json ─┐
 src/               ─┴─ npm run build ─▶ dist/ ─▶ git tag vX.Y.Z + push ─▶ jsDelivr ─▶ Webflow (pinned tag) ─▶ visitor
 ```
 
-Webflow loads exactly two files:
+After full migration Webflow loads two files site-wide (during Phase A, redesigned pages load `creb.min.css` + `creb-page.min.js` at page level instead; see docs/MIGRATION.md):
 
 ```html
 <!-- Site settings › Custom code › Head -->

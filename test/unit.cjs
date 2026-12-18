@@ -32,9 +32,9 @@ for (let p = 0; p < 1000; p++) {
 
 // Generated tokens: every semantic alias resolves, required tokens exist
 const css = fs.readFileSync(path.join(root, 'src/styles/tokens.css'), 'utf8');
-['--text--primary', '--action--primary', '--family--text', '--size--display', '--section--y', '--radius--xl', '--tracking--text']
+['--ds--text--primary', '--ds--action--primary', '--ds--family--text', '--ds--size--display', '--ds--section--y', '--ds--radius--xl', '--ds--tracking--text']
   .forEach((t) => assert.ok(css.includes(t + ':'), 'token missing: ' + t));
-assert.ok(css.includes('var(--green--600, #37845e)'), 'action/primary aliases green/600 (AA value)');
+assert.ok(css.includes('var(--ds--green--600, #37845e)'), 'action/primary aliases green/600 (AA value)');
 assert.ok(!/\{[a-z-]+\/[a-z0-9-]+\}/.test(css), 'unresolved {alias} in tokens.css');
 
 console.log('✓ Unit tests passed — calculator maths, token generation');

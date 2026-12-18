@@ -2,7 +2,7 @@
    Logo marquee ("As featured in")
    Markup:
      <div data-creb="marquee" data-creb-speed="40">   (seconds per loop, optional)
-       <div class="creb-marquee-track"> …logos… </div>
+       <div class="c-marquee__track" data-marquee-track> …logos… </div>
      </div>
    The track content is duplicated once (aria-hidden) so the CSS animation can
    loop at -50% without a gap. Pauses on hover/focus; static with reduced motion.
@@ -11,7 +11,7 @@
 
 export function initMarquee() {
   document.querySelectorAll('[data-creb="marquee"]').forEach(function (root) {
-    var track = root.querySelector('.creb-marquee-track');
+    var track = root.querySelector('[data-marquee-track]');
     if (!track || track.getAttribute('data-creb-cloned') === 'true') return;
 
     var speed = parseFloat(root.getAttribute('data-creb-speed'));

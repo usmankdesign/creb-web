@@ -1,0 +1,38 @@
+/* ==========================================================================
+   CREB web — Phase A page bundle (entry) → dist/creb-page.min.js
+   Loaded per page (Page settings › Custom code) on redesigned pages only,
+   while the rest of the site still runs creb-site-code site-wide.
+
+   It contains the design-system modules only. Attribution, forms, cookie
+   banner and copyright year are deliberately left out: creb-site-code already
+   runs them on every page, and running them twice would double-decorate links
+   and inject two cookie banners. After full migration, pages switch to the
+   complete bundle (dist/creb.min.js) loaded site-wide.
+   ========================================================================== */
+
+import { onReady } from './utils/dom.js';
+import { initReveal } from './modules/ui/reveal.js';
+import { initFaq } from './modules/ui/faq.js';
+import { initMarquee } from './modules/ui/marquee.js';
+import { initFineFit } from './modules/ui/fine-fit.js';
+import { initBottomBar } from './modules/ui/bottom-bar.js';
+import { initBlogFilter } from './modules/ui/blog-filter.js';
+import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
+
+document.documentElement.classList.add('creb-js');
+
+var MODULES = [
+  ['reveal',          initReveal],
+  ['faq',             initFaq],
+  ['marquee',         initMarquee],
+  ['fine-fit',        initFineFit],
+  ['bottom-bar',      initBottomBar],
+  ['blog-filter',     initBlogFilter],
+  ['hero-calculator', initHeroCalculator]
+];
+
+onReady(function () {
+  MODULES.forEach(function (m) {
+    try { m[1](); } catch (err) { console.error('[CREB] ' + m[0] + ' failed to initialise:', err); }
+  });
+});

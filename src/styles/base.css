@@ -8,18 +8,18 @@
 :where(html) {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--header--h, 124px);
+  scroll-padding-top: var(--ds--header--h, 124px);
 }
 
 :where(body) {
   margin: 0;
-  background-color: var(--surface--page);
-  color: var(--text--primary);
-  font-family: var(--family--text);
-  font-size: var(--size--body);
-  line-height: var(--leading--body);
-  font-weight: var(--weight--regular);
-  letter-spacing: var(--tracking--text);
+  background-color: var(--ds--surface--page);
+  color: var(--ds--text--primary);
+  font-family: var(--ds--family--text);
+  font-size: var(--ds--size--body);
+  line-height: var(--ds--leading--body);
+  font-weight: var(--ds--weight--regular);
+  letter-spacing: var(--ds--tracking--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -29,22 +29,22 @@
 /* Season Sans tracking on every text element without its own value.
    Zero specificity: any class that sets letter-spacing wins. */
 :where(body *) {
-  letter-spacing: var(--tracking--text);
+  letter-spacing: var(--ds--tracking--text);
 }
 
-/* Headings default to the display scale; classes (creb-type-*) override. */
+/* Headings default to the display scale; type classes (t-*) override. */
 :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: var(--family--display);
-  font-weight: var(--weight--regular);
+  font-family: var(--ds--family--display);
+  font-weight: var(--ds--weight--regular);
   color: inherit;
   text-wrap: balance;
 }
-:where(h1) { font-size: var(--size--display); line-height: var(--leading--display); letter-spacing: var(--tracking--display); }
-:where(h2) { font-size: var(--size--h2); line-height: var(--leading--h2); letter-spacing: var(--tracking--h2); }
-:where(h3) { font-size: var(--size--h3); line-height: var(--leading--h3); letter-spacing: var(--tracking--h3); }
-:where(h4) { font-size: var(--size--h4); line-height: var(--leading--h4); letter-spacing: var(--tracking--h4); }
-:where(h5, h6) { font-size: var(--size--h5); line-height: var(--leading--h5); letter-spacing: var(--tracking--serif-sm); }
+:where(h1) { font-size: var(--ds--size--display); line-height: var(--ds--leading--display); letter-spacing: var(--ds--tracking--display); }
+:where(h2) { font-size: var(--ds--size--h2); line-height: var(--ds--leading--h2); letter-spacing: var(--ds--tracking--h2); }
+:where(h3) { font-size: var(--ds--size--h3); line-height: var(--ds--leading--h3); letter-spacing: var(--ds--tracking--h3); }
+:where(h4) { font-size: var(--ds--size--h4); line-height: var(--ds--leading--h4); letter-spacing: var(--ds--tracking--h4); }
+:where(h5, h6) { font-size: var(--ds--size--h5); line-height: var(--ds--leading--h5); letter-spacing: var(--ds--tracking--serif-sm); }
 
 :where(p) { margin: 0; text-wrap: pretty; }
 
@@ -57,71 +57,71 @@
 :where(img, svg, video) { max-width: 100%; height: auto; }
 
 /* Numerals: lining, tabular, so rates and balances never shift width. */
-:where(.creb-type-numeral, .creb-type-numeral-lg, [data-creb-num]) {
+:where(.t-numeral, .t-numeral-lg, [data-creb-num]) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Uppercase labels get the caps tracking. */
 :where(.is-caps) {
   text-transform: uppercase;
-  letter-spacing: var(--tracking--caps);
+  letter-spacing: var(--ds--tracking--caps);
 }
 
 /* Rich text (blog posts, help articles, legal pages) */
-:where(.w-richtext, .creb-prose) {
-  font-size: var(--size--body);
-  line-height: var(--leading--body);
-  color: var(--text--secondary);
+:where(.w-richtext, .u-prose) {
+  font-size: var(--ds--size--body);
+  line-height: var(--ds--leading--body);
+  color: var(--ds--text--secondary);
 }
-:where(.w-richtext, .creb-prose) > * + * { margin-top: 1em; }
-:where(.w-richtext, .creb-prose) :is(h2, h3, h4) { color: var(--text--primary); margin-top: 1.6em; }
-:where(.w-richtext, .creb-prose) :is(h2, h3, h4) + * { margin-top: 0.6em; }
-:where(.w-richtext, .creb-prose) a {
-  color: var(--text--accent);
+:where(.w-richtext, .u-prose) > * + * { margin-top: 1em; }
+:where(.w-richtext, .u-prose) :is(h2, h3, h4) { color: var(--ds--text--primary); margin-top: 1.6em; }
+:where(.w-richtext, .u-prose) :is(h2, h3, h4) + * { margin-top: 0.6em; }
+:where(.w-richtext, .u-prose) a {
+  color: var(--ds--text--accent);
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--duration--fast) ease;
+  transition: text-decoration-color var(--ds--duration--fast) ease;
 }
-:where(.w-richtext, .creb-prose) a:hover { text-decoration-color: currentColor; }
-:where(.w-richtext, .creb-prose) :is(ul, ol) { padding-left: 1.25em; }
-:where(.w-richtext, .creb-prose) li + li { margin-top: 0.4em; }
-:where(.w-richtext, .creb-prose) blockquote {
+:where(.w-richtext, .u-prose) a:hover { text-decoration-color: currentColor; }
+:where(.w-richtext, .u-prose) :is(ul, ol) { padding-left: 1.25em; }
+:where(.w-richtext, .u-prose) li + li { margin-top: 0.4em; }
+:where(.w-richtext, .u-prose) blockquote {
   margin-left: 0;
-  padding-left: var(--space--20);
-  border-left: 2px solid var(--border--default);
-  font-family: var(--family--display);
-  font-size: var(--size--h4);
-  line-height: var(--leading--h4);
-  color: var(--text--primary);
+  padding-left: var(--ds--space--20);
+  border-left: 2px solid var(--ds--border--default);
+  font-family: var(--ds--family--display);
+  font-size: var(--ds--size--h4);
+  line-height: var(--ds--leading--h4);
+  color: var(--ds--text--primary);
 }
-:where(.w-richtext, .creb-prose) table { width: 100%; border-collapse: collapse; font-size: var(--size--body-sm); }
-:where(.w-richtext, .creb-prose) :is(th, td) { padding: var(--space--12) var(--space--8); border-bottom: 1px solid var(--border--divider); text-align: left; }
+:where(.w-richtext, .u-prose) table { width: 100%; border-collapse: collapse; font-size: var(--ds--size--body-sm); }
+:where(.w-richtext, .u-prose) :is(th, td) { padding: var(--ds--space--12) var(--ds--space--8); border-bottom: 1px solid var(--ds--border--divider); text-align: left; }
 
 /* Focus: visible ring for keyboard users only. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--focus--ring);
+  outline: 2px solid var(--ds--focus--ring);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus--ring) 35%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds--focus--ring) 35%, transparent);
 }
 
 ::selection {
-  background: var(--surface--accent-subtle);
-  color: var(--text--primary);
+  background: var(--ds--surface--accent-subtle);
+  color: var(--ds--text--primary);
 }
 
 /* Skip link (first element in the Header component) */
-.creb-skip {
+.c-skip {
   position: absolute;
-  left: var(--space--16);
+  left: var(--ds--space--16);
   top: -100px;
   z-index: 1000;
-  padding: var(--space--12) var(--space--16);
-  border-radius: var(--radius--btn);
-  background: var(--action--secondary);
-  color: var(--action--on-secondary);
-  font-size: var(--size--ui);
+  padding: var(--ds--space--12) var(--ds--space--16);
+  border-radius: var(--ds--radius--btn);
+  background: var(--ds--action--secondary);
+  color: var(--ds--action--on-secondary);
+  font-size: var(--ds--size--ui);
   text-decoration: none;
 }
-.creb-skip:focus { top: var(--space--16); }
+.c-skip:focus { top: var(--ds--space--16); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -9,8 +9,8 @@
   opacity: 0;
   transform: translate3d(0, 16px, 0);
   transition:
-    opacity var(--duration--slow) var(--ease--out),
-    transform var(--duration--slow) var(--ease--out);
+    opacity var(--ds--duration--slow) var(--ds--ease--out),
+    transform var(--ds--duration--slow) var(--ds--ease--out);
   transition-delay: calc(var(--creb-reveal-i, 0) * 60ms);
 }
 
@@ -25,29 +25,29 @@
 
 /* Logo marquee */
 [data-creb="marquee"] { overflow: hidden; }
-[data-creb="marquee"] .creb-marquee-track {
+[data-creb="marquee"] [data-marquee-track] {
   display: flex;
   width: max-content;
   animation: creb-marquee var(--creb-marquee-speed, 40s) linear infinite;
 }
-[data-creb="marquee"]:hover .creb-marquee-track,
-[data-creb="marquee"]:focus-within .creb-marquee-track { animation-play-state: paused; }
+[data-creb="marquee"]:hover [data-marquee-track],
+[data-creb="marquee"]:focus-within [data-marquee-track] { animation-play-state: paused; }
 @keyframes creb-marquee { to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
-  [data-creb="marquee"] .creb-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  [data-creb="marquee"] [data-marquee-track] { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
 }
 
 /* FAQ disclosure panel height transition */
-[data-creb="faq"] .creb-faq-panel {
+[data-creb="faq"] [data-faq-panel] {
   overflow: hidden;
-  transition: height var(--duration--base) var(--ease--standard);
+  transition: height var(--ds--duration--base) var(--ds--ease--standard);
 }
-[data-creb="faq"] .creb-faq-icon { transition: transform var(--duration--base) var(--ease--standard); }
-[data-creb="faq"] .is-open .creb-faq-icon { transform: rotate(45deg); }
+[data-creb="faq"] [data-faq-icon] { transition: transform var(--ds--duration--base) var(--ds--ease--standard); }
+[data-creb="faq"] .is-open [data-faq-icon] { transform: rotate(45deg); }
 
 /* Mobile bottom bar */
 [data-creb="bottom-bar"] {
-  transition: transform var(--duration--slow) var(--ease--standard), visibility 0s linear var(--duration--slow);
+  transition: transform var(--ds--duration--slow) var(--ds--ease--standard), visibility 0s linear var(--ds--duration--slow);
 }
 [data-creb="bottom-bar"].is-hidden {
   transform: translate3d(0, 100%, 0);
@@ -55,5 +55,5 @@
   pointer-events: none;
 }
 [data-creb="bottom-bar"]:not(.is-hidden) {
-  transition: transform var(--duration--slow) var(--ease--standard), visibility 0s;
+  transition: transform var(--ds--duration--slow) var(--ds--ease--standard), visibility 0s;
 }

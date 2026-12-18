@@ -2,9 +2,9 @@
    FAQ accordion (ARIA disclosure pattern)
    Markup:
      <div data-creb="faq">                       (optional data-creb-faq="multi")
-       <div class="creb-faq-item">
-         <button class="creb-faq-trigger">Question <span class="creb-faq-icon"></span></button>
-         <div class="creb-faq-panel"><div>Answer…</div></div>
+       <div class="c-faq__item" data-faq-item>
+         <button class="c-faq__trigger" data-faq-trigger>Question <span class="c-faq__icon" data-faq-icon></span></button>
+         <div class="c-faq__panel" data-faq-panel><div>Answer…</div></div>
        </div>
      </div>
    Works with <details>/<summary> markup too (native toggle, one-open rule only).
@@ -14,8 +14,8 @@
 var uid = 0;
 
 function setOpen(item, open, animate) {
-  var trigger = item.querySelector('.creb-faq-trigger');
-  var panel = item.querySelector('.creb-faq-panel');
+  var trigger = item.querySelector('[data-faq-trigger]');
+  var panel = item.querySelector('[data-faq-panel]');
   if (!trigger || !panel) return;
 
   item.classList.toggle('is-open', open);
@@ -64,10 +64,10 @@ export function initFaq() {
       return;
     }
 
-    var items = Array.prototype.slice.call(root.querySelectorAll('.creb-faq-item'));
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-faq-item]'));
     items.forEach(function (item) {
-      var trigger = item.querySelector('.creb-faq-trigger');
-      var panel = item.querySelector('.creb-faq-panel');
+      var trigger = item.querySelector('[data-faq-trigger]');
+      var panel = item.querySelector('[data-faq-panel]');
       if (!trigger || !panel) return;
 
       uid += 1;

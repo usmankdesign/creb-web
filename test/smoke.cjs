@@ -42,10 +42,10 @@ const FULL_PAGE = `
     </section>
     <div data-creb-reveal-group><div data-creb-reveal>a</div><div data-creb-reveal>b</div></div>
     <div data-creb="faq">
-      <div class="creb-faq-item"><button class="creb-faq-trigger">Q1<span class="creb-faq-icon"></span></button><div class="creb-faq-panel"><div>A1</div></div></div>
-      <div class="creb-faq-item"><button class="creb-faq-trigger">Q2</button><div class="creb-faq-panel"><div>A2</div></div></div>
+      <div data-faq-item><button data-faq-trigger>Q1<span data-faq-icon></span></button><div data-faq-panel><div>A1</div></div></div>
+      <div data-faq-item><button data-faq-trigger>Q2</button><div data-faq-panel><div>A2</div></div></div>
     </div>
-    <div data-creb="marquee" data-creb-speed="30"><div class="creb-marquee-track"><img alt="Forbes"><img alt="Yahoo"></div></div>
+    <div data-creb="marquee" data-creb-speed="30"><div data-marquee-track><img alt="Forbes"><img alt="Yahoo"></div></div>
     <p data-creb="fine-fit">Illustration only. Not FDIC insured.</p>
     <div data-creb="blog-filter" data-creb-page-size="2">
       <button data-creb-topic="All" class="is-active">All</button><button data-creb-topic="IRA">IRA</button>
@@ -97,7 +97,7 @@ const FULL_PAGE = `
   assert.ok($$('[data-creb-reveal]').every((e) => e.classList.contains('is-in')), 'Reveal fallback shows all');
 
   // FAQ: ARIA wired, one open at a time
-  const triggers = $$('.creb-faq-trigger');
+  const triggers = $$('[data-faq-trigger]');
   assert.strictEqual(triggers[0].getAttribute('aria-expanded'), 'false', 'FAQ starts closed');
   assert.ok(triggers[0].getAttribute('aria-controls'), 'FAQ aria-controls');
   triggers[0].click();
@@ -107,8 +107,8 @@ const FULL_PAGE = `
   assert.strictEqual(triggers[1].getAttribute('aria-expanded'), 'true', 'FAQ second open');
 
   // Marquee: track duplicated once, clones hidden from AT
-  assert.strictEqual($$('.creb-marquee-track > img').length, 4, 'Marquee cloned');
-  assert.strictEqual($$('.creb-marquee-track > [aria-hidden="true"]').length, 2, 'Marquee clones aria-hidden');
+  assert.strictEqual($$('[data-marquee-track] > img').length, 4, 'Marquee cloned');
+  assert.strictEqual($$('[data-marquee-track] > [aria-hidden="true"]').length, 2, 'Marquee clones aria-hidden');
 
   // Blog filter: page size 2, topic filter, search, show more
   const visible = () => $$('[data-creb-grid] > a').filter((a) => !a.hidden).length;
@@ -140,6 +140,19 @@ const FULL_PAGE = `
 
   await new Promise((r) => setTimeout(r, 450));
   assert.deepStrictEqual(errors, [], 'Errors on full page: ' + errors.join(' | '));
+
+  // Phase A page bundle: DS modules only — must not run attribution or inject a cookie banner
+  const pageBundle = fs.readFileSync(path.join(__dirname, '..', 'dist', 'creb-page.min.js'), 'utf8');
+  const pdom = new JSDOM('<!doctype html><html><body>' + FULL_PAGE + '</body></html>', { runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole(), url: 'https://compoundrealestatebonds.com/?gclid=abc123' });
+  const pw = pdom.window; const perr = [];
+  pw.matchMedia = w.matchMedia; pw.console.error = (...a) => perr.push(a.join(' '));
+  pw.eval(pageBundle);
+  assert.strictEqual(pw.document.querySelector('[data-creb-out="interest"]').textContent, '+$850', 'Page bundle: calculator');
+  assert.ok(!pw.document.getElementById('cookie-close'), 'Page bundle: no cookie banner');
+  pw.document.getElementById('applink').dispatchEvent(new pw.MouseEvent('click', { bubbles: true, cancelable: true }));
+  assert.ok(!pw.document.getElementById('applink').getAttribute('href').includes('gclid'), 'Page bundle: no attribution (creb-site-code owns it)');
+  await new Promise((r) => setTimeout(r, 450));
+  assert.deepStrictEqual(perr, [], 'Page bundle errors: ' + perr.join(' | '));
 
   console.log('✓ Smoke test passed — empty page clean, all modules initialise and respond');
   process.exit(0);

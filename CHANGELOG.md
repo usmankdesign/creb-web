@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.2.0 — 2026-12-18
+
+- Design system made fully independent of the legacy Webflow system: variables renamed to the `ds/` namespace (CSS `--ds--…`), collections `DS 1 · Primitives` … `DS 5 · Effects`, classes `c- l- t- u-`.
+- FAQ and marquee hooks moved from classes to data attributes (`data-faq-*`, `data-marquee-track`).
+- New Phase A page bundle `dist/creb-page.min.js`: design-system modules only, for redesigned pages while creb-site-code still runs site-wide (no double attribution or cookie banner; tested).
+- `docs/MIGRATION.md`: production audit, Group A/B classification from Search Console evidence, architecture recommendation, SEO/tracking preservation, cutover order, rollback. Inventories in `docs/inventory/`.
+
 ## 0.1.0 — 2026-12-18
 
 Initial scaffold for the CREB redesign.

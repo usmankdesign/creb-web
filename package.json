@@ -1,6 +1,6 @@
 {
   "name": "creb-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Custom CSS/JS and design tokens for the redesigned compoundrealestatebonds.com (Webflow). Served by jsDelivr from version tags.",
   "type": "commonjs",
@@ -8,9 +8,10 @@
     "tokens": "node scripts/build-tokens.mjs",
     "build:js": "esbuild src/main.js --bundle --minify --format=iife --target=es2018 --outfile=dist/creb.min.js",
     "build:css": "esbuild src/main.css --bundle --minify --target=chrome90,safari14,firefox90 --outfile=dist/creb.min.css",
-    "build": "npm run tokens && npm run build:js && npm run build:css",
+    "build": "npm run tokens && npm run build:js && npm run build:page && npm run build:css",
     "test": "node test/unit.cjs && node test/smoke.cjs",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "build:page": "esbuild src/page.js --bundle --minify --format=iife --target=es2018 --outfile=dist/creb-page.min.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
