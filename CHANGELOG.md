@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.13.1 — 2026-12-20
+
+- Fix: the "Load more" and "Read more" buttons stayed visible when there was nothing more to show, because the button class's `display` beat the browser's `hidden` rule. `testimonials.css` now hides `[data-creb-more][hidden]` and `[data-creb-toggle][hidden]`.
+- Webflow (dev site, not published): the 68 v0.13.0 tokens added as Webflow variables (CO Primitives, CO Theme with Dark values, CO Spacing, CO Typography, CO Shape), so the new classes bind in the Designer and the Dark cards get the right dates, notes and stars. Ratings laurels are site assets instead of inline SVG.
+
 ## 0.13.0 — 2026-12-20
 
 Testimonials (customer stories) page, built on the CO system from the approved artifact.

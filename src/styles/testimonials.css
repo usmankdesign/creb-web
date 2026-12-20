@@ -19,7 +19,7 @@
 .c-ratings__link { text-underline-offset: var(--_co-spacing---space--3); }
 .c-review-card__title, .c-join__title, .c-ratings__note { text-wrap: balance; }
 .c-join__bg { -webkit-mask-image: var(--_co-effects---mask--vignette); mask-image: var(--_co-effects---mask--vignette); }
-[data-creb-item][hidden] { display: none !important; }
+[data-creb-item][hidden], [data-creb-more][hidden], [data-creb-toggle][hidden] { display: none !important; }
 @media screen and (max-width: 991px) {
   .c-ratings__list { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-padding: 0 var(--_co-spacing---gutter); }
   .c-ratings__list::-webkit-scrollbar { display: none; }
