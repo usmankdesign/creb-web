@@ -62,6 +62,10 @@ Intentional differences in header/footer: weights stay 400 (artifact uses 500/60
 
 Still stepped on purpose (layout, not size): `container/lead` (440 desktop, 560 tablet/mobile), `section-head/gap` (6vw, only used when two columns exist), card / stats / CTA band padding (to be measured with those components).
 
+## Homepage (20 Dec 2026, v0.12.0)
+
+Built from the approved artifact "CREB homepage revamp" (version 1797543466-1051). Every size was sampled in a real browser at 360, 390, 768, 1024, 1440, 1460 and 1920 and turned into a token (existing one reused when it matched at 360/390/1440/1920 within 0.15px). Checked element by element (113 pairs: position within the section, size, type, colour): within 3px of the artifact at 360, 390, 1440 and 1920. At 768 and 1024 the artifact switches layouts at its own breakpoints (1023, 1100); ours switch at 991 / 767 as the contract says, so those widths differ by design. Intentional differences: Sanomat Web for the display face, Season Sans 400 only, CO action green `#37845e`, the header in normal flow (hero padding reduced by the header height), the slide control omitted (one slide). Interactions checked: calculator, rails (prev/next, disabled ends), FAQ, notification reveal, marquee, fine print fit.
+
 ## Earlier findings (v0.8.0, superseded by the fluid tokens where sizes are concerned)
 
 | Area | Artifact (measured) | Change |

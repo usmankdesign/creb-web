@@ -55,7 +55,9 @@ Page skeleton: Header → `main` (hero section carries `data-creb-hero`) → Foo
 
 Class-only (no component yet, composed per page): `c-link` (+`is-quiet`), `c-card` (+`is-subtle`, `is-deep`, `is-interactive`), `c-stats`, `c-faq`, `c-cta-band`.
 
-Still to build: Hero [Media, KPI], Stacked cards, Calculator, Review card, Video story card, Blog card, Press row, Person card, Office card, Fine print, Bond guide popup, Form field, and the header's language menu (Español is a plain link for now).
+Homepage classes (v0.12.0, Home page of the dev site): `c-hero*`, `c-trust*`, `c-calc*`, `c-facts*`, `c-product*`, `c-checklist*`, `c-snapshot*`, `c-text-link`, `c-legal`, `c-press*`, `c-benefits*`, `c-benefit*`, `c-notice*`, `c-how*`, `c-how-card*`, `c-mock*`, `c-alloc*`, `c-alloc-legend*`, `c-chart*`, `c-range-tabs*`, `c-rail-bar*`, `c-steps*`, `c-step*`, `c-reviews*`, `c-review*`, `c-faq-section*`, `c-contact*`; combos `t-h2.is-tight / is-full`, `c-section-head.is-top`, `c-section-head__title.is-spaced`, `c-section-head__lead.is-offset`. CO Theme modes are set on the class (Dark: `c-hero`, `c-benefits`, `c-benefit`, `c-how-card`, `c-review.is-more`, `c-contact__card`; Light: `c-calc`, `c-benefit.is-stone / is-light`, `c-notice`, `c-mock`, `c-mock-stack`, `c-contact__card.is-stone`). Shadows, transitions, pseudo-elements, masks, scroll snapping and range-input internals are in `src/styles/home.css`. Hooks: `data-creb="hero-calc" / "rail" / "notice" / "benefit" / "faq" / "marquee" / "fine-fit"`, `data-creb-rail-for`, `data-creb-rail-prev / -next`, `data-creb-reveal`, `data-creb-hero`; CTAs keep `data-cta`, `data-loc`, `data-dest`.
+
+Still to build: Hero [Media, KPI] for other pages, Video story card, Blog card, Press row, Person card, Office card, Fine print, Bond guide popup, Form field, and the header's language menu (Español is a plain link for now).
 
 Global tag style: `body` is bound to CO Typography/Theme (family/text, size/body, leading/body, text/primary on surface/page). Webflow's default h1–h6/p margins are reset by every `t-` class.
 

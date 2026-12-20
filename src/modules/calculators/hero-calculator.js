@@ -12,7 +12,8 @@
    - Rate is the stated APY from config.rates.creb (never hard-coded here).
    - Balance after N months = P × (1 + APY)^(N/12): APY already includes daily
      compounding, so 12 months of $10,000 is exactly +$850.
-   - The slider fill uses --creb-fill (0–100%) for the track gradient.
+   - The slider fill uses --creb-fill (0–100%) and --creb-pv (0–1, used by
+     the homepage track so the fill ends under the thumb's centre).
    - Fires one dataLayer event (calculator_interact) on first use.
    Matches the approved artifact (homepage revamp, Dec 2026).
    ========================================================================== */
@@ -61,6 +62,7 @@ export function initHeroCalculator() {
       set(out('balance'), money(Math.round(balance), 0));
       input.setAttribute('aria-valuetext', money(amount, 0));
       input.style.setProperty('--creb-fill', (p / steps * 100).toFixed(2) + '%');
+      input.style.setProperty('--creb-pv', (p / steps).toFixed(4));
     };
 
     input.addEventListener('input', function () {

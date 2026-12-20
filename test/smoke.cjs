@@ -47,6 +47,10 @@ const FULL_PAGE = `
     </div>
     <div data-creb="marquee" data-creb-speed="30"><div data-marquee-track><img alt="Forbes"><img alt="Yahoo"></div></div>
     <p data-creb="fine-fit">Illustration only. Not FDIC insured.</p>
+    <p id="ff-off" data-creb="fine-fit" data-creb-balance="off">Investing involves risk.</p>
+    <div id="rv-rail" data-creb="rail" tabindex="0"><a>1</a><a>2</a><a>3</a></div>
+    <div id="rv-bar" data-creb-rail-for="rv-rail"><button id="rv-prev" data-creb-rail-prev>Prev</button><button id="rv-next" data-creb-rail-next>Next</button></div>
+    <article data-creb="benefit"><div id="nt" data-creb="notice"></div></article>
     <div data-creb="blog-filter" data-creb-page-size="2">
       <button data-creb-topic="All" class="is-active">All</button><button data-creb-topic="IRA">IRA</button>
       <input type="search" data-creb-search>
@@ -121,6 +125,12 @@ const FULL_PAGE = `
 
   // Marquee: track duplicated once, clones hidden from AT
   assert.strictEqual($$('[data-marquee-track] > img').length, 4, 'Marquee cloned');
+  assert.notStrictEqual($('[data-creb="fine-fit"]').style.textWrap, undefined);
+  assert.ok($('#ff-off').style.textWrap !== 'balance', 'Fine-fit balance off');
+  assert.ok($('#rv-prev').disabled && $('#rv-prev').getAttribute('aria-disabled') === 'true', 'Rail prev disabled at start');
+  assert.strictEqual($('#rv-next').getAttribute('aria-controls'), 'rv-rail', 'Rail buttons control the rail');
+  assert.ok($('#nt').classList.contains('is-in'), 'Notice shown without IntersectionObserver');
+  assert.ok($('[data-creb-in="amount"]').style.getPropertyValue('--creb-pv'), 'Calculator sets --creb-pv');
   assert.strictEqual($$('[data-marquee-track] > [aria-hidden="true"]').length, 2, 'Marquee clones aria-hidden');
 
   // Blog filter: page size 2, topic filter, search, show more

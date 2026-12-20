@@ -3,12 +3,14 @@
    Markup:  <p class="creb-type-fine" data-creb="fine-fit">…</p>
    Shrink-wraps the block to its longest line and balances the line breaks,
    so a two-line disclaimer reads as two even lines centred under its card.
+   data-creb-balance="off" keeps the natural line breaks and only shrink-wraps
+   (homepage legal lines, matching the approved artifact).
    It never changes the font size (fine print stays ≥ 10.5px, spec §2.3).
    ========================================================================== */
 
 function fit(el) {
   el.style.maxWidth = '';
-  el.style.textWrap = 'balance';
+  if (el.getAttribute('data-creb-balance') !== 'off') el.style.textWrap = 'balance';
   // Measure the rendered lines, then cap the width at the widest one
   if (!document.createRange) return;
   var range = document.createRange();

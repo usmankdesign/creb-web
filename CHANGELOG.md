@@ -2,6 +2,17 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.12.0 — 2026-12-20
+
+Homepage, built on the CO system from the approved artifact.
+
+- Tokens 3.7.0: 211 new tokens (palette and theme roles the homepage needs, fixed icon and spacing sizes, effects, and 116 fluid component tokens sampled from the artifact at 360–1920). `t-h2` line height and the section-head title gap become fluid.
+- New `src/styles/home.css`: the homepage parts Webflow classes cannot express (shadows, transitions, CO mark stripes, card rings and photo shade, button and review arrows, checklist ticks, range-input track and thumb, stacked-card offsets, notification reveal, rail scroll snapping, step copy variants, FAQ chevron).
+- New module `ui/rail.js`: `initRails` (prev/next by one card, disabled at the ends, aria-controls, arrow keys) and `initNotices` (notification cards slide in at 40% of their card). Registered in both bundles.
+- `hero-calculator`: also sets `--creb-pv` (0–1) so the track fill ends under the thumb. `fine-fit`: `data-creb-balance="off"` keeps natural line breaks.
+- Webflow (dev site only, not published): Home page built from the Header, Section head, Button and FAQ item components plus the homepage classes; Footer and Bottom bar.
+- Tests: rails, notices, fine-fit option, `--creb-pv`, homepage tokens.
+
 ## 0.11.0 — 2026-12-20
 
 Header matches the live site's nav at every breakpoint, on the CO design system. Breaking for token consumers (superseded nav tokens removed).

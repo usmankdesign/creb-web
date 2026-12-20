@@ -29,6 +29,7 @@ import { initNavMenu } from './modules/nav/nav-menu.js';
 import { initFaq } from './modules/ui/faq.js';
 import { initMarquee } from './modules/ui/marquee.js';
 import { initFineFit } from './modules/ui/fine-fit.js';
+import { initRails, initNotices } from './modules/ui/rail.js';
 import { initBottomBar } from './modules/ui/bottom-bar.js';
 import { initBlogFilter } from './modules/ui/blog-filter.js';
 
@@ -52,6 +53,8 @@ export var MODULES = [
   ['faq',             initFaq],
   ['marquee',         initMarquee],
   ['fine-fit',        initFineFit],
+  ['rails',           initRails],
+  ['notices',         initNotices],
   ['bottom-bar',      initBottomBar],
   ['blog-filter',     initBlogFilter],
   ['hero-calculator', initHeroCalculator]
