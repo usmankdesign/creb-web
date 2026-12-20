@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.15.1 — 2026-12-20
+
+- Tokens 3.11.1: desktop nav logo smaller, `nav/logo-h` 32px (992–1279) and 40px (≥1280) → 30px on both. Tablet and phone sizes unchanged. Same change on the Webflow variable.
+
 ## 0.15.0 — 2026-12-20
 
 Nav and footer side margins from the Homepage v3.2 artifact.
