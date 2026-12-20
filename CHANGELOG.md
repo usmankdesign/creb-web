@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.14.2 — 2026-12-20
+
+- Tokens 3.10.1: `footer/pt` 56–96px → 48–72px (390 → 1440). Webflow: `c-footer` bottom padding 56 → 40px (`space/40`; 120px ≤767 kept so the mobile bottom bar never covers the legal text). Header Light variant: top bar on white (`surface/page`) instead of stone.
+
 ## 0.14.1 — 2026-12-20
 
 - Fix: the guide popup sends leads to Klaviyo only on the live domain (`guidePopup.liveHosts` in config.js). On the webflow.io dev site and in tests the form runs end to end (done state, PDF, `bond_guide_download` with `dry_run: true`) without sending, so the dev site never feeds production data.
