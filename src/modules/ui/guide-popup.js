@@ -8,7 +8,8 @@
            Never auto-opens for someone who already requested the guide,
            or while the mobile menu is open.
    Submit: subscribes the email to the Bond Guide Klaviyo list (with stored
-           UTMs / click IDs), starts the PDF download, pushes
+           UTMs / click IDs; only on CONFIG.guidePopup.liveHosts, so the
+           dev site never sends leads), starts the PDF download, pushes
            "bond_guide_download" to the dataLayer, shows the done state.
    A11y:   role="dialog" + aria-modal, focus moves in and is trapped,
            Esc / overlay / close button dismiss, focus returns to the
@@ -179,12 +180,17 @@ export function initGuidePopup() {
     var label = btn ? (btn.value || btn.textContent) : '';
     if (btn) { btn.disabled = true; setLabel(btn, 'Sending…'); }
 
-    subscribeToList(CONFIG.klaviyo.bondGuideListId, { email: email, properties: attribution() })
+    var live = C.liveHosts.indexOf(location.hostname) !== -1;
+    var send = live
+      ? subscribeToList(CONFIG.klaviyo.bondGuideListId, { email: email, properties: attribution() })
+      : Promise.resolve({ status: 202, ok: true, dryRun: true });
+
+    send
       .then(function (res) {
         if (!(res.status === 202 || res.ok)) throw new Error('Klaviyo ' + res.status);
         safeSet(C.doneKey, '1');
         if (pdfUrl) downloadPdf(pdfUrl);
-        push('bond_guide_download');
+        push('bond_guide_download', res.dryRun ? { dry_run: true } : null);
         if (wrap) wrap.hidden = true;
         if (done) {
           done.hidden = false;

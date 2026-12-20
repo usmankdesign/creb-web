@@ -47,7 +47,10 @@ export const CONFIG = {
     autoOpenMinWidth: 768,   // below this, open only from [data-creb-guide-open]
     seenKey: 'creb_guide_seen',   // sessionStorage: shown this session
     doneKey: 'creb_guide_done',   // localStorage: already requested the guide
-    leadSource: 'Bond Investment Guide'
+    leadSource: 'Bond Investment Guide',
+    // Only these hosts send leads to Klaviyo. Anywhere else (the webflow.io
+    // dev site, local tests) the form runs end to end without sending.
+    liveHosts: ['compoundrealestatebonds.com', 'www.compoundrealestatebonds.com']
   },
 
   // Calculator rates (nominal annual rates)

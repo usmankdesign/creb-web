@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.14.1 — 2026-12-20
+
+- Fix: the guide popup sends leads to Klaviyo only on the live domain (`guidePopup.liveHosts` in config.js). On the webflow.io dev site and in tests the form runs end to end (done state, PDF, `bond_guide_download` with `dry_run: true`) without sending, so the dev site never feeds production data.
+
 ## 0.14.0 — 2026-12-20
 
 One system, Medium weight, light header, bond guide popup.
