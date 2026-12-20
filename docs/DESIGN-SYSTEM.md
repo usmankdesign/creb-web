@@ -241,10 +241,10 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 
 | Layer | Prefix | Examples | Carries |
 |---|---|---|---|
-| Layout | `l-` | `l-section`, `l-container` (`is-narrow`, `is-text`), `l-grid` (`is-2`, `is-3`, `is-4`), `l-stack` (`is-xs`…`is-xl`, `is-row`, `is-center`), `l-split` | width, grid, gap, section padding |
-| Type | `t-` | `t-display`, `t-h2`…`t-h5`, `t-numeral-lg`, `t-numeral`, `t-lead`, `t-ui-lg`, `t-body`, `t-ui`, `t-body-sm`, `t-label`, `t-eyebrow`, `t-caption`, `t-fine` | family, size, leading, tracking, weight. **No colour, no spacing.** |
+| Layout | `l-` | `l-section` (`is-sm`, `is-md`, `is-lg`; `is-flush-b` drops the bottom padding when the next section supplies it; `is-lg is-joined` continues the section above with `space/16` top), `l-container` (`is-narrow`, `is-text`), `l-grid` (`is-2`, `is-3`, `is-4`, `is-3 is-start`; resets list styles so it can sit on a `ul`), `l-stack` (`is-xs`…`is-xl`, `is-row`, `is-center`), `l-split` | width, grid, gap, section padding |
+| Type | `t-` | `t-display`, `t-h2`…`t-h6`, `t-overline` (caps label), `t-numeral-lg`, `t-numeral`, `t-lead`, `t-ui-lg`, `t-body`, `t-ui`, `t-body-sm`, `t-label`, `t-eyebrow`, `t-caption`, `t-fine` | family, size, leading, tracking, weight. **No colour, no spacing.** |
 | Layout variant | `l-container is-chrome` | site chrome container (Header, Footer): max `chrome/max` 1600, gutter `chrome/gutter` 32 / `chrome/gutter-sm` 20 ≤767 | |
-| Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-surface-page/subtle/muted/deep/inverse`, `u-theme-dark`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
+| Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-mt-xs/sm/md/lg` (stack scale 8/14/24/48), `u-max-text/narrow/lead` (measure), `u-surface-page/subtle/muted/deep/inverse`, `u-theme-dark`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
 | Component | `c-` | `c-button`, `c-card`, `c-faq`, `c-hero`, `c-nav`, `c-footer` … with elements `c-card__media`, `c-card__body` | appearance of one component |
 
 - **Modifiers and states** are Webflow combo classes on a `c-`/`l-` base: `is-*` for variants (`c-button is-secondary`), `is-open` / `is-active` / `is-hidden` for states. Combos are scoped to their base class, so they never touch legacy styles of the same name.
@@ -253,6 +253,16 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 - **IDs** only for anchors (`#faq`, `#leadership`, `#offices`) and ARIA relationships.
 - **Components** live in Webflow in the folder `CO / …` (e.g. `CO / Navigation / Header`), separate from legacy components.
 - **Forbidden**: any legacy class or variable on a new page; numbered duplicates (`c-button 2`); size-named or page-named classes (`col-425px`, `home-hero-wrap`); colour or spacing on `t-` classes (each `t-` class does set margin-top/bottom to `space/0`: a reset of Webflow's default heading and paragraph margins, not spacing); raw hex/px values in component styles (variables only, except shadows and easings, which Webflow can't store as variables).
+
+**How classes are chosen (v3.12 rule, applies to every new page and section).** Pick in this order and stop at the first that works:
+
+1. **Type + colour utilities** for any text: `t-*` + `u-color-*` (+ `u-mt-*` for the space above it, `u-max-*` for its measure). A text element never gets its own class just to set size, colour or margin.
+2. **Layout primitives** for any wrapper: `l-section` (+ size), `l-container`, `l-grid`, `l-stack`; buttons in a row are `c-button-group` (`is-center`; stacks full-width ≤767).
+3. **Shared components** before new ones: `c-card`, `c-section-head`, `c-stars` (`__track`/`__fill` for partial ratings, `__icon` `is-lg`), `c-person` (`is-center`, `is-push` pins it to the bottom of a card) + `c-avatar` (`is-lg`), `c-button`, `c-cta-band`, `c-legal`.
+4. **A new `c-` class only for real structure** (position, grid, overflow, media, a measure no utility covers). When such an element also carries text, the component class holds only that structure and the type comes from `t-*` stacked on it (`c-product__title t-h3`); component margins move to that combo so the order of CSS rules can't override them.
+5. **No new token for a one-off.** Snap to the nearest step of the existing scale (type ±2px, space ±4px) unless the design deliberately needs a new step; then add it to this spec first. Never bind a property to a token of another kind (a radius as a margin, a nav padding as a gap).
+
+Review before a page ships: every new class is listed in this spec, has at least one property a shared class can't express, and is used. Orphans are deleted.
 
 ## 4. Components
 
@@ -283,14 +293,14 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **FAQ** | `c-faq` wrapper (`data-creb="faq"`) of `c-faq__item`: `__trigger` (t-h5 question + `__icon` plus), `__panel` > `__answer` rich text | component `CO / Content / FAQ item` (props Question, Answer); `data-creb-faq="multi"` to allow several open | `ui/faq` (one open, ARIA disclosure, height animation; trigger may be a link, the module adds role and keys) |
 | **Review card** | `c-review` link card (stone, `radius/xl`): `__stars` (`text/star`), `__quote` serif `size/quote`, `__person` (`__avatar`, `__who`, `__arrow` ↗); rail bleeds to the right edge and aligns to the container | `is-more` (CO Theme Dark, ‘View all reviews’) | `ui/rail` |
 | **Contact cards** | `c-contact__grid` 2 → 1 (≤991) of `c-contact__card` (CO Theme Dark: `__tel`, `__hours`, `__text is-foot`; `is-stone` Light: `__title`, `__text`, `__cta`) | — | — |
-| **Stories hero** | `c-stories-hero` (CO Theme Light, stone) > `__inner`: `__collage` of four `__img is-1…4` placed on the `stories/u` grid (min(1vw, 15px)), and centred `__copy` (`__eyebrow`, `__title`, `__sub`, `__ctas` with Secondary + Outline buttons). ≤991 the collage becomes a 4-up 3:4 row under the copy, items 2 and 4 offset by `stories/fluid-16-24`; buttons stack full-width ≤767 | — | — |
-| **Ratings strip** | `c-ratings` (stone) > `__list` 3-up (max `stories/ratings-max`) of `__item` (`data-creb="rating"`, `data-creb-rating`): `__head` (two `__laurel` SVGs around `__score`: `__stars` base `text/star-empty` + `__stars-fill` `text/rating-ink`, `__meta` with `__sep`), `__brand` (`__brand-row` logo + `__name`; `is-icons`), `__note` + `__link`. ≤991 a horizontal snap rail, items min(300px, 82%) | — | `ui/star-rating` (fill = rating / 5) |
-| **Page head** | `c-page-head` (max `stories/head-max`): `t-h2` + `__lead` (`stories/lead-size`, text/secondary); left-aligned, `stories/head-mb` below | — | — |
+| **Stories hero** | `c-stories-hero` (CO Theme Light, stone) > `__inner`: `__collage` of four `__img is-1…4` on the `stories/u` grid, and centred `__copy` holding `t-overline u-color-accent`, `t-display u-color-primary u-mt-sm`, `t-subhead u-color-secondary u-mt-md u-max-lead`, `c-button-group is-center u-mt-md` | — | — |
+| **Ratings strip** | `l-section is-lg is-joined u-surface-subtle` > `c-ratings__list` 3-up (rail ≤991) of `c-ratings__item` (`data-creb="rating"`): two `__laurel` around `__score` (`c-stars` > `c-stars__track` + `c-stars__fill` of `c-stars__icon is-lg`, `__meta`), `__brand`, `__note` | — | `ui/star-rating` (fill width = rating / 5) |
+| **Section head** | `c-section-head is-single` > `t-h2 u-color-primary` + `t-lead u-color-secondary u-max-text` (replaces `c-page-head`) | — | — |
 | **Video story card** | `c-video-card` link (height `stories/video-h`, `radius/card`, muted surface, photo `__img` cover at 50% 18%, zooms 1.04 on hover) > white `__panel` (`radius/sm`): `__quote` serif 2-line clamp, `__meta` one-line ellipsis, `__row` (`__cta` "Watch story" + `__arrow`, `__date`). Grid `c-video-grid` 3 → 2 (≤991) → 1 (≤767) | — | `ui/load-more` (3 at a time); opens the live testimonial |
-| **Pull quote** | `c-pull-quote` (CO Theme Dark, surface/deep, fluid radius 10–12): `__text` blockquote serif `stories/pull-size`, `__person` (`__avatar` 48, `__who` `__name` / `__place`) | — | — |
-| **Review card (wall)** | `c-review-card` (stone, `radius/card`, padding `stories/fluid-22-32`): `__stars` (accent), `__title` h3 serif, `__body` (`data-creb-clamp`, 5-line clamp) + `__toggle` "Read more", `__footer` (`__avatar` round 44, `__name`, `__date`). Grid `c-review-grid` 3 → 2 → 1; `c-disclaimer` fine print below | — | `ui/read-more` (toggle only when text overflows), `ui/load-more` |
-| **Join CTA** | `c-join` > `c-join__card` (CO Theme Dark, surface/deep, stripes `__bg` image under `mask/vignette`): `__title` serif `stories/join-size`, `__ctas` with `c-button is-bright` (`action/bright`, hover `action/bright-hover`) | — | — |
-| **Load more** | wrapper `data-creb="load-more"` (`data-creb-step`), items `data-creb-item`, `c-more` > Outline button `data-creb-more` | — | `ui/load-more` (hidden attribute, focus moves to the first new item) |
+| **Pull quote** | `c-pull-quote` (CO Theme Dark, surface/deep): `__text` blockquote serif `size/quote-lg`, `c-person is-center u-mt-md` (`c-avatar is-lg`, `c-person__who`: `t-ui u-color-primary` / `t-body-sm u-color-tertiary`) | — | — |
+| **Review card (wall)** | `c-review-card` (stone, `radius/card`, `card/pad`): `c-stars` of `c-stars__icon`, `t-h6 u-color-primary u-mt-sm`, `__body` (`data-creb-clamp`, 5-line clamp) > `t-intro u-color-secondary`, `__toggle`, `c-person is-push` (`c-avatar`, `c-person__who`). Grid `l-grid is-3 is-start`; fine print `t-caption u-color-tertiary u-max-narrow u-mt-md` | — | `ui/read-more`, `ui/load-more` |
+| **Join CTA** | `l-section is-md` > `c-join__card` (CO Theme Dark, stripes `__bg` under `mask/vignette`): `c-join__title t-display u-color-primary`, `c-button-group is-center u-mt-md` with `c-button is-bright` | — | — |
+| **Load more** | wrapper `data-creb="load-more"` (`data-creb-step`), items `data-creb-item`, `c-button-group is-center u-mt-md` > Outline button `data-creb-more` | — | `ui/load-more` |
 | **Blog card** | image 16:10, topic chip, title, excerpt, date | `is-featured` | `ui/blog-filter` (chips + search + "Show more", 12 per page) |
 | **Press row** | date, outlet, title, arrow | `is-featured` (dark card) | — |
 | **Person card** | initials avatar / photo, name, role | — | — |
@@ -347,6 +357,8 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 3. Designs for Group A pages that have no artifact (see `docs/MIGRATION.md` §3).
 
 ## 12. Changelog
+
+- 3.12.0 (20 Dec 2026, v0.16.0): Class architecture cleanup. Added the "How classes are chosen" rule (§3). New shared classes: `t-h6`, `t-overline`, `u-mt-xs/sm/md/lg`, `u-max-text/narrow/lead`, `l-section is-md / is-lg / is-flush-b / is-joined`, `l-grid is-3 is-start` (+ list reset on `l-grid`), `c-button-group` (`is-center`), `c-stars` family, `c-person` (`is-center`, `is-push`), `c-person__who`, `c-avatar` (`is-lg`). Testimonials and Home text now use `t-*` + `u-color-*`; 54 page-specific classes deleted (testimonials 37, home 17); component classes that keep structure (`c-product__title`, `c-how-card__text`, `c-contact__text`, `c-legal` …) no longer carry typography. Fixed cross-kind bindings: `c-product__cta` margin was bound to `nav/pad-x` (it moved when the header gutter changed), `c-legal` margin to `radius/xl`, `c-section-head__title.is-spaced` padding to `size/eyebrow`, `c-hero__ctas` margin to `button/h-sm`. Values snapped to the scale (≤4px): hero title→eyebrow 18→14, review title top 16→14, hero/CTA groups 28→24, `c-step__text` loses its 95% measure, `text/date` → `text/tertiary`.
 
 - 3.11.2 (20 Dec 2026): nav logo back to 32 / 40 (≥1280); the smaller logo was meant for the footer: `footer/logo-w` 288 → 220px.
 - 3.11.1 (20 Dec 2026): smaller desktop nav logo, `nav/logo-h` 32 / 40 (≥1280) → 30px (reverted in 3.11.2).

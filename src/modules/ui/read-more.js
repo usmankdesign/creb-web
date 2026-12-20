@@ -8,7 +8,7 @@
    The clamp itself (5 lines) is in CSS on `.is-clamped`. Without JS the full
    text shows and the button stays hidden. Hidden cards (load-more) are
    checked again when they are revealed and on resize.
-   CSS: styles/testimonials.css (.c-review-card__body.is-clamped)
+   CSS: styles/testimonials.css ([data-creb-clamp].is-clamped > *)
    ========================================================================== */
 
 var LABEL_MORE = 'Read more';

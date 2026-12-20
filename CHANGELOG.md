@@ -2,6 +2,15 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.16.0 — 2026-12-20
+
+Class architecture cleanup (Testimonials and Home, dev site): one shared system instead of a class per element.
+
+- Webflow: new shared classes `t-h6`, `t-overline`, `u-mt-xs/sm/md/lg`, `u-max-text/narrow/lead`, `l-section` sizes (`is-md`, `is-lg`, `is-flush-b`, `is-joined`), `l-grid is-3 is-start`, `c-button-group`, `c-stars`, `c-person`, `c-avatar`. Testimonials and Home text moved to `t-*` + `u-color-*`; 54 page-only classes deleted; structural component classes no longer repeat typography.
+- Webflow: four properties bound to the wrong kind of token now use spacing tokens (`c-product__cta`, `c-legal`, `c-section-head__title.is-spaced`, `c-hero__ctas`). The product CTA gap had silently changed with the header gutter in 0.15.0; it is back on the space scale (72px).
+- CSS: read-more clamp now targets the `data-creb-clamp` hook (`[data-creb-clamp].is-clamped > *`) instead of a styling class; the how-card line-break rule targets the heading element; review titles rely on the base heading `text-wrap: balance`.
+- Spec 3.12.0: "How classes are chosen" rule in §3 so new pages reuse the system first.
+
 ## 0.15.2 — 2026-12-20
 
 - Tokens 3.11.2: nav logo back to 32px / 40px (≥1280), reverting 0.15.1. Footer logo smaller instead: `footer/logo-w` 288 → 220px (full width on phones unchanged). Same changes on the Webflow variables.

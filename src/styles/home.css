@@ -63,7 +63,7 @@
 
 /* Facts: middle dividers on the 2×2 grid */
 @media screen and (max-width: 991px) { .c-facts__item:nth-child(3) { border-left-width: 0; } }
-@media screen and (max-width: 767px) { .c-how-card__title br { display: none; } }
+@media screen and (max-width: 767px) { .c-how-card :is(h2, h3) br { display: none; } }
 
 /* Checklist tick */
 .c-checklist__item::before { content: ""; position: absolute; left: 0; top: var(--_co-spacing---space--2); width: var(--_co-spacing---icon--check); height: var(--_co-spacing---icon--check); border-radius: 50%; background: var(--_co-theme---action--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% / var(--_co-spacing---icon--check-mark) auto no-repeat; }
