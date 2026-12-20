@@ -122,3 +122,10 @@ From the IRA v1.0 artifact. Production slug and title kept (Group A). Duplicated
 - Newsroom list: collection list sorted by Release date (newest first), limit 100, inside `data-creb="load-more" data-creb-step="6"`; items carry `data-creb-item`; "Load more releases" is a `c-button is-outline` with `data-creb-more`.
 - Template: Header White, white page hero in `l-container is-narrow` (back link, category and date, `t-h2` title, summary, rich-text body max `container/text`, media contact line), "More announcements." related list (`data-creb="related" data-creb-max="3"`, limit 4, 3-up), light contact card. SEO title `{Name} | CREB Press`, description = Summary.
 - New URLs: the 14 `/press/{slug}` pages don't exist on the live site. They are dev-only until approved.
+
+## Contact Us (`/contact-us`)
+
+- Same slug as the live page; SEO title and description kept from live. Header Light.
+- Sections: stone hero `#top`; Main offices `#locations` (two `c-office` cards, HQ and Boca Raton photos as managed assets); Investor inquiries `#inquiries` on stone (three `c-card`s); Media inquiries `#media` (one `c-card is-subtle`). Edge rule: every section is `is-edge-t is-edge-b` because the backgrounds alternate stone / white / stone / white / footer.
+- Tracking: phone links `data-cta="phone"`, Calendly links `data-cta="book_meeting" data-dest="calendly"`, press email `data-cta="email"`, each with `data-loc`.
+- ⚑ The HQ phone shows 561-600-0707, flagged in the artifact as "confirm". Confirm before launch.
