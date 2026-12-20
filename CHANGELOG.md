@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.21.0 — 2026-12-21
+
+- Rails: arrow bar (line + square prev/next) sits above the cards on every rail, like Customer stories. New combo `c-rail-bar is-top` (`railbar/mt` below). Home "How CREB works" bar moved above its rail; How it works bars rebuilt with the line. Section CTAs move under the cards, centred (How it works "View bond overview"; head button and phone-only duplicate removed).
+- Rail arrows: hover and focus turn the border ink, no fill (Webflow `c-rail-bar__btn:hover`, home.css).
+- Token `tracking/text` loosened from `calc(0.32px - 0.025em)` to `calc(0.36px - 0.02em)` (16px text: −0.08px → +0.04px).
+- Spec 3.17.0.
+
 ## 0.20.0 — 2026-12-21
 
 - Token: `size/page-hero` = `min(60px, calc(4.308vw - 2.25px))` for `c-page-hero__title` on desktop. The headline was set at `size/display` (up to 68px) and its nowrap lines ran into the video between 992 and 1600px; it now scales with the copy column (60px at 1440, as the artifact).

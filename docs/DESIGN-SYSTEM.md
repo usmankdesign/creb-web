@@ -138,7 +138,7 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 | `caption` | 12.5 → 13.5 | 1.50 | Footer legal, dates |
 | `fine` | 11 → 11.5 | 1.55 | Disclaimers |
 
-**Tracking (Season Sans).** One size-aware formula replaces Inter's negative table: `letter-spacing: calc(.32px - .025em)` → ≈0 at 12–13px, −0.005em at 16px, −0.008em at 19px (tightened 21 Dec 2026 from `max(0px, calc(.48px - .02em))`, which read loose). Uppercase labels add `+0.04em`. Serif styles carry their own tracking (table above).
+**Tracking (Season Sans).** One size-aware formula replaces Inter's negative table: `letter-spacing: calc(.36px - .02em)` → +0.08px at 14px, +0.04px at 16px, −0.02px at 19px. History, 21 Dec 2026: `max(0px, calc(.48px - .02em))` read loose; `calc(.32px - .025em)` read too narrow; this sits between. Uppercase labels add `+0.04em`. Serif styles carry their own tracking (table above).
 
 **Rules**: one H1 per page (`display`); headings never skip levels; type classes carry no colour, margin or padding; links inside body text use `text/accent` with a 1px underline at 0.3 alpha that fills on hover.
 
@@ -295,7 +295,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Bond snapshot** | `c-snapshot`: `__head`, `__list` 2-col dl of `__row` (`__term` / `__value` serif `size/data`), `c-text-link` | — | — |
 | **How-it-works card** | `c-how-card` (CO Theme Dark, CO mark in stripes drawn in repo CSS): `__title`, `__text`, `__visual` with `c-mock` app panels (`is-row`, `is-sum`, `is-pad`), `c-alloc` bar + `c-alloc-legend`, `c-chart`, `c-range-tabs` | — | rail ≤991 |
 | **Step tile** | `c-step` (stone, `radius/tile`): `__copy` (`__eyebrow`, `__title`, `__text` with desktop / tablet / mobile copy spans), `__media` phone `__img` | — | rail ≤991 |
-| **Rail** | `c-rail` scroller (`data-creb="rail"`, `id`) + `c-rail-bar` (line + prev/next `__btn`, `data-creb-rail-for`) | `is-mobile` (bar shown ≤991 only) | `ui/rail` (one card per click, disabled at the ends, arrow keys) |
+| **Rail** | `c-rail-bar` (line + square prev/next `__btn`, `data-creb-rail-for`) placed **above** the scroller, as Customer stories; `c-rail` scroller (`data-creb="rail"`, `id`). Arrow hover/focus: ink border, no fill. Section CTAs sit under the cards, centred | `is-mobile` (bar shown ≤991 only), `is-top` (bar above cards: `railbar/mt` under it) | `ui/rail` (one card per click, disabled at the ends, arrow keys) |
 | **Allocation bars** | `c-alloc` 70/20/10 segments in `data/series-1…3` | — | — |
 | **Logo marquee** | `c-press` > `__eyebrow`, `__marquee` > `__track` of `__logo` > `__img` (45% opacity) | — | `ui/marquee` (pauses on hover, stops on reduced motion) |
 | **FAQ** | `c-faq` wrapper (`data-creb="faq"`) of `c-faq__item`: `__trigger` (t-h5 question + `__icon` plus), `__panel` > `__answer` rich text (max 40% wide ≥992, full width below); the `__icon` border turns ink on hover/focus (no fill), like `c-iconbtn` | component `CO / Content / FAQ item` (props Question, Answer); `data-creb-faq="multi"` to allow several open | `ui/faq` (one open, ARIA disclosure, height animation; trigger may be a link, the module adds role and keys) |
@@ -341,7 +341,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Page hero (split)** | `c-page-hero` (`hero/split-pt` top) > `l-container c-page-hero__inner` grid 1fr / 1.08fr (one column ≤991): `__copy` (`t-overline u-color-accent`, `__title t-display` at `size/page-hero` on desktop (h2 size on phones) with two `c-hero__line`s, `__sub t-lead`, `c-signup`) and `c-video` | — | `data-creb-hero` (bottom bar) |
 | **Sign-up form** | `c-signup` Webflow form (max `form/max`): `__row` (`__input` + `c-button is-secondary __submit`; stacks ≤767), `__or` divider (rules in hiw.css), `__sso` 2 → 1 (≤767) of `__sso-btn` (Google, Apple marks), `__terms` with `__terms-link` | — | `forms/signup-form` (`data-creb="signup"`): validates the email, blocks Webflow's own submit, hands off to `CONFIG.signup.url` through a real link click so attribution decorates it; email in the URL only if `CONFIG.signup.emailParam` is set |
 | **Video poster** | `c-video` link (16:11, 4:3 ≤991, `radius/tile`): `__bg` photo, `__phone` cut-out over it, `__play` (glass `action/bright`, `video/play-w`) | — | none yet: `href` waits for the approved video |
-| **Card rail (generic)** | `l-rail` (`data-creb="rail"`, `id`): grid auto-columns `rail/card`, bleeds into the gutter, snap per card, no scrollbar (hiw.css) + `c-rail-bar is-end` | holds `c-earn` or `c-step` | `ui/rail` |
+| **Card rail (generic)** | `c-rail-bar is-top` (line + square prev/next, `railbar/mt` below) **above** `l-rail` (`data-creb="rail"`, `id`): grid auto-columns `rail/card`, bleeds into the gutter, snap per card, no scrollbar (hiw.css). A section CTA goes under the cards, centred: `c-button-group is-center u-mt-md` | holds `c-earn` or `c-step` | `ui/rail` |
 | **Earn card** | `c-earn` (white on stone, `step/h`, `radius/tile`): `__copy` (`t-label u-color-accent u-weight-medium` number, `t-h4`, `__text`) + `__media` > `__img` (decorative render in system fonts, `alt=""`) | — | — |
 | **Feature card** | `c-feature` (CO Theme Dark mode on the class, `surface/deep`, `radius/xl`, `feature/py`·`feature/px`): `__media` > `__img`, `__copy` (eyebrow, `t-h3` with `__br`, body, `__list`, `c-button is-outline __cta`); one column ≤991 | — | — |
 | **Ways to invest** | `c-ways__title t-h2 u-text-center` + `l-grid is-3 c-ways` (1 column ≤991) of `c-way` (stone, `radius/lg`): `t-h4`, `__text`, `c-text-link` pinned to the bottom | — | — |
@@ -395,6 +395,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.17.0 (21 Dec 2026, v0.21.0): every rail puts its arrow bar above the cards (Customer stories pattern, new combo `c-rail-bar is-top`) and its CTA under the cards, centred; rail arrows hover with an ink border, no fill; `tracking/text` loosened to `calc(.36px - .02em)`.
 - 3.16.0 (21 Dec 2026, v0.20.0): token `size/page-hero` for split page hero titles (fits the copy column at every desktop width). How it works moves to `/how-it-works` with the Light header. Guide popup submit spacing by margin, not flex gap.
 - 3.15.1 (21 Dec 2026, v0.19.1): square icon buttons (`c-faq__icon`, `c-iconbtn`) hover with an ink border only; FAQ answers max 40% wide on desktop; guide popup auto-opens on the homepage only, shows the guide-book artwork, and its submit button sits with an even inset.
 - 3.15.0 (21 Dec 2026, v0.19.0): How it works page components: `c-page-hero`, `c-signup`, `c-video`, `l-rail`, `c-earn`, `c-feature`, `c-way(s)`, `c-support`, `c-chat`; utilities `u-text-center`, `u-show-mobile`. Tokens `hero/split-pt`, `form/max`, `rail/card`, `video/play-w`, `feature/py`, `feature/px`, `chat/w`. Module `forms/signup-form`.
