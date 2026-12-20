@@ -36,6 +36,20 @@ export const CONFIG = {
     ]
   },
 
+  // Bond guide popup (modules/ui/guide-popup.js). The PDF is the approved
+  // investor guide already served on the live site; swap the URL here when a
+  // new edition is published. Storage keys are new (sessionStorage +
+  // localStorage) and never touch the attribution / cookie keys.
+  guidePopup: {
+    pdfUrl: 'https://cdn.prod.website-files.com/69f689c731bd4a7b8ba2411c/6ad269fd950e71c8f6509b55_CREB_Investor_Guide_10_16_2026.pdf',
+    pdfName: 'CREB-Bond-Investment-Guide.pdf',
+    scrollRatio: 0.5,        // auto-open once this share of the page is read
+    autoOpenMinWidth: 768,   // below this, open only from [data-creb-guide-open]
+    seenKey: 'creb_guide_seen',   // sessionStorage: shown this session
+    doneKey: 'creb_guide_done',   // localStorage: already requested the guide
+    leadSource: 'Bond Investment Guide'
+  },
+
   // Calculator rates (nominal annual rates)
   rates: {
     creb: 0.085,     // CREB headline rate — used by both calculators

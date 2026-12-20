@@ -56,12 +56,12 @@
 .c-header__utility-link:hover,
 .c-header__utility-link:focus-visible,
 .c-header__lang-btn:hover,
-.c-header__lang.is-open .c-header__lang-btn { color: var(--_co-primitives---neutral--0); border-bottom-color: var(--_co-primitives---neutral--0); }
+.c-header__lang.is-open .c-header__lang-btn { color: var(--_co-theme---text--primary); border-bottom-color: var(--_co-theme---text--primary); }
 
 .c-header__login,
 .c-header__cta { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 @media screen and (min-width: 992px) {
-  .c-header__login:hover { background-color: var(--_co-primitives---neutral--0); border-color: var(--_co-primitives---neutral--0); color: var(--_co-primitives---ink--950); }
+  .c-header__login:hover { background-color: var(--_co-theme---text--primary); border-color: var(--_co-theme---text--primary); color: var(--_co-theme---surface--page); }
 }
 @media screen and (max-width: 991px) {
   .c-header__login:hover { text-decoration: underline; }

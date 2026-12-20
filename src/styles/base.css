@@ -48,6 +48,9 @@
 
 :where(p) { margin: 0; text-wrap: pretty; }
 
+/* Emphasis uses the real Medium cut (500), never a synthesized bold. */
+:where(b, strong) { font-weight: var(--_co-typography---weight--medium); }
+
 :where(a) {
   color: inherit;
   text-decoration-thickness: 1px;

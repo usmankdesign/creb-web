@@ -1,0 +1,57 @@
+/* ==========================================================================
+   UI — Bond guide popup: states and motion only.
+   Layout, colour and type live on the Webflow classes (c-guide*), bound to
+   CO variables, so the Designer stays the source of truth for the look.
+   JS: modules/ui/guide-popup.js · Spec: docs/DESIGN-SYSTEM.md §4
+   ========================================================================== */
+
+/* Closed by default in Webflow (display: none); the module adds .is-open,
+   then .is-shown one frame later so the fade and lift actually animate. */
+.c-guide.is-open { display: flex; }
+.c-guide {
+  opacity: 0;
+  transition: opacity var(--_co-effects---duration--base) var(--_co-effects---ease--standard);
+}
+.c-guide.is-shown { opacity: 1; }
+
+.c-guide__card {
+  box-shadow: var(--_co-effects---shadow--sheet);
+  transform: translateY(var(--_co-spacing---space--16)) scale(0.98);
+  transition: transform var(--_co-effects---duration--slow) var(--_co-effects---ease--standard);
+}
+.c-guide.is-shown .c-guide__card { transform: none; }
+
+.c-guide__close { box-shadow: var(--_co-effects---shadow--ring-sm); }
+.c-guide__close:hover { background-color: var(--_co-theme---surface--subtle); }
+
+/* Input group: the border is the focus indicator (WCAG 2.4.7). */
+.c-guide__form { transition: border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-guide__form:focus-within {
+  border-color: var(--_co-theme---text--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_co-theme---focus--ring) 25%, transparent);
+}
+.c-guide__input:focus,
+.c-guide__input:focus-visible { outline: none; box-shadow: none; }
+.c-guide__input::placeholder { color: var(--_co-theme---text--tertiary); opacity: 1; }
+.c-guide__input[aria-invalid="true"] { color: var(--_co-theme---text--error); }
+
+/* State switches the module flips with the hidden attribute. */
+[data-creb-guide-form-wrap][hidden],
+[data-creb-guide-done][hidden],
+[data-creb-guide-error][hidden] { display: none !important; }
+.c-guide__done { display: flex; flex-direction: column; }
+
+/* The page behind the dialog does not scroll. */
+html.is-guide-open, html.is-guide-open body { overflow: hidden; }
+
+@media screen and (max-width: 767px) {
+  /* Bottom sheet: rises from the edge instead of lifting in place. */
+  .c-guide__card { transform: translateY(var(--_co-spacing---space--40)); }
+  .c-guide__form:focus-within { border-color: transparent; box-shadow: none; }
+  .c-guide__input:focus { border-color: var(--_co-theme---text--primary); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-guide, .c-guide__card { transition: none; }
+  .c-guide__card { transform: none; }
+}

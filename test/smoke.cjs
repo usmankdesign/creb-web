@@ -73,6 +73,20 @@ const FULL_PAGE = `
     </article>
     <div data-creb="rating" data-creb-rating="4.3" id="sr"><span data-creb-rating-fill></span></div>
   </main>
+  <button id="gp-open" data-creb-guide-open>Get the guide</button>
+  <div class="c-guide" data-creb="guide-popup" role="dialog" aria-modal="true" id="gp">
+    <div data-creb-guide-card>
+      <button type="button" data-creb-guide-close id="gp-x">x</button>
+      <div data-creb-guide-form-wrap id="gp-wrap">
+        <form data-creb-guide-form novalidate id="gp-form">
+          <input type="email" name="email" id="gp-email" required data-creb-placeholder="What's your email?">
+          <input type="submit" value="Get the guide" id="gp-submit">
+        </form>
+        <p data-creb-guide-error hidden id="gp-err"></p>
+      </div>
+      <div data-creb-guide-done hidden id="gp-done"><h2>Done</h2></div>
+    </div>
+  </div>
   <div data-creb="bottom-bar" class="is-hidden"></div>
   <div id="burger" data-creb-nav-open="nav-drawer" aria-expanded="false">menu</div>
   <div class="c-drawer" id="nav-drawer" data-creb="nav-drawer" aria-hidden="true">
@@ -182,7 +196,7 @@ const FULL_PAGE = `
   assert.ok(d.documentElement.classList.contains('is-nav-locked'), 'Lock class set');
   $('#dsub').click();
   assert.ok($('#sub-a').classList.contains('is-on'), 'Sub-screen opens');
-  assert.ok($('[role="dialog"]').classList.contains('is-sub'), 'Panel marked is-sub');
+  assert.ok($('#nav-drawer [role="dialog"]').classList.contains('is-sub'), 'Panel marked is-sub');
   assert.strictEqual($('[data-creb="nav-root"]').getAttribute('aria-hidden'), 'true', 'Root hidden from AT');
   $('#dback').click();
   assert.ok(!$('#sub-a').classList.contains('is-on'), 'Back closes sub-screen');
@@ -229,6 +243,27 @@ const FULL_PAGE = `
   d.getElementById('applink').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
   const href = d.getElementById('applink').getAttribute('href');
   assert.ok(href.includes('gclid=abc123') && href.includes('utm_source=google'), 'Attribution appended: ' + href);
+
+  // Guide popup: opens from a trigger, traps Esc, validates, submits, shows done
+  const gp = d.getElementById('gp');
+  assert.strictEqual(d.getElementById('gp-email').placeholder, "What's your email?", 'Guide popup: placeholder from data attribute');
+  d.getElementById('gp-open').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  assert.ok(gp.classList.contains('is-open'), 'Guide popup: opens from [data-creb-guide-open]');
+  assert.ok(d.documentElement.classList.contains('is-guide-open'), 'Guide popup: locks page scroll');
+  assert.strictEqual(w.sessionStorage.getItem('creb_guide_seen'), '1', 'Guide popup: marked seen for the session');
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.ok(!d.documentElement.classList.contains('is-guide-open'), 'Guide popup: Esc closes');
+  d.getElementById('gp-open').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  d.getElementById('gp-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  assert.ok(!d.getElementById('gp-err').hidden, 'Guide popup: empty email shows the error');
+  d.getElementById('gp-email').value = 'investor@example.com';
+  d.getElementById('gp-form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise((r) => setTimeout(r, 50));
+  assert.ok(d.getElementById('gp-wrap').hidden && !d.getElementById('gp-done').hidden, 'Guide popup: success state after Klaviyo 202');
+  assert.strictEqual(w.localStorage.getItem('creb_guide_done'), '1', 'Guide popup: remembers the request');
+  assert.strictEqual(d.getElementById('gp-submit').value, 'Get the guide', 'Guide popup: submit label restored');
+  d.getElementById('gp-x').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+  assert.ok(!d.documentElement.classList.contains('is-guide-open'), 'Guide popup: close button closes');
 
   await new Promise((r) => setTimeout(r, 450));
   assert.deepStrictEqual(errors, [], 'Errors on full page: ' + errors.join(' | '));

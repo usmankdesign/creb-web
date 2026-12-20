@@ -2,6 +2,17 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.14.0 — 2026-12-20
+
+One system, Medium weight, light header, bond guide popup.
+
+- Tokens 3.9.0 → 3.10.0. Removed the 55 page-only `stories/*` sizes and `container/stories-inner` (added in 0.13.0, used only by the Testimonials page, which moves to shared tokens in this release; that is why this is a minor and not a major). Added 11 reusable tokens (`section/y-md`, `hero/page-pt`, `hero/page-pb`, `collage/unit`, `container/wide`, `icon/laurel`, `card/video-h`, `card/pad`, `card/pad-lg`, `avatar/md`, `size/quote-lg`), `weight/medium` 500, and `modal/max`, `modal/media`, `modal/media-sm`.
+- Season Sans Medium: buttons, header and drawer CTAs, mega-panel titles, inline action links and `b`/`strong` use 500 (`base.css`). The font file is in Webflow only, never in this repo.
+- Header: hover colours in `components.css` read theme roles instead of fixed white, so the new Light variant works.
+- New `ui/guide-popup.js` + `styles/guide-popup.css`: bond guide dialog. Opens once per session at 50% read (≥768px) or from `[data-creb-guide-open]`; Klaviyo Bond Guide list with stored UTMs/click IDs, PDF download, `guide_popup_view` and `bond_guide_download` dataLayer events; focus trap, Esc/overlay/close, scroll lock, reduced motion. New keys `creb_guide_seen` (sessionStorage) and `creb_guide_done` (localStorage); existing keys untouched. Config in `config.js` (`guidePopup`). Registered in both bundles.
+- Tests: guide popup open/Esc/validation/submit/close; drawer test scoped to the drawer.
+- Webflow (dev site, not published): testimonials classes bound to the shared variables, `is-stories` removed, the 55 old variables deleted; Season Sans Medium uploaded (family Compound Season Sans, 500); Header component variants Dark (default) and Light, Light used on Testimonials; guide popup added to Home.
+
 ## 0.13.1 — 2026-12-20
 
 - Fix: the "Load more" and "Read more" buttons stayed visible when there was nothing more to show, because the button class's `display` beat the browser's `hidden` rule. `testimonials.css` now hides `[data-creb-more][hidden]` and `[data-creb-toggle][hidden]`.
