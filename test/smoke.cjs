@@ -68,6 +68,11 @@ const FULL_PAGE = `
       <ul><li data-creb-item><a href="#a">A</a></li><li data-creb-item><a href="#b">B</a></li><li data-creb-item><a href="#c">C</a></li></ul>
       <button data-creb-more hidden>Load more</button>
     </div>
+    <div data-creb="related" data-creb-max="2" id="rel">
+      <div data-creb-item><a href="/">Current page</a></div><div data-creb-item><a href="/press/a">A</a></div><div data-creb-item><a href="/press/b">B</a></div><div data-creb-item><a href="/press/c">C</a></div>
+    </div>
+    <div data-creb-date="month" id="dt">November 20, 2026</div>
+    <div data-creb-date="month" id="dt2">Not a date</div>
     <article data-creb="read-more" id="rm">
       <div id="rmb" data-creb-clamp><p>Long review text</p></div>
       <button data-creb-toggle aria-expanded="false" aria-controls="rmb" hidden>Read more</button>
@@ -233,6 +238,12 @@ const FULL_PAGE = `
   assert.ok(lmItems.every((x) => !x.hidden), 'Load more reveals the rest');
   assert.ok($('#lm [data-creb-more]').hidden, 'Load more button hides when done');
   assert.strictEqual(d.activeElement.getAttribute('href'), '#c', 'Focus moves to first new item');
+  // Related list: current page dropped, capped at max
+  assert.deepStrictEqual($$('#rel [data-creb-item]').map((x) => x.hidden), [true, false, false, true], 'Related drops the current item and caps the list');
+  // Date format
+  assert.strictEqual($('#dt').textContent, 'Nov 2026', 'Dates shown as month and year');
+  assert.strictEqual($('#dt').getAttribute('title'), 'November 20, 2026', 'Full date kept in title');
+  assert.strictEqual($('#dt2').textContent, 'Not a date', 'Unparseable dates left alone');
   // Read more (jsdom has no layout, so nothing overflows: button stays hidden, text unclamped)
   assert.ok($('#rm [data-creb-toggle]').hidden, 'Read more hidden when text fits');
   assert.ok(!$('#rmb').classList.contains('is-clamped'), 'No clamp when text fits');

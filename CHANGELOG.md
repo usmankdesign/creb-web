@@ -2,6 +2,15 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.22.0 — 2026-12-21
+
+- New module `ui/related`: on a CMS template, the related collection list (`data-creb="related"`, `data-creb-max`) drops the item whose link is the current page and hides anything past `max`. Webflow's API can't filter "not the current item", so the list fetches one extra.
+- New module `ui/date-format`: `data-creb-date="month"` shows a CMS date as "Nov 2026" (the API can't set a date field's display format); the full date stays in `title`; unparseable text is left alone.
+- `components.css`: release card hover (title to `text/accent`, arrow nudges `space/4`; no motion under reduced-motion).
+- `scripts/qa_layout.py`: staging layout check run before any page is reported done (overflow, one H1, section edge spacing).
+- Webflow (no build): Newsroom `/press` and the Press Releases CMS (collection `press`, 14 items, template `/press/{slug}`); section edge rule `is-edge-t` / `is-edge-b` on IRA and About; Header **Overlay** variant for photo heroes; IRA offer moved into the beige band with an inset image.
+- Spec 3.18.0.
+
 ## 0.21.0 — 2026-12-21
 
 - Follow-up Webflow fixes (no new build): Header component gets a **White** variant (beige top bar, white nav) for white heroes, used on How it works; `c-feature` keeps equal halves and only widens the copy column as far as its two-line title needs (`minmax(min-content,1fr)` + nowrap `c-feature__title`, normal wrapping ≤991); FAQ answers max 55% wide on desktop; homepage `c-checklist__item` inset is `icon/check + space/10` (28px) instead of the borrowed `footer/social-gap`, which the 0.18.0 footer retune had shrunk to 14px and pushed the ticks into the text.

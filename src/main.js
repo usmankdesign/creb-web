@@ -34,6 +34,8 @@ import { initRails, initNotices } from './modules/ui/rail.js';
 import { initBottomBar } from './modules/ui/bottom-bar.js';
 import { initBlogFilter } from './modules/ui/blog-filter.js';
 import { initLoadMore } from './modules/ui/load-more.js';
+import { initRelated } from './modules/ui/related.js';
+import { initDateFormat } from './modules/ui/date-format.js';
 import { initReadMore } from './modules/ui/read-more.js';
 import { initStarRating } from './modules/ui/star-rating.js';
 import { initGuidePopup } from './modules/ui/guide-popup.js';
@@ -65,6 +67,8 @@ export var MODULES = [
   ['notices',         initNotices],
   ['bottom-bar',      initBottomBar],
   ['blog-filter',     initBlogFilter],
+  ['date-format',     initDateFormat],
+  ['related',         initRelated],
   ['load-more',       initLoadMore],
   ['read-more',       initReadMore],
   ['star-rating',     initStarRating],

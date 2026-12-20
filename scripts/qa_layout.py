@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Layout QA for redesigned pages on the staging site.
+
+Run before reporting any page as done:
+    python3 scripts/qa_layout.py press ira about-us
+(needs: pip install playwright && playwright install chromium)
+
+Checks, at 1440 and 390:
+  1. No horizontal overflow (scrollWidth == viewport width).
+  2. Exactly one <h1>.
+  3. Section spacing rule (DESIGN-SYSTEM.md, "Spacing rule"):
+     every `l-section is-sm` edge that touches a different background
+     (another colour band, the hero, the footer) has 2 x section/y-sm
+     padding (`is-edge-t` / `is-edge-b`); edges between same-background
+     sections have 1 x section/y-sm.
+Exits 1 on any failure.
+"""
+import sys
+from playwright.sync_api import sync_playwright
+
+BASE = 'https://crebonds.webflow.io/'
+JS = r'''() => {
+  const main = document.querySelector('main') || document.body;
+  const kids = [...main.children].filter(e => e.getBoundingClientRect().height > 0);
+  const footer = document.querySelector('footer, .c-footer');
+  const bg = e => { const c = getComputedStyle(e).backgroundColor; return (c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)') ? 'page' : c; };
+  const probe = document.createElement('div'); probe.style.height = 'var(--_co-spacing---section--y-sm)'; document.body.appendChild(probe);
+  const ysm = probe.getBoundingClientRect().height; probe.remove();
+  const rows = kids.map(e => ({ cls: e.className, id: e.id, bg: bg(e), pt: parseFloat(getComputedStyle(e).paddingTop), pb: parseFloat(getComputedStyle(e).paddingBottom) }));
+  if (footer) rows.push({ cls: 'footer', id: '', bg: 'footer', pt: 0, pb: 0 });
+  const out = [];
+  rows.forEach((r, i) => {
+    if (!/\bl-section\b/.test(r.cls) || !/\bis-sm\b/.test(r.cls)) return;
+    const prev = rows[i - 1], next = rows[i + 1];
+    const prevDiff = !prev || prev.bg !== r.bg;
+    const nextDiff = !next || next.bg !== r.bg;
+    const wantT = (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? 2 * ysm : ysm);
+    const wantB = nextDiff ? 2 * ysm : ysm;
+    if (Math.abs(r.pt - wantT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wantT}`);
+    if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
+  });
+  return { sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, errs: out };
+}'''
+
+fails = 0
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for path in sys.argv[1:] or ['']:
+        for w in (1440, 390):
+            pg = b.new_page(viewport={'width': w, 'height': 900})
+            pg.goto(BASE + path, wait_until='load'); pg.wait_for_timeout(800)
+            r = pg.evaluate(JS)
+            errs = list(r['errs'])
+            if r['sw'] != w: errs.append(f'horizontal overflow: {r["sw"]}px')
+            if r['h1'] != 1: errs.append(f'{r["h1"]} h1 elements')
+            print(f"{'FAIL' if errs else 'ok  '} /{path} @{w}" + ''.join('\n      ' + e for e in errs))
+            fails += bool(errs)
+            pg.close()
+    b.close()
+sys.exit(1 if fails else 0)

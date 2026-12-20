@@ -12,7 +12,7 @@ Custom code and tokens for the redesigned compoundrealestatebonds.com (Webflow).
 1. `git fetch origin main && git rebase origin/main`
 2. `npm ci` (first time in a session)
 3. Edit `tokens/` and `src/` only. Never hand-edit `dist/` or `src/styles/tokens.css` (generated).
-4. `npm run check` must pass.
+4. `npm run check` must pass. After any Webflow page change, publish to staging and run `python3 scripts/qa_layout.py <slugs>`; a page is not reported done until it passes.
 5. Version: patch for fixes, minor for new modules/tokens, major for renamed or removed tokens. Update `package.json`, `CHANGELOG.md`, and the `@vX.Y.Z` in both `webflow/*.html` files.
 6. Commit tokens, src, dist, docs, CHANGELOG, package.json, webflow together, with a message that says what changed and why.
 7. `git tag vX.Y.Z && git push origin main --tags`

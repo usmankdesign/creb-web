@@ -185,3 +185,16 @@ html.is-nav-locked .c-header { z-index: 2001; }
   .c-faq__icon,
   .c-iconbtn { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Release card (newsroom, release template) — hover states Webflow classes
+   can't express on a descendant: title turns accent, arrow nudges right.
+   -------------------------------------------------------------------------- */
+.c-release .c-release__title { transition: color var(--_co-effects---duration--fast) ease; }
+.c-release .c-arrow-link__icon { transition: transform var(--_co-effects---duration--fast) ease; }
+.c-release:hover .c-release__title,
+.c-release:focus-visible .c-release__title { color: var(--_co-theme---text--accent); }
+.c-release:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--4)); }
+@media (prefers-reduced-motion: reduce) {
+  .c-release:hover .c-arrow-link__icon { transform: none; }
+}
