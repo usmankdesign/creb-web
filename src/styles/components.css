@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Components — the parts Webflow classes cannot express.
+   Every c- class (button, link, section head, card, stats, FAQ, CTA band) is
+   styled in Webflow with DS variables; this file adds only:
+     - parent-hover effects on child elements (button arrow nudge)
+     - transforms on hover (interactive card lift)
+     - reduced-motion overrides for both
+   Spec: docs/DESIGN-SYSTEM.md §4.
+   ========================================================================== */
+
+.c-button:hover .c-button__arrow,
+.c-button:focus-visible .c-button__arrow {
+  transform: translate3d(var(--_ds-spacing---space--2), 0, 0);
+}
+
+.c-card.is-interactive:hover,
+.c-card.is-interactive:focus-visible {
+  transform: translate3d(0, calc(var(--_ds-spacing---space--2) * -1), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-button__arrow,
+  .c-card.is-interactive { transition: none; }
+  .c-button:hover .c-button__arrow,
+  .c-button:focus-visible .c-button__arrow,
+  .c-card.is-interactive:hover,
+  .c-card.is-interactive:focus-visible { transform: none; }
+}

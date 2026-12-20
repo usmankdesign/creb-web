@@ -2,6 +2,14 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.6.0 — 2026-12-20
+
+- New `src/styles/components.css`: the effects Webflow classes cannot express (button arrow nudge on parent hover, interactive card lift, reduced-motion overrides). Imported in `main.css`.
+- Webflow CREB II: component classes built on DS variables (`c-button`, `c-link`, `c-section-head`, `c-card`, `c-stats`/`c-stat`, `c-faq`, `c-cta-band` with combos and hover/focus/breakpoint states); `c-card is-deep` and `c-cta-band` switch DS Theme to Dark.
+- Webflow components with props: Button (variants Primary/Secondary/Outline), Section head, Stat, FAQ item. Specimens on the Design System page.
+- `body` tag style bound to DS tokens; `t-` classes reset default margins; two-column grid classes set `grid-template-rows: auto`.
+- Spec §3–§4 and `docs/WEBFLOW.md` §4 updated: on-dark variants removed (theme mode handles dark surfaces).
+
 ## 0.5.0 — 2026-12-20
 
 - **Breaking (tokens):** design system reorganised into scoped collections, matching Webflow 1:1: `DS Primitives`, `DS Theme` (Light/Dark), `DS Typography`, `DS Spacing`, `DS Shape` (Desktop/Mobile), `DS Effects` (code only). CSS names change from `--ds--<token>` to `--_ds-<collection>---<token>` (e.g. `--ds--text--primary` → `--_ds-theme---text--primary`). All repo CSS migrated.

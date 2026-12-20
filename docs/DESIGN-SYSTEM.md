@@ -216,12 +216,12 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 | Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-surface-page/subtle/muted/deep/inverse`, `u-theme-dark`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
 | Component | `c-` | `c-button`, `c-card`, `c-faq`, `c-hero`, `c-nav`, `c-footer` … with elements `c-card__media`, `c-card__body` | appearance of one component |
 
-- **Modifiers and states** are Webflow combo classes on a `c-`/`l-` base: `is-*` for variants (`c-button is-secondary`), `has-*` for optional parts (`c-button has-arrow`), `is-open` / `is-active` / `is-hidden` for states. Combos are scoped to their base class, so they never touch legacy styles of the same name.
+- **Modifiers and states** are Webflow combo classes on a `c-`/`l-` base: `is-*` for variants (`c-button is-secondary`), `is-open` / `is-active` / `is-hidden` for states. Combos are scoped to their base class, so they never touch legacy styles of the same name.
 - **Elements** use BEM-style double underscore: `c-{block}__{element}`.
 - **JS hooks** are attributes, never classes: `data-creb="calculator"`, `data-creb-reveal`, `data-faq-trigger`. Restyling or renaming a class can't break behaviour.
 - **IDs** only for anchors (`#faq`, `#leadership`, `#offices`) and ARIA relationships.
 - **Components** live in Webflow in the folder `DS / …` (e.g. `DS / Navigation / Header`), separate from legacy components.
-- **Forbidden**: any legacy class or variable on a new page; numbered duplicates (`c-button 2`); size-named or page-named classes (`col-425px`, `home-hero-wrap`); colour or spacing on `t-` classes; raw hex/px values in component styles (variables only, except shadows and easings, which Webflow can't store as variables).
+- **Forbidden**: any legacy class or variable on a new page; numbered duplicates (`c-button 2`); size-named or page-named classes (`col-425px`, `home-hero-wrap`); colour or spacing on `t-` classes (each `t-` class does set margin-top/bottom to `space/0`: a reset of Webflow's default heading and paragraph margins, not spacing); raw hex/px values in component styles (variables only, except shadows and easings, which Webflow can't store as variables).
 
 ## 4. Components
 
@@ -231,20 +231,20 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 |---|---|---|---|
 | **Top bar** | black 40px bar, right links (Investor Relations, Newsroom), language menu | — | `nav/lang-menu` |
 | **Header / nav** | logo, primary links, mega-menu panels, Log in (text), Open account (button) | [Theme: dark-hero / light] | `nav/mega-menu`, `nav/drawer` (drawer at ≤991) |
-| **Button** | label, optional arrow | `is-primary` (action/primary), `is-secondary` (ink), `is-outline` (border/default), `is-on-dark` (white-alpha/40 border), `is-pill`, `is-sm` (40px), `is-full`, `has-arrow` | hover darken 150ms, focus ring; min 44px tap |
-| **Text link** | label + animated underline | `is-quiet`, `is-on-dark` | — |
+| **Button** | `c-button` link: label + optional `c-button__arrow` | Webflow component `DS / Actions / Button`: variants **Primary** (action/primary), **Secondary** (action/secondary), **Outline** (border/default); props Label, Link, Show arrow. Class combos for code or one-offs: `is-secondary`, `is-outline`, `is-pill`, `is-sm` (40px desktop, 48px ≤767 for tap size), `is-full`. No on-dark variant: inside `u-theme-dark`, `c-card is-deep` or `c-cta-band` the DS Theme Dark mode recolours all three | hover colour 150ms, 2px focus ring offset 2px; arrow nudges 2px on hover (components.css) |
+| **Text link** | `c-link`: 1px underline at 0.22em offset in border/strong | `is-quiet` (secondary colour, underline on hover only); dark surfaces via theme | hover: accent colour, underline in currentColor, 150ms |
 | **Eyebrow** | 15px/400 accent text | — | — |
-| **Section head** | eyebrow + h2 left, lead right (12-col 6/6); stacks ≤991 | [Align: split / single] | — |
+| **Section head** | `c-section-head`: `__title` (eyebrow + h2, capped at container/narrow) left, `__lead` right (6/6); stacks ≤991 | component `DS / Layout / Section head`: props Eyebrow, Title, Lead, Show eyebrow, Show lead; combo `is-single` | — |
 | **Hero** | dark band, display H1, lead, CTA row, optional media / calculator / KPI strip | [Media: none / image / calculator] [KPI strip] | — |
-| **Stats strip** | 4 KPI cells with dividers in a white `radius/xl` card overlapping the hero edge | [Count 3/4] | optional count-up |
-| **Card** | `radius/xl` surface, padding 32/24 | `is-subtle` (stone), `is-deep` (evergreen), `is-photo` (image + scrim), `is-interactive` (hover lift 2px) | — |
+| **Stats strip** | `c-stats` (white `radius/xl` card, subtle border) of `c-stat` cells (`t-numeral` value + `t-caption` label); dividers on desktop only | component `DS / Data / Stat` (props Value, Label); `c-stats is-3` for three. 4-up → 2×2 ≤991; 3-up stays 3 columns | optional count-up. Values only from the fact registry |
+| **Card** | `c-card`: page surface, border/subtle, `radius/xl`, padding 32 / 24 ≤767, stack/sm gap; `c-card__body` | `is-subtle` (stone, no border), `is-deep` (evergreen + DS Theme Dark), `is-interactive` (whole card is a link: border/strong on hover, lift 2px, focus ring), `is-photo` (to build) | — |
 | **Stacked cards** | sticky card stack with numbered cards, optional popup | [Popup: none / withdraw / interest] | `ui/stacked-cards` (sticky, scale 0.96 behind) |
 | **Popup (glass)** | small card on a photo card, `shadow/popover` | — | appears on enter |
 | **Calculator** | amount readout, slider, result numeral, two CTAs, fine print | [Rate token] [Preset amounts] | `calculators/returns` (daily compounding; rate from `config`) |
 | **Bond snapshot** | 2-col definition table | — | — |
 | **Allocation bars** | labelled horizontal bars (70/20/10) | — | reveal grow |
 | **Logo marquee** | "As featured in" logos, monochrome | — | `ui/marquee` (pauses on hover, stops on reduced motion) |
-| **FAQ** | group title + accordion items | [Items] | `ui/faq` (one open, ARIA disclosure) |
+| **FAQ** | `c-faq` wrapper (`data-creb="faq"`) of `c-faq__item`: `__trigger` (t-h5 question + `__icon` plus), `__panel` > `__answer` rich text | component `DS / Content / FAQ item` (props Question, Answer); `data-creb-faq="multi"` to allow several open | `ui/faq` (one open, ARIA disclosure, height animation; trigger may be a link, the module adds role and keys) |
 | **Review card** | stars, quote, name, date, source | masonry 3/2/1 | — |
 | **Video story card** | thumb, play button, name, line | — | opens live testimonial |
 | **Blog card** | image 16:10, topic chip, title, excerpt, date | `is-featured` | `ui/blog-filter` (chips + search + "Show more", 12 per page) |
@@ -252,7 +252,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Person card** | initials avatar / photo, name, role | — | — |
 | **Office card** | photo, label, address, meeting link | — | — |
 | **Form field** | label, input/select/textarea, help/error | `is-error`, disabled | `forms/*` (Klaviyo, phone input) |
-| **CTA band** | dark `radius/xl` band: heading, phone card, Calendly button, hours | [Variant: call / guide] | — |
+| **CTA band** | `c-cta-band`: deep surface + DS Theme Dark, `radius/xl`, padding 56 / 32·24 ≤767; copy left, `__actions` right, stacks ≤991 | [Variant: call / guide]; phone card and hours to add with the real page | — |
 | **Fine print** | `fine` style, `text/fine`, max 2 lines on desktop where possible | — | `ui/fine-fit` (balances line breaks only) |
 | **Footer** | logo, 5 link columns, social + app badges, legal links, disclosures | — | — |
 | **Bottom bar (mobile)** | sticky Open account + Call | hidden until hero leaves view | `ui/bottom-bar` |
@@ -303,6 +303,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.1.0 (20 Dec 2026): first components built in Webflow (Button, Text link, Section head, Card, Stats strip, FAQ, CTA band); Button, Section head, Stat and FAQ item are Webflow components with props; on-dark variants dropped in favour of the Dark theme mode; `t-` classes reset margins.
 - 3.0.0 (20 Dec 2026): variables reorganised into scoped collections with modes (Theme Light/Dark, Shape Desktop/Mobile); CSS names now `--_ds-<collection>---<token>`; `u-theme-inverse` renamed `u-theme-dark`; `radius/xl-mobile` replaced by the Shape Mobile mode. Season Sans at 400 only.
 - 2.1.0 (18 Dec 2026): Sanomat Web confirmed as the display serif (licensed); serif numeral rule.
 
