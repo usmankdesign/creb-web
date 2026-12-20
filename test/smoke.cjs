@@ -82,9 +82,9 @@ const FULL_PAGE = `
           <input type="email" name="email" id="gp-email" required data-creb-placeholder="What's your email?">
           <input type="submit" value="Get the guide" id="gp-submit">
         </form>
-        <p data-creb-guide-error hidden id="gp-err"></p>
+        <p data-creb-guide-error id="gp-err">Please enter a valid email address.</p>
       </div>
-      <div data-creb-guide-done hidden id="gp-done"><h2>Done</h2></div>
+      <div data-creb-guide-done id="gp-done"><h2>Done</h2></div>
     </div>
   </div>
   <div data-creb="bottom-bar" class="is-hidden"></div>
@@ -246,6 +246,7 @@ const FULL_PAGE = `
 
   // Guide popup: opens from a trigger, traps Esc, validates, submits, shows done
   const gp = d.getElementById('gp');
+  assert.ok(d.getElementById('gp-err').hidden && d.getElementById('gp-done').hidden, 'Guide popup: error and done start hidden without the hidden attribute (Webflow strips it)');
   assert.strictEqual(d.getElementById('gp-email').placeholder, "What's your email?", 'Guide popup: placeholder from data attribute');
   d.getElementById('gp-open').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
   assert.ok(gp.classList.contains('is-open'), 'Guide popup: opens from [data-creb-guide-open]');

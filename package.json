@@ -1,6 +1,6 @@
 {
   "name": "creb-web",
-  "version": "0.14.2",
+  "version": "0.14.3",
   "private": true,
   "description": "Custom CSS/JS and design tokens for the redesigned compoundrealestatebonds.com (Webflow). Served by jsDelivr from version tags.",
   "type": "commonjs",

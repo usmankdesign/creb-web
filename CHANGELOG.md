@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.14.3 — 2026-12-20
+
+- Fix: on the published site the guide popup showed the error line and the "Your guide is on its way" state from the start. Webflow removes the `hidden` attribute when it publishes, so `ui/guide-popup.js` now sets the start state itself (form shown, error and done hidden). Test covers markup without `hidden`.
+
 ## 0.14.2 — 2026-12-20
 
 - Tokens 3.10.1: `footer/pt` 56–96px → 48–72px (390 → 1440). Webflow: `c-footer` bottom padding 56 → 40px (`space/40`; 120px ≤767 kept so the mobile bottom bar never covers the legal text). Header Light variant: top bar on white (`surface/page`) instead of stone.

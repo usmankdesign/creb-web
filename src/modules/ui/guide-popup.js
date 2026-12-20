@@ -85,6 +85,13 @@ export function initGuidePopup() {
   var done = root.querySelector('[data-creb-guide-done]');
   var err = root.querySelector('[data-creb-guide-error]');
   var pdfUrl = root.getAttribute('data-pdf-url') || C.pdfUrl;
+
+  // Set the start state here, not in the markup: Webflow drops the `hidden`
+  // attribute when it publishes, so the error line and the done state would
+  // otherwise show from the start.
+  if (wrap) wrap.hidden = false;
+  if (done) done.hidden = true;
+  if (err) err.hidden = true;
   var isOpen = false;
   var lastFocus = null;
   var closeTimer = null;
