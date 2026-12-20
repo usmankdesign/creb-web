@@ -433,3 +433,13 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 - 2.0.0-draft (18 Dec 2026, later): independent namespace (`ds/` variables, `c- l- t- u-` classes), no reuse of legacy variables, classes or components.
 - 2.0.0-draft (18 Dec 2026): unified spec from Group A measurements; Season Sans; CREB Type and CREB Effects collections; action green #37845e (AA-corrected from #38855f); one section rhythm; container rule; component inventory; migration map.
+
+### IRA additions (2026-12-21)
+| Piece | Classes | Notes |
+|---|---|---|
+| Bleed feature card | `c-feature is-bleed` > `c-feature__media is-bleed` (img `c-feature__img is-bleed`) + `c-feature__copy is-pad` | Image flush to card edge, cover fit; stacks at medium. |
+| Photo tag | `c-photo-tag` | "Illustrative imagery" label, bottom-right of a positioned media box. Dark mode. |
+| Photo frame + overlay | `c-photo-frame` > `c-photo` + `c-photo-frame__over` | Bottom gradient overlay for a caption and app badges (reuses `c-footer__apps`). Dark mode. |
+| Step figures | `c-numbered__row has-fig` + `c-numbered__fig` | Third column with value and caption, right-aligned. |
+| Support, copy first | `c-support__copy is-start` | Copy left, media right. |
+| Chips | `ul.c-chips` > `li.c-chip` (+ `svg.c-chip__icon`) | Pill tags on a light surface. |
