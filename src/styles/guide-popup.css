@@ -35,10 +35,6 @@
 .c-guide__input::placeholder { color: var(--_co-theme---text--tertiary); opacity: 1; }
 .c-guide__input[aria-invalid="true"] { color: var(--_co-theme---text--error); }
 
-/* Webflow adds an empty status div inside the form at runtime; as a flex
-   child it adds a second column gap after the button. */
-.c-guide__form > div:empty { display: none; }
-
 /* State switches the module flips with the hidden attribute. */
 [data-creb-guide-form-wrap][hidden],
 [data-creb-guide-done][hidden],

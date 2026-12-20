@@ -160,6 +160,7 @@
   --_co-typography---leading--subhead: 1.35;
   --_co-typography---leading--button: 1;
   --_co-typography---size--display: min(68px, calc(27.01px + 2.4243vw + 0.0693 * min(0px, 100vw - 390px) + 0.0188 * max(0px, 100vw - 1440px)));
+  --_co-typography---size--page-hero: min(60px, calc(4.308vw - 2.25px));
   --_co-typography---size--h2: min(56px, calc(28.035px + 1.4114vw + 0.0719 * min(0px, 100vw - 390px) + 0.0049 * max(0px, 100vw - 1440px)));
   --_co-typography---size--h3: clamp(22px, calc(16.042px + 1.5276vw), 40px);
   --_co-typography---size--h4: clamp(21px, calc(17.672px + 0.8533vw), 30px);

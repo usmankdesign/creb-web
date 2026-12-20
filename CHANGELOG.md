@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.20.0 — 2026-12-21
+
+- Token: `size/page-hero` = `min(60px, calc(4.308vw - 2.25px))` for `c-page-hero__title` on desktop. The headline was set at `size/display` (up to 68px) and its nowrap lines ran into the video between 992 and 1600px; it now scales with the copy column (60px at 1440, as the artifact).
+- How it works: slug `/how-it-works` (not `/product-overview`), header and footer links updated, Light header variant.
+- Guide popup: the submit button keeps its gap with a left margin instead of flex `column-gap`, so the empty status div Webflow injects into the form no longer doubles the right inset (the 0.19.1 `:empty` rule didn't match it and is removed).
+- Spec 3.16.0.
+
 ## 0.19.1 — 2026-12-21
 
 - Square icon buttons (FAQ toggle, document links): hover/focus turns the border ink; no fill change (Webflow `c-iconbtn:hover` and components.css).
