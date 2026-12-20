@@ -110,6 +110,7 @@ const FULL_PAGE = `
   <span class="copyright-year"></span>
   <div id="cookie-popup"></div>
   <a id="applink" href="https://app.compoundbanc.com/signup">Open account</a>
+  <form id="su" data-creb="signup" data-loc="hiw_hero_form" action="/wf" method="get"><input type="email" name="email" id="su-email"><button type="submit" id="su-go">Get started</button></form>
 `;
 
 (async () => {
@@ -253,6 +254,26 @@ const FULL_PAGE = `
   const href = d.getElementById('applink').getAttribute('href');
   assert.ok(href.includes('gclid=abc123') && href.includes('utm_source=google'), 'Attribution appended: ' + href);
 
+  // Sign-up handoff: invalid email blocks, valid email hands off via a decorated app link (no email in URL by default)
+  {
+    const clicks = [];
+    d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (a && !a.id) { clicks.push(a.getAttribute('href')); e.preventDefault(); } });
+    let wfSubmit = 0;
+    d.addEventListener('submit', () => { wfSubmit++; });
+    const su = d.getElementById('su');
+    d.getElementById('su-email').value = 'nope';
+    su.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    assert.strictEqual(d.getElementById('su-email').getAttribute('aria-invalid'), 'true', 'Signup: invalid email flagged');
+    assert.strictEqual(clicks.length, 0, 'Signup: no handoff on invalid email');
+    d.getElementById('su-email').value = 'investor@example.com';
+    su.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+    assert.strictEqual(clicks.length, 1, 'Signup: one handoff');
+    assert.ok(clicks[0].startsWith('https://app.compoundbanc.com/signup') && clicks[0].includes('gclid=abc123') && clicks[0].includes('utm_source=google'), 'Signup: handoff link decorated by attribution: ' + clicks[0]);
+    assert.ok(!clicks[0].includes('investor'), 'Signup: email kept out of the URL');
+    assert.strictEqual(wfSubmit, 0, 'Signup: Webflow form handler never sees the submit');
+    assert.ok(w.dataLayer.some((e) => e.event === 'signup_start'), 'Signup: dataLayer event');
+  }
+
   // Guide popup: opens from a trigger, traps Esc, validates, submits, shows done
   const gp = d.getElementById('gp');
   assert.ok(d.getElementById('gp-err').hidden && d.getElementById('gp-done').hidden, 'Guide popup: error and done start hidden without the hidden attribute (Webflow strips it)');
@@ -302,6 +323,13 @@ const FULL_PAGE = `
   assert.ok(!pw.document.getElementById('cookie-close'), 'Page bundle: no cookie banner');
   pw.document.getElementById('applink').dispatchEvent(new pw.MouseEvent('click', { bubbles: true, cancelable: true }));
   assert.ok(!pw.document.getElementById('applink').getAttribute('href').includes('gclid'), 'Page bundle: no attribution (creb-site-code owns it)');
+  {
+    const pc = [];
+    pw.document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (a && !a.id) { pc.push(a.getAttribute('href')); e.preventDefault(); } });
+    pw.document.getElementById('su-email').value = 'investor@example.com';
+    pw.document.getElementById('su').dispatchEvent(new pw.Event('submit', { bubbles: true, cancelable: true }));
+    assert.deepStrictEqual(pc, ['https://app.compoundbanc.com/signup'], 'Page bundle: signup hands off to the app link (creb-site-code decorates it)');
+  }
   await new Promise((r) => setTimeout(r, 450));
   assert.deepStrictEqual(perr, [], 'Page bundle errors: ' + perr.join(' | '));
 

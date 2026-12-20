@@ -58,6 +58,15 @@ export const CONFIG = {
     liveHosts: ['compoundrealestatebonds.com', 'www.compoundrealestatebonds.com']
   },
 
+  // Sign-up handoff form (modules/forms/signup-form.js, How it works hero).
+  // emailParam: query parameter the app reads to prefill the email. Empty =
+  // don't send the email (default until the app team confirms a parameter;
+  // URLs land in analytics and logs).
+  signup: {
+    url: 'https://app.compoundbanc.com/signup',
+    emailParam: ''
+  },
+
   // Calculator rates (nominal annual rates)
   rates: {
     creb: 0.085,     // CREB headline rate — used by both calculators

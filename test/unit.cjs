@@ -49,3 +49,13 @@ assert.ok(css.includes('--_co-typography---size--h2: min(56px, calc(28.035px + 1
 assert.ok(!css.includes('--ds--'), 'no legacy --ds-- names left in tokens.css');
 
 console.log('✓ Unit tests passed — calculator maths, token generation');
+
+// Sign-up URL builder
+{
+  const o = esbuild.buildSync({ entryPoints: [path.join(root, 'src/modules/forms/signup-form.js')], bundle: true, format: 'cjs', platform: 'node', write: false });
+  const mm = { exports: {} };
+  new Function('module', 'exports', 'require', o.outputFiles[0].text)(mm, mm.exports, require);
+  const b = mm.exports.buildSignupUrl;
+  assert.strictEqual(b('a@b.co', 'https://app.compoundbanc.com/signup', ''), 'https://app.compoundbanc.com/signup', 'signup url without email param');
+  assert.strictEqual(b('a+b@c.co', 'https://app.compoundbanc.com/signup', 'email'), 'https://app.compoundbanc.com/signup?email=a%2Bb%40c.co', 'signup url with encoded email');
+}

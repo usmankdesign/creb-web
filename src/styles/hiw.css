@@ -1,0 +1,74 @@
+/* ==========================================================================
+   How it works page (/product-overview) — what Webflow classes can't express
+   Pseudo-element rules, transforms, aspect ratios, scroll snapping, focus
+   rings, hover states and reduced-motion overrides for c-page-hero,
+   c-signup, c-video, l-rail, c-earn, c-chat and c-support.
+   Layout, colour and type live on the Webflow classes (see docs/WEBFLOW.md).
+   ========================================================================== */
+
+/* Sign-up form: "or" divider rules either side of the label */
+.c-signup__or::before,
+.c-signup__or::after { content: ""; flex: 1 1 0; height: 1px; background-color: var(--_co-theme---border--rule); }
+.c-signup__input::placeholder { color: var(--_co-theme---text--muted); opacity: 1; }
+.c-signup__input:focus,
+.c-signup__input:focus-visible { outline: none; border-color: var(--_co-theme---border--strong); box-shadow: 0 0 0 3px var(--_co-theme---focus--ring); }
+.c-signup__sso-btn { transition: background-color var(--_co-effects---duration--nav-line), border-color var(--_co-effects---duration--nav-line); }
+.c-signup__sso-btn:hover { border-color: var(--_co-theme---border--strong); background-color: var(--_co-theme---surface--subtle); }
+.c-signup__sso-btn:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 2px; }
+/* Webflow's form wrapper adds margins and status blocks we don't use */
+.c-signup .w-form-done,
+.c-signup .w-form-fail { display: none !important; }
+
+/* Hero video: photo and phone are layered images, play button is centred */
+.c-video { aspect-ratio: 16 / 11; isolation: isolate; }
+.c-video__phone { pointer-events: none; }
+.c-video__play {
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1.6;
+  background-color: color-mix(in srgb, var(--_co-theme---action--bright) 62%, transparent);
+  border: 1px solid var(--_co-primitives---white-alpha--20, rgba(255, 255, 255, 0.2));
+  box-shadow: var(--_co-effects---shadow--float);
+  -webkit-backdrop-filter: var(--_co-effects---filter--glass);
+  backdrop-filter: var(--_co-effects---filter--glass);
+  transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--out), background-color var(--_co-effects---duration--base);
+}
+.c-video:hover .c-video__play,
+.c-video:focus-visible .c-video__play { transform: translate(-50%, -50%) scale(1.06); background-color: var(--_co-theme---action--bright); }
+.c-video:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 3px; }
+@media (max-width: 991px) { .c-video { aspect-ratio: 4 / 3; } }
+
+/* Card rails: native horizontal scroll, snapping to each card, no scrollbar */
+.l-rail {
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--_co-spacing---gutter);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.l-rail::-webkit-scrollbar { display: none; }
+.l-rail > * { scroll-snap-align: start; }
+.l-rail:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 4px; }
+.c-earn__img { pointer-events: none; }
+
+/* Ways to invest: text link sits at the bottom of each card */
+.c-way .c-text-link { margin-top: auto; }
+
+/* Support card */
+.c-chat { box-shadow: var(--_co-effects---shadow--card); }
+.c-support__img { object-fit: cover; }
+.c-support__link { transition: border-color var(--_co-effects---duration--nav-line), background-color var(--_co-effects---duration--nav-line); }
+.c-support__arrow { transition: transform var(--_co-effects---duration--nav-line) var(--_co-effects---ease--out); }
+.c-support__link:hover { border-color: var(--_co-theme---border--strong); }
+.c-support__link:hover .c-support__arrow { transform: translateX(3px); }
+.c-support__link:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 2px; }
+@media (max-width: 767px) { .c-support__media { aspect-ratio: 13 / 16; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-video__play,
+  .c-signup__sso-btn,
+  .c-support__link,
+  .c-support__arrow { transition: none; }
+  .c-video:hover .c-video__play,
+  .c-video:focus-visible .c-video__play { transform: translate(-50%, -50%); }
+  .c-support__link:hover .c-support__arrow { transform: none; }
+  .l-rail { scroll-behavior: auto; }
+}

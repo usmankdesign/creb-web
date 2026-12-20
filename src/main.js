@@ -27,6 +27,7 @@ import { initReveal } from './modules/ui/reveal.js';
 import { initNavDrawer } from './modules/nav/nav-drawer.js';
 import { initNavMenu } from './modules/nav/nav-menu.js';
 import { initFaq } from './modules/ui/faq.js';
+import { initSignupForms } from './modules/forms/signup-form.js';
 import { initMarquee } from './modules/ui/marquee.js';
 import { initFineFit } from './modules/ui/fine-fit.js';
 import { initRails, initNotices } from './modules/ui/rail.js';
@@ -57,6 +58,7 @@ export var MODULES = [
   ['copyright-year',  initCopyrightYear],
   ['reveal',          initReveal],
   ['faq',             initFaq],
+  ['signup-forms',    initSignupForms],
   ['marquee',         initMarquee],
   ['fine-fit',        initFineFit],
   ['rails',           initRails],

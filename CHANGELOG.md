@@ -2,6 +2,17 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.19.0 — 2026-12-21
+
+How it works page (`/product-overview`, dev site) from the How It Works artifact, on the master design system.
+
+- Webflow: page built from Home's shell. New components `c-page-hero`, `c-signup`, `c-video`, `l-rail`, `c-earn`, `c-feature` (CO Theme Dark mode), `c-ways`/`c-way`, `c-support`, `c-chat`; utilities `u-text-center`, `u-show-mobile`. Reuses `c-press`, `c-step`, `c-rail-bar`, `c-section-head`, buttons, `c-text-link`, `c-legal`, FAQ.
+- Tokens: `hero/split-pt`, `form/max`, `rail/card`, `video/play-w`, `feature/py`, `feature/px`, `chat/w`; `footer/band-h` added to tokens.json (it existed in Webflow since 0.18.0).
+- JS: `forms/signup-form` (email check, blocks Webflow's submit, hands off to the app sign-up through a link click so attribution decorates it; `CONFIG.signup`). In both bundles. Tests for the handoff and URL builder.
+- CSS: `styles/hiw.css` (divider rules, focus rings, play button, rail snapping, hovers, reduced motion).
+- Header and footer "How it works" links now go to `/product-overview`.
+- Spec 3.15.0.
+
 ## 0.18.1 — 2026-12-21
 
 - Token: `tracking/text` (Season Sans letter-spacing, every page) tightened from `max(0px, calc(0.48px - 0.02em))` to `calc(0.32px - 0.025em)`.
