@@ -35,7 +35,7 @@
 }
 
 .creb-tel-flag .creb-tel-code {
-  font-weight: 500;
+  font-weight: var(--ds--weight--regular, 400);
   letter-spacing: -0.01em;
   opacity: 0.7;
 }

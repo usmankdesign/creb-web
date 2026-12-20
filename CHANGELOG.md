@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.4.0 — 2026-12-20
+
+- **Breaking (tokens):** removed `weight/medium` and `weight/semibold`. Season Sans is used at 400 only (decision 2026-12-20); `t-ui`, `t-label` and `t-eyebrow` are 400. Removed from Webflow CREB II as well.
+- `phone-input.css` uses `--ds--weight--regular` instead of a raw 500.
+- Webflow: internal Design System specimen page on CREB II (`/design-system`, not published).
+
 ## 0.3.1 — 2026-12-20
 
 - Webflow: design system built on the CREB II dev project. All `ds/` variables in the default collection (Base + Inverse modes) so CSS names match `tokens.css` exactly; documented in `docs/WEBFLOW.md` and spec §2.

@@ -101,7 +101,7 @@ Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on gr
 | `family/display` | `"Sanomat Web", Georgia, "Times New Roman", serif` — **Sanomat (Commercial Type), licensed Dec 2026**, Regular 400, web file `Sanomat-Regular-Web.woff2`. Replaces Compound Arizona, which the artifacts render; display sizes, leading and tracking are re-checked on the dev build against the artifacts. |
 | `family/text` | `"Compound Season Sans", system-ui, -apple-system, "Segoe UI", sans-serif` |
 
-**Weights**: `weight/regular 400` · `weight/medium 500` · `weight/semibold 600` (⚑ Season Sans Medium/SemiBold files not supplied yet; until then 500/600 render Regular. The browser is not allowed to fake bold.)
+**Weights**: one weight only, `weight/regular 400`, for both families (decision 2026-12-20: Season Sans is used at 400 only). Hierarchy comes from size, family, colour and case, never from bold. The browser is not allowed to fake bold (`font-synthesis: none`).
 
 **Display scale (serif, weight 400)** — fluid 390→1440px
 
@@ -124,10 +124,10 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 | `lead` | `clamp(16px, calc(15.26px + 0.190vw), 19px)` (16 → 18) | 1.50 | 400 | Hero sub, section intros |
 | `ui-lg` | `clamp(15px, calc(14.94px + 0.143vw), 17px)` (15.5 → 17) | 1.30 | 400 | Nav links, footer links, list rows |
 | `body` | `clamp(14px, calc(13.94px + 0.143vw), 16.5px)` (14.5 → 16) | 1.55 | 400 | Paragraphs, card copy |
-| `ui` | 15px | 1.00 (single line) / 1.30 (wrapping) | 500 | Buttons, tabs, chips, form labels |
+| `ui` | 15px | 1.00 (single line) / 1.30 (wrapping) | 400 | Buttons, tabs, chips, form labels |
 | `body-sm` | `clamp(13px, calc(12.63px + 0.095vw), 14px)` (13 → 14) | 1.50 | 400 | Secondary copy, meta |
-| `label` | 13.5px | 1.30 | 500 | Card labels, table headers |
-| `eyebrow` | 15px | 1.20 | 500 | Section eyebrows (`text/accent`) |
+| `label` | 13.5px | 1.30 | 400 | Card labels, table headers |
+| `eyebrow` | 15px | 1.20 | 400 | Section eyebrows (`text/accent`) |
 | `caption` | `clamp(12px, calc(11.81px + 0.048vw), 12.5px)` | 1.50 | 400 | Captions, dates, footnotes |
 | `fine` | `clamp(10.5px, calc(10.81px + 0.048vw), 11.5px)` | 1.55 | 400 | Disclaimers (never below 10.5px; the fit script may tighten line breaks, not size) |
 
@@ -233,7 +233,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Header / nav** | logo, primary links, mega-menu panels, Log in (text), Open account (button) | [Theme: dark-hero / light] | `nav/mega-menu`, `nav/drawer` (drawer at ≤991) |
 | **Button** | label, optional arrow | `is-primary` (action/primary), `is-secondary` (ink), `is-outline` (border/default), `is-on-dark` (white-alpha/40 border), `is-pill`, `is-sm` (40px), `is-full`, `has-arrow` | hover darken 150ms, focus ring; min 44px tap |
 | **Text link** | label + animated underline | `is-quiet`, `is-on-dark` | — |
-| **Eyebrow** | 15px/500 accent text | — | — |
+| **Eyebrow** | 15px/400 accent text | — | — |
 | **Section head** | eyebrow + h2 left, lead right (12-col 6/6); stacks ≤991 | [Align: split / single] | — |
 | **Hero** | dark band, display H1, lead, CTA row, optional media / calculator / KPI strip | [Media: none / image / calculator] [KPI strip] | — |
 | **Stats strip** | 4 KPI cells with dividers in a white `radius/xl` card overlapping the hero edge | [Count 3/4] | optional count-up |
