@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.8.0 — 2026-12-20
+
+- **Fidelity pass against the homepage artifact** (`docs/FIDELITY.md`, measurements in `docs/fidelity/`, harness in `scripts/fidelity/`). Tokens refit so Webflow output equals the artifact at 1920/1440/1280/1024/768/390/360: gutter, display and H2 (incl. mobile rules), body 16/14, eyebrow 15/14.5/14 at leading 1.3, button 16px/leading 1/padding 20 (46px ≤991, 15px and 16px padding on mobile), nav button 44px.
+- New tokens: `stone/220`, `stone/240`, `border/rule`, `border/control`, `space/18`, `space/36`, `button/h-compact`, `section-head/gap`, `section-head/mb`, `container/lead(-md)`, `radius/tile`, `size/button`, `size/intro(-sm)`, `size/subhead(-sm)`, `size/eyebrow-md/-sm`, `size/body-mobile`, `size/display-mobile`, `size/h2-mobile`, `leading/intro`, `leading/subhead`, `leading/button`.
+- Webflow: new type styles `t-intro` and `t-subhead`; section head (title + 440px lead), FAQ (Season Sans question, ink top rule, warm dividers, boxed icon) and button rebuilt to the measured values.
+
 ## 0.7.0 — 2026-12-20
 
 - **Breaking (tokens):** the design system is named **CO** (Compound). Collections renamed `DS …` → `CO …` in Webflow (renamed in place, so every binding and ID is kept) and in `tokens/tokens.json`; CSS names change from `--_ds-<collection>---…` to `--_co-<collection>---…`. All repo CSS and tests migrated. Component folders `CO / Actions`, `CO / Layout`, `CO / Data`, `CO / Content`.

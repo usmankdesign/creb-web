@@ -27,6 +27,8 @@ Secondary reference (Group B, Nov 23–29): Bond Overview v19, How It Works, IRA
 
 ## 2. Tokens
 
+> **Values:** `tokens/tokens.json` is canonical for every token value, and `docs/FIDELITY.md` records the artifact measurements behind them (refit 20 Dec 2026: gutter, display, H2, body, eyebrow, button, section head, FAQ). Where a table below disagrees with tokens.json, tokens.json wins; the tables are being brought in line component by component.
+
 Token names below are written without their collection. In Webflow the design system is **six scoped variable collections**, each with its own modes, the way a library is organised in Figma: `CO Primitives` (raw palette, never used by components directly), `CO Theme` (semantic colour; modes **Light** and **Dark**), `CO Typography`, `CO Spacing`, `CO Shape` (radii; modes **Desktop** and **Mobile**, Mobile applies automatically at ≤767px), and `CO Effects` (shadows, easings, durations: repo-only, because Webflow has no variable type for them). Webflow derives each CSS name from collection + token: `--_<collection-slug>---<token with / as -->`, e.g. `CO Theme` · `text/primary` → `--_co-theme---text--primary`. The repo's `tokens.css` emits exactly those names as zero-specificity fallbacks, so Webflow classes and repo CSS read the same variables. No legacy variable uses the `--_co-` prefix.
 
 ### 2.1 Colour primitives — `CO Primitives`
@@ -305,6 +307,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.3.0 (20 Dec 2026): tokens refit to measured artifact values (see FIDELITY.md); new `t-intro`, `t-subhead`; fidelity contract (identical at 1920/1440/1280/1024/768/390/360).
 - 3.2.0 (20 Dec 2026): system named CO: collections and CSS names `DS` → `CO` (`--_ds-` → `--_co-`), component folders `CO / …`; class prefixes unchanged (see §3 Naming).
 - 3.1.0 (20 Dec 2026): first components built in Webflow (Button, Text link, Section head, Card, Stats strip, FAQ, CTA band); Button, Section head, Stat and FAQ item are Webflow components with props; on-dark variants dropped in favour of the Dark theme mode; `t-` classes reset margins.
 - 3.0.0 (20 Dec 2026): variables reorganised into scoped collections with modes (Theme Light/Dark, Shape Desktop/Mobile); CSS names now `--_co-<collection>---<token>`; `u-theme-inverse` renamed `u-theme-dark`; `radius/xl-mobile` replaced by the Shape Mobile mode. Season Sans at 400 only.
