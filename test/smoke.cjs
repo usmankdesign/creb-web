@@ -61,6 +61,11 @@ const FULL_PAGE = `
     </div>
   </main>
   <div data-creb="bottom-bar" class="is-hidden"></div>
+  <div id="burger" data-creb-nav-open="nav-drawer" aria-expanded="false">menu</div>
+  <div class="c-drawer" id="nav-drawer" data-creb="nav-drawer" aria-hidden="true">
+    <div data-creb-nav-close></div>
+    <div role="dialog"><div id="dclose" data-creb-nav-close role="button" tabindex="0">x</div><a id="dlink" href="#a">A</a></div>
+  </div>
   <form><input type="tel" name="phone"></form>
   <form class="klaviyo-form" data-klaviyo-list-id="TEST"><input name="email" value="a@b.co"></form>
   <span class="copyright-year"></span>
@@ -127,6 +132,24 @@ const FULL_PAGE = `
   s.value = 'zzz';
   s.dispatchEvent(new w.Event('input', { bubbles: true }));
   assert.ok(!$('[data-creb-empty]').hidden, 'Empty state');
+
+  // Nav drawer: opens, aria wired, scroll locked, closes on Esc / close / link
+  const burger = $('#burger'), drawer = $('#nav-drawer');
+  assert.strictEqual(burger.getAttribute('role'), 'button', 'Burger gets role=button');
+  burger.click();
+  assert.ok(drawer.classList.contains('is-open'), 'Drawer opens');
+  assert.strictEqual(drawer.getAttribute('aria-hidden'), 'false', 'Drawer aria-hidden false');
+  assert.strictEqual(burger.getAttribute('aria-expanded'), 'true', 'Burger aria-expanded');
+  assert.strictEqual(d.documentElement.style.overflow, 'hidden', 'Scroll locked');
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.ok(!drawer.classList.contains('is-open'), 'Esc closes');
+  burger.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  assert.ok(drawer.classList.contains('is-open'), 'Enter opens');
+  $('#dclose').click();
+  assert.ok(!drawer.classList.contains('is-open'), 'Close button closes');
+  assert.strictEqual(d.documentElement.style.overflow, '', 'Scroll unlocked');
+  burger.click(); $('#dlink').click();
+  assert.ok(!drawer.classList.contains('is-open'), 'Link closes');
 
   // Carried-over modules
   assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');

@@ -26,3 +26,61 @@
   .c-card.is-interactive:hover,
   .c-card.is-interactive:focus-visible { transform: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Header — hover underline on primary links (pseudo-element, code only)
+   -------------------------------------------------------------------------- */
+.c-header__link::after {
+  content: "";
+  position: absolute;
+  left: var(--_co-spacing---nav--link-x);
+  right: var(--_co-spacing---nav--link-x);
+  bottom: var(--_co-spacing---space--8);
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard);
+}
+.c-header__link:hover::after,
+.c-header__link:focus-visible::after,
+.c-header__link[aria-current="page"]::after { transform: scaleX(1); }
+.c-header__utility-link:hover,
+.c-header__utility-link:focus-visible { color: var(--_co-primitives---neutral--0); }
+.c-header__login:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+.c-header__cta { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-header__cta:hover { background-color: var(--_co-theme---action--primary-hover); border-color: var(--_co-theme---action--primary-hover); }
+
+/* --------------------------------------------------------------------------
+   Nav drawer — open state (class set by modules/nav/nav-drawer.js)
+   -------------------------------------------------------------------------- */
+.c-drawer { transition: visibility 0s linear var(--_co-effects---duration--drawer); }
+.c-drawer__overlay { transition: opacity var(--_co-effects---duration--drawer) var(--_co-effects---ease--standard); }
+.c-drawer__panel {
+  right: calc(var(--_co-spacing---drawer--w) * -1);
+  box-shadow: var(--_co-effects---shadow--drawer);
+  transition: right var(--_co-effects---duration--drawer) var(--_co-effects---ease--standard);
+}
+.c-drawer.is-open { visibility: visible; transition: none; }
+.c-drawer.is-open .c-drawer__overlay { opacity: 0.6; }
+.c-drawer.is-open .c-drawer__panel { right: 0; }
+@media screen and (min-width: 992px) { .c-drawer { display: none; } }
+
+/* --------------------------------------------------------------------------
+   Footer — link hover, bottom bar shadow / safe area / equal buttons
+   -------------------------------------------------------------------------- */
+.c-footer__link:hover,
+.c-footer__link:focus-visible { text-decoration: underline; text-underline-offset: 0.22em; }
+.c-footer__social-link svg { display: block; width: 100%; height: 100%; }
+.c-bottom-bar {
+  box-shadow: var(--_co-effects---shadow--bottom-bar);
+  padding-bottom: calc(var(--_co-spacing---space--10) + env(safe-area-inset-bottom));
+}
+.c-bottom-bar > * { flex: 1 1 0; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-header__link::after,
+  .c-drawer,
+  .c-drawer__overlay,
+  .c-drawer__panel { transition: none; }
+}

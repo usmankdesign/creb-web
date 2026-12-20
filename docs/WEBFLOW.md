@@ -47,16 +47,22 @@ Built so far (Design System page, 20 Dec 2026). Classes carry the look; Webflow 
 | Section head (`CO / Layout`) | `c-section-head` | Eyebrow, Title, Lead, Show eyebrow, Show lead | — (use combo `is-single` on the root for one column) |
 | Stat (`CO / Data`) | `c-stat` | Value, Label | — (place in a `c-stats` / `c-stats is-3` block) |
 | FAQ item (`CO / Content`) | `c-faq__item` | Question, Answer (rich text) | — (place in a `c-faq` block with `data-creb="faq"`) |
+| Header (`CO / Layout`) | `c-header` | — (site-wide; edit links once in the component) | — |
+| Nav drawer (`CO / Layout`) | `c-drawer` (`id="nav-drawer"`, `data-creb="nav-drawer"`) | — | — |
+| Footer (`CO / Layout`) | `c-footer` (`data-creb="footer"`) | — | — |
+| Bottom bar (`CO / Layout`) | `c-bottom-bar` (`data-creb="bottom-bar"`, starts `is-hidden`) | — | — |
+
+Page skeleton: Header → `main` (hero section carries `data-creb-hero`) → Footer → Nav drawer → Bottom bar. The header is absolute, so the hero's top padding (`hero/top`) clears it. Logo: asset `compound-reb-wordmark-white.svg` (taken from the approved artifact).
 
 Class-only (no component yet, composed per page): `c-link` (+`is-quiet`), `c-card` (+`is-subtle`, `is-deep`, `is-interactive`), `c-stats`, `c-faq`, `c-cta-band`.
 
-Still to build: Top bar, Header [Theme], Footer, Hero [Media, KPI], Stacked cards, Calculator, Review card, Video story card, Blog card, Press row, Person card, Office card, Fine print, Bottom bar, Bond guide popup, Form field.
+Still to build: Hero [Media, KPI], Stacked cards, Calculator, Review card, Video story card, Blog card, Press row, Person card, Office card, Fine print, Bond guide popup, Form field, and the header's language menu (Español is a plain link for now).
 
 Global tag style: `body` is bound to CO Typography/Theme (family/text, size/body, leading/body, text/primary on surface/page). Webflow's default h1–h6/p margins are reset by every `t-` class.
 
 Behaviour is attached with `data-creb` / `data-*` custom attributes (Element settings › Custom attributes), never by class.
 
-**Quirks found while building components**: a grid class with a literal two-column template gets an implicit second row (`auto auto`) in Webflow; every two-column grid class therefore sets `grid-template-rows: auto`. Webflow element types: a `<button>` written in HTML becomes a Link; a `<span>` cannot take a text binding, so bindable text uses a TextBlock/Paragraph/Heading.
+**Quirks found while building components**: the WHTML builder keeps `var(--_co-…)` in CSS as raw text instead of binding it, so every property is bound afterwards with `variable_as_value` (script: generate update_style actions from the component CSS); it maps `column-gap`/`row-gap` to `grid-column-gap`/`grid-row-gap`; inline SVG becomes editable DOM elements. Also: a grid class with a literal two-column template gets an implicit second row (`auto auto`) in Webflow; every two-column grid class therefore sets `grid-template-rows: auto`. Webflow element types: a `<button>` written in HTML becomes a Link; a `<span>` cannot take a text binding, so bindable text uses a TextBlock/Paragraph/Heading.
 
 ## 5. Pages
 

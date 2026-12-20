@@ -239,8 +239,8 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 
 | Component | Anatomy | Variants / props | Behaviour |
 |---|---|---|---|
-| **Top bar** | black 40px bar, right links (Investor Relations, Newsroom), language menu | — | `nav/lang-menu` |
-| **Header / nav** | logo, primary links, mega-menu panels, Log in (text), Open account (button) | [Theme: dark-hero / light] | `nav/mega-menu`, `nav/drawer` (drawer at ≤991) |
+| **Header** (incl. top bar) | `c-header` (absolute over the hero, CO Theme Dark): `__top` black 40px utility bar (≥992: Investor Relations, Newsroom, Español), `__bar` 84px (72 ≤991) with `__logo-img` (`logo/w` fluid 129.6 → 137 → 145.8), `__nav` of `__link` (`size/nav` 14 → 15, padding `nav/link-x` 7 → 12, from 1024 to 1440), `__login`, `__cta` (44px, `nav/cta-x`), `__burger` (40px, ≤991) | component `CO / Layout / Header` | link underline on hover (components.css); burger `data-creb-nav-open="nav-drawer"` |
+| **Nav drawer** | `c-drawer` (fixed, z 200) > `__overlay` (ink at 0.6 when open) + `__panel` (`drawer/w` 294, white, `radius/lg` left, `shadow/drawer`): `__head` 72px with `__close`, `__list` of `__link` (17px, 11px padding), `__actions` with `__cta` / `__login` (48px, 16px) | component `CO / Layout / Nav drawer` (place once per page after the Header) | `nav/nav-drawer` (open/close, focus trap, Esc, scroll lock, returns focus) |
 | **Button** | `c-button` link: label + optional `c-button__arrow` | Webflow component `CO / Actions / Button`: variants **Primary** (action/primary), **Secondary** (action/secondary), **Outline** (border/default); props Label, Link, Show arrow. Class combos for code or one-offs: `is-secondary`, `is-outline`, `is-pill`, `is-sm` (40px desktop, 48px ≤767 for tap size), `is-full`. No on-dark variant: inside `u-theme-dark`, `c-card is-deep` or `c-cta-band` the CO Theme Dark mode recolours all three | hover colour 150ms, 2px focus ring offset 2px; arrow nudges 2px on hover (components.css) |
 | **Text link** | `c-link`: 1px underline at 0.22em offset in border/strong | `is-quiet` (secondary colour, underline on hover only); dark surfaces via theme | hover: accent colour, underline in currentColor, 150ms |
 | **Eyebrow** | 15px/400 accent text | — | — |
@@ -264,8 +264,8 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Form field** | label, input/select/textarea, help/error | `is-error`, disabled | `forms/*` (Klaviyo, phone input) |
 | **CTA band** | `c-cta-band`: deep surface + CO Theme Dark, `radius/xl`, padding 56 / 32·24 ≤767; copy left, `__actions` right, stacks ≤991 | [Variant: call / guide]; phone card and hours to add with the real page | — |
 | **Fine print** | `fine` style, `text/fine`, max 2 lines on desktop where possible | — | `ui/fine-fit` (balances line breaks only) |
-| **Footer** | logo, 5 link columns, social + app badges, legal links, disclosures | — | — |
-| **Bottom bar (mobile)** | sticky Open account + Call | hidden until hero leaves view | `ui/bottom-bar` |
+| **Footer** | `c-footer` (CO Theme Dark, padding `footer/pt` 56 → 96, bottom 56 / 120 ≤767 for the bar): `__top` logo (288, full width ≤767) + `__cols` 5 → 3 (≤991) → 2 (≤767) of `__heading` (16px, text/fine) and `__list` of `__link` (`size/ui-lg`); `__mid` social (24px icons, 30px gap) + app badges (44px, `radius/badge` 7) over a `border/emphasis` rule (`footer/mid-*` fluid); `__legal` links (14px underlined) and disclosures (`size/caption`, text/secondary) | component `CO / Layout / Footer` | link underline on hover (components.css) |
+| **Bottom bar (mobile)** | `c-bottom-bar` (≤767, fixed, white, `radius/lg` top, `shadow/bottom-bar`, safe-area padding): Secondary (ink) "Open account" + Outline "Book a call" buttons, equal width | component `CO / Layout / Bottom bar` | `ui/bottom-bar` (hidden while the hero or the footer is on screen) |
 | **Bond guide popup** | modal with cover, email form | — | `forms/bond-guide` (once per session at 50% scroll) |
 
 ## 5. Responsive rules
@@ -313,6 +313,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.5.0 (20 Dec 2026): Header, Nav drawer, Footer and Bottom bar built as CO / Layout components from measured artifact values; new tokens `size/nav, ui-md, ui-sm, menu, micro`, `header/bar`, `logo/w`, `nav/link-x`, `nav/cta-x`, `footer/*`, `drawer/*`, `radius/badge`, theme `text/utility`, `border/emphasis`, effects `duration/drawer`, `shadow/drawer`, `shadow/bottom-bar`. Rule: every page uses this system; page artifacts are matched in layout and content, sizes come from the shared fluid tokens.
 - 3.4.0 (20 Dec 2026): fluid-first. Every size token is one expression, exact on the artifact at 390 and 1440 and following its rule outside; stepped `-mobile`, `-md`, `-sm` size tokens and `button/h-compact` removed; new `button/px`, `button/gap`, `faq/py`, `faq/gap`, `faq/icon`, `faq/answer-pr`; breakpoints now carry layout only.
 - 3.3.0 (20 Dec 2026): tokens refit to measured artifact values (see FIDELITY.md); new `t-intro`, `t-subhead`; fidelity contract (identical at 1920/1440/1280/1024/768/390/360).
 - 3.2.0 (20 Dec 2026): system named CO: collections and CSS names `DS` → `CO` (`--_ds-` → `--_co-`), component folders `CO / …`; class prefixes unchanged (see §3 Naming).

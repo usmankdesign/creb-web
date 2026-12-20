@@ -13,6 +13,12 @@ The approved artifacts (claude.ai "CREB homepage revamp" and its About, Contact,
   2. Season Sans at **400 only** (the artifact uses 500 for buttons, eyebrows and FAQ questions).
   3. Action green is the AA-corrected `#37845e` (artifact `#38855f`).
 
+## All pages
+
+Every page (homepage, About, Contact, Customers, Press, Blog and future ones) is built from this one CO system. A page's artifact is matched for layout, content, order, components and colour; its type and spacing come from the shared fluid tokens (the homepage roles), even where an older page artifact used a slightly different size (for example the About artifact's mobile H2 is 28.4px, the system's is 33.5px). A page may add a token only when no existing role fits, and only after measuring it.
+
+Layout breakpoints are Webflow's (991 / 767 / 479). Where the artifact switches layout at another width (the footer goes to three columns at 1100px in the artifact, at 991px in Webflow), the layout matches on both sides of the range but switches at Webflow's breakpoint.
+
 ## How each token is built
 
 `fit_fluid.py` turns two anchors plus the artifact's slope outside them into one CSS expression:
@@ -47,6 +53,10 @@ Data: `docs/fidelity/roles-homepage.json` (sampled values), `docs/fidelity/fluid
 | section-head/mb | 46 | 74.88 | to 78 above |
 | button/h · px · gap | 46 · 16 · 6 | 48 · 20 · 14 | |
 | faq/py · gap · icon · answer-pr | 18 · 16 · 36 · 0 | 20 · 24 · 40 · 64 | |
+
+Header and footer (sampled with `scripts/fidelity/sample_boxes.py`, 20 Dec): `logo/w` 129.6 · 137 · 145.8 (390 · 1440 · 1920); `size/nav` 14 → 15 and `nav/link-x` 7 → 12 and `nav/cta-x` 16 → 20 (1024 → 1440, the range the desktop nav exists in); `footer/pt` 56 → 96; `footer/head-gap` 18 → 30; `footer/mid-mt` 56 → 110; `footer/mid-pb` 32 → 48; `footer/mid-gap` 24 → 48. Canvas readback at 1059px matched every expression.
+
+Intentional differences in header/footer: weights stay 400 (artifact uses 500/600 on the CTA, app badges and badge captions, and 700 on "Forward Looking Statements" and the copyright line); the language dropdown is a plain "Español" link until the menu component is built.
 
 Still stepped on purpose (layout, not size): `container/lead` (440 desktop, 560 tablet/mobile), `section-head/gap` (6vw, only used when two columns exist), card / stats / CTA band padding (to be measured with those components).
 

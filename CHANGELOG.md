@@ -2,6 +2,16 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.10.0 — 2026-12-20
+
+Header, nav drawer, footer and mobile bottom bar.
+
+- New Webflow components in `CO / Layout`: Header (utility bar, logo, primary nav, Log in, Open account, burger), Nav drawer, Footer (five columns, social, app badges, legal), Bottom bar. Measured from the homepage artifact at 360–1920 with the new `scripts/fidelity/sample_boxes.py`; sizes are fluid tokens anchored on the artifact.
+- New module `modules/nav/nav-drawer.js` (open/close, focus trap, Esc, overlay and link close, scroll lock, focus return), in both bundles. `ui/bottom-bar` now also hides while the footer is on screen, as in the artifact.
+- `components.css`: header link underline, drawer open state and motion, footer link hover, bottom bar shadow, safe-area padding and equal-width buttons; all respect reduced motion.
+- Tokens (3.5.0): `size/nav, ui-md, ui-sm, menu, micro`, `header/bar`, `logo/w`, `nav/link-x`, `nav/cta-x`, `footer/pt, head-gap, mid-mt, mid-pb, mid-gap, social-gap, legal-gap, pb-bar, logo-w`, `drawer/w, link-y`, `radius/badge`, primitives `white-alpha/72, white-alpha/85, ink-alpha/25`, theme `text/utility`, `border/emphasis`, effects `duration/drawer`, `shadow/drawer`, `shadow/bottom-bar`.
+- Rule recorded in FIDELITY.md: every page uses the one CO system; page artifacts are matched for layout and content, sizes come from the shared tokens.
+
 ## 0.9.0 — 2026-12-20
 
 Fluid-first sizing. Breaking for token consumers (stepped size tokens removed).
