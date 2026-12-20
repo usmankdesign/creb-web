@@ -64,8 +64,16 @@ const FULL_PAGE = `
   <div id="burger" data-creb-nav-open="nav-drawer" aria-expanded="false">menu</div>
   <div class="c-drawer" id="nav-drawer" data-creb="nav-drawer" aria-hidden="true">
     <div data-creb-nav-close></div>
-    <div role="dialog"><div id="dclose" data-creb-nav-close role="button" tabindex="0">x</div><a id="dlink" href="#a">A</a></div>
+    <div role="dialog">
+      <div data-creb="nav-root"><div id="dclose" data-creb-nav-close role="button" tabindex="0">x</div><button id="dsub" data-creb-nav-sub="sub-a">Bonds</button><a id="dlink" href="#a">A</a></div>
+      <div data-creb="nav-screen" id="sub-a" aria-hidden="true"><button id="dback" data-creb-nav-back>Back</button><a href="#b">B</a></div>
+    </div>
   </div>
+  <ul data-creb="nav-menu">
+    <li data-creb="nav-item" id="ni1"><button id="nt1" data-creb-nav-trigger="np1" aria-expanded="false"><span>Bond</span></button><div data-creb="nav-panel" id="np1"><a id="np1a" href="#p">P</a></div></li>
+    <li data-creb="nav-item" id="ni2"><button id="nt2" data-creb-nav-trigger="np2" aria-expanded="false"><span>Company</span></button><div data-creb="nav-panel" id="np2"></div></li>
+  </ul>
+  <div data-creb="lang" id="lang"><button id="lt" data-creb-lang-trigger="lm" aria-expanded="false">English</button><div data-creb="lang-menu" id="lm"><a href="#en">English</a></div></div>
   <form><input type="tel" name="phone"></form>
   <form class="klaviyo-form" data-klaviyo-list-id="TEST"><input name="email" value="a@b.co"></form>
   <span class="copyright-year"></span>
@@ -150,6 +158,34 @@ const FULL_PAGE = `
   assert.strictEqual(d.documentElement.style.overflow, '', 'Scroll unlocked');
   burger.click(); $('#dlink').click();
   assert.ok(!drawer.classList.contains('is-open'), 'Link closes');
+  // Drawer sub-screens and lock class
+  burger.click();
+  assert.ok(d.documentElement.classList.contains('is-nav-locked'), 'Lock class set');
+  $('#dsub').click();
+  assert.ok($('#sub-a').classList.contains('is-on'), 'Sub-screen opens');
+  assert.ok($('[role="dialog"]').classList.contains('is-sub'), 'Panel marked is-sub');
+  assert.strictEqual($('[data-creb="nav-root"]').getAttribute('aria-hidden'), 'true', 'Root hidden from AT');
+  $('#dback').click();
+  assert.ok(!$('#sub-a').classList.contains('is-on'), 'Back closes sub-screen');
+  $('#dsub').click(); $('#dclose').click();
+  assert.ok(!$('#sub-a').classList.contains('is-on'), 'Closing the drawer resets sub-screens');
+  assert.ok(!d.documentElement.classList.contains('is-nav-locked'), 'Lock class removed');
+
+  // Desktop nav menu: click opens, one at a time, Esc and outside click close
+  $('#nt1').click();
+  assert.ok($('#ni1').classList.contains('is-open'), 'Panel opens on click');
+  assert.strictEqual($('#nt1').getAttribute('aria-expanded'), 'true', 'Trigger aria-expanded');
+  $('#nt2').click();
+  assert.ok(!$('#ni1').classList.contains('is-open') && $('#ni2').classList.contains('is-open'), 'Only one panel open');
+  $('#ni2').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.ok(!$('#ni2').classList.contains('is-open'), 'Esc closes panel');
+  $('#nt1').click(); d.body.click();
+  assert.ok(!$('#ni1').classList.contains('is-open'), 'Outside click closes panel');
+  // Language menu
+  $('#lt').click();
+  assert.ok($('#lang').classList.contains('is-open'), 'Language menu opens');
+  d.body.click();
+  assert.ok(!$('#lang').classList.contains('is-open'), 'Language menu closes outside');
 
   // Carried-over modules
   assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');

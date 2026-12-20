@@ -19,6 +19,12 @@
      CO Theme  Light / Dark   -> Dark emitted for .u-theme-dark and [data-ds-theme="dark"]
      CO Shape  Desktop / Mobile -> Mobile emitted at max-width 767px (Webflow
                                    applies the Mobile mode automatically there)
+     CO Nav    5 stepped modes, matching the live site's nav breakpoints:
+               [Desktop 992-1279, Wide >=1280, Tablet <=991, Mobile L <=767, Mobile <=479]
+               Tablet / Mobile L / Mobile are auto-applied by Webflow at its
+               breakpoints (emitted here as :where() fallbacks). Webflow has no
+               1280 breakpoint on this site, so Wide is emitted on .c-header with
+               real specificity: it is the only source of the >=1280 step.
    CO Effects is code-only (Webflow has no type for durations, shadows, easings).
    ========================================================================== */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -42,6 +48,8 @@ const resolveRef = (v) => {
 
 const base = [];
 const second = { 'CO Theme': [], 'CO Shape': [] };
+const NAV = 'CO Nav';
+const nav = [[], [], [], []]; // Wide, Tablet, Mobile L, Mobile
 const problems = [];
 
 for (const [collection, groups] of Object.entries(src.collections)) {
@@ -50,7 +58,11 @@ for (const [collection, groups] of Object.entries(src.collections)) {
     if (kind === 'modes' || kind === 'code_only') continue;
     for (const [name, value] of Object.entries(entries)) {
       const prop = cssName(collection, name);
-      if (Array.isArray(value)) {
+      if (Array.isArray(value) && collection === NAV) {
+        if (value.length !== 5) throw new Error('CO Nav tokens need 5 mode values: ' + name);
+        base.push('  ' + prop + ': ' + value[0] + ';');
+        value.slice(1).forEach((v, i) => nav[i].push('  ' + prop + ': ' + v + ';'));
+      } else if (Array.isArray(value)) {
         if (!second[collection]) throw new Error('Mode values in a collection without a second mode: ' + collection);
         base.push('  ' + prop + ': ' + resolveRef(value[0]) + ';');
         if (value[1] !== value[0]) second[collection].push('  ' + prop + ': ' + resolveRef(value[1]) + ';');
@@ -73,7 +85,11 @@ const css =
   '/* CO Theme · Dark mode */\n' +
   ':where([data-ds-theme="dark"], .u-theme-dark) {\n' + second['CO Theme'].join('\n') + '\n}\n\n' +
   '/* CO Shape · Mobile mode (Webflow applies it automatically at the small breakpoint) */\n' +
-  '@media screen and (max-width: 767px) {\n  :where(:root) {\n' + second['CO Shape'].map((l) => '  ' + l).join('\n') + '\n  }\n}\n';
+  '@media screen and (max-width: 767px) {\n  :where(:root) {\n' + second['CO Shape'].map((l) => '  ' + l).join('\n') + '\n  }\n}\n\n' +
+  '/* CO Nav · Wide (1280+): no Webflow breakpoint, so this rule is the source */\n' +
+  '@media screen and (min-width: 1280px) {\n  .c-header {\n' + nav[0].map((l) => '  ' + l).join('\n') + '\n  }\n}\n' +
+  [[991, 1], [767, 2], [479, 3]].map(([w, i]) =>
+    '@media screen and (max-width: ' + w + 'px) {\n  :where(:root) {\n' + nav[i].map((l) => '  ' + l).join('\n') + '\n  }\n}\n').join('');
 
 writeFileSync(join(root, 'src', 'styles', 'tokens.css'), css);
-console.log('tokens.css: ' + base.filter((l) => l.includes('--_')).length + ' tokens, ' + second['CO Theme'].length + ' dark, ' + second['CO Shape'].length + ' mobile overrides');
+console.log('tokens.css: ' + base.filter((l) => l.includes('--_')).length + ' tokens, ' + second['CO Theme'].length + ' dark, ' + second['CO Shape'].length + ' mobile overrides, ' + nav[0].length + ' nav steps');

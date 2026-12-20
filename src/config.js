@@ -11,6 +11,12 @@ export const CONFIG = {
     mobile: 767   // <= 767px = mobile (contact CTA sheet)
   },
 
+  // Desktop mega panels keep this gap to the viewport edge (live site: 16px,
+  // the same gap as the panel's max-width calc(100vw - 32px))
+  nav: {
+    panelEdge: 16
+  },
+
   // Klaviyo (public client API — company ID is safe to expose)
   klaviyo: {
     companyId: 'WucAEj',

@@ -13,6 +13,7 @@
 import { onReady } from './utils/dom.js';
 import { initReveal } from './modules/ui/reveal.js';
 import { initNavDrawer } from './modules/nav/nav-drawer.js';
+import { initNavMenu } from './modules/nav/nav-menu.js';
 import { initFaq } from './modules/ui/faq.js';
 import { initMarquee } from './modules/ui/marquee.js';
 import { initFineFit } from './modules/ui/fine-fit.js';
@@ -23,6 +24,7 @@ import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
 document.documentElement.classList.add('creb-js');
 
 var MODULES = [
+  ['nav-menu',        initNavMenu],
   ['nav-drawer',      initNavDrawer],
   ['reveal',          initReveal],
   ['faq',             initFaq],

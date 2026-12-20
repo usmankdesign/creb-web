@@ -213,6 +213,26 @@ Reveal: `opacity 0 → 1, translateY(16px) → 0`, `duration/slow`, `ease/out`, 
 
 Artifacts used 1023/767/420; they map to 991/767/478. QA widths: 1920, 1440, 1280, 1024, 991, 820, 767, 390, 360, 280.
 
+
+### 2.3a CO Nav (header only)
+
+The nav deliberately mirrors the live site, which steps at fixed breakpoints instead of scaling fluidly. Values per mode (Desktop 992–1279 · Wide ≥1280 · Tablet ≤991 · Mobile L ≤767 · Mobile ≤479):
+
+| Token | Desktop | Wide | Tablet | Mobile L | Mobile |
+|---|---|---|---|---|---|
+| `pad-x` | 32 | 76 | 60 | 40 | 20 |
+| `gap` | 20 | 24 | 20 | 20 | 20 |
+| `bar-h` | 84 | 84 | 72 | 72 | 72 |
+| `logo-h` | 32 | 40 | 38 | 38 | 36 |
+| `menu-ml` | 6 | 10 | 6 | 6 | 6 |
+| `link-x` | 7 | 12 | 7 | 7 | 7 |
+| `link-size` | 14 | 15 | 14 | 14 | 14 |
+| `btn-x` | 16 | 20 | 0 | 0 | 0 |
+| `btn-size` | 14 | 15 | 15 | 15 | 15 |
+| `btn-h` | 44 | 44 | 40 | 40 | 40 |
+
+Constants: type 11.5 / 12 / 13 / 14 / 14.5 / 16 / 17, leading 1.25 (panel titles) and 1.45 (descriptions), panel 880 wide at 14px below the bar, featured column 290, thumbnails 88, drawer `calc(100% - 96px)` max 320, item radius 12, featured radius 8.
+
 ## 3. Class architecture (Webflow)
 
 **Naming.** The system is called **CO** (Compound). It is a brand-family system, not a CREB-only one, so the namespace is the parent brand's, the way IBM ships Carbon as `cds` and Shopify ships Polaris. CO names everything that is global and shared: the variable collections (`CO Primitives`, `CO Theme`, `CO Typography`, `CO Spacing`, `CO Shape`, `CO Effects`), their CSS names (`--_co-theme---text--primary`) and the Webflow component folders (`CO / Actions`, `CO / Layout` …). Classes keep short functional prefixes (`c- l- t- u-`), as the leading Webflow frameworks do (Client-First, Lumos, Relume), for two reasons: classes are typed hundreds of times in the Designer, and the legacy CREB site already uses `co-` on its own classes (`co-tabs`, `co-tab-wrap`, `co-card-…`), so a `co-` class prefix would collide with the system it replaces. JS hooks stay `data-creb` (the repo's runtime contract with the live site).
@@ -239,8 +259,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 
 | Component | Anatomy | Variants / props | Behaviour |
 |---|---|---|---|
-| **Header** (incl. top bar) | `c-header` (absolute over the hero, CO Theme Dark): `__top` black 40px utility bar (≥992: Investor Relations, Newsroom, Español), `__bar` 84px (72 ≤991) with `__logo-img` (`logo/w` fluid 129.6 → 137 → 145.8), `__nav` of `__link` (`size/nav` 14 → 15, padding `nav/link-x` 7 → 12, from 1024 to 1440), `__login`, `__cta` (44px, `nav/cta-x`), `__burger` (40px, ≤991) | component `CO / Layout / Header` | link underline on hover (components.css); burger `data-creb-nav-open="nav-drawer"` |
-| **Nav drawer** | `c-drawer` (fixed, z 200) > `__overlay` (ink at 0.6 when open) + `__panel` (`drawer/w` 294, white, `radius/lg` left, `shadow/drawer`): `__head` 72px with `__close`, `__list` of `__link` (17px, 11px padding), `__actions` with `__cta` / `__login` (48px, 16px) | component `CO / Layout / Nav drawer` (place once per page after the Header) | `nav/nav-drawer` (open/close, focus trap, Esc, scroll lock, returns focus) |
+| **Header** (incl. top bar, mega panels, drawer) | Matches the live compoundrealestatebonds.com nav at every breakpoint, built on CO tokens. `c-header` (in normal flow, CO Theme Dark): `__top` black 40px bar (≥992: Investor Relations, Newsroom, `__lang` English/Español menu), `__bar` (`nav/bar-h` 84 / 72 ≤991) with `__logo-img` (`nav/logo-h` 32 · 40 ≥1280 · 38 ≤991 · 36 ≤479), `__nav` > `__menu` of `__item` > `__link` (`nav/link-size` 14 · 15, `nav/link-x` 7 · 12); Bond Overview and Company open a `__panel` (880 wide, two `__panel-col` lists of `__panel-link` with Sanomat 17px titles, `__badge`, 14px `__panel-desc`, and a `__feature` column of two `__feature-card`s); `__actions` with `__login` (outline; text link ≤991), `__cta` (hidden ≤991), `__burger` (≤991). `c-drawer` inside the header: `__panel` (`nav/drawer-w`, max 320) with a root `__screen` (links, Investor relations contact block, Open an account / Log in) and two sub-screens (Bond Overview, Company). All steps come from the CO Nav collection (§2.3a). | component `CO / Layout / Header` | `nav/nav-menu` (hover/click panels, caret, viewport clamp, language menu, Esc/outside close) + `nav/nav-drawer` (open/close, sub-screens, focus trap, scroll lock) |
 | **Button** | `c-button` link: label + optional `c-button__arrow` | Webflow component `CO / Actions / Button`: variants **Primary** (action/primary), **Secondary** (action/secondary), **Outline** (border/default); props Label, Link, Show arrow. Class combos for code or one-offs: `is-secondary`, `is-outline`, `is-pill`, `is-sm` (40px desktop, 48px ≤767 for tap size), `is-full`. No on-dark variant: inside `u-theme-dark`, `c-card is-deep` or `c-cta-band` the CO Theme Dark mode recolours all three | hover colour 150ms, 2px focus ring offset 2px; arrow nudges 2px on hover (components.css) |
 | **Text link** | `c-link`: 1px underline at 0.22em offset in border/strong | `is-quiet` (secondary colour, underline on hover only); dark surfaces via theme | hover: accent colour, underline in currentColor, 150ms |
 | **Eyebrow** | 15px/400 accent text | — | — |
@@ -313,6 +332,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.6.0 (20 Dec 2026): Header rebuilt to match the live site's nav 1:1 (structure, links, mega panels, language menu, drawer sub-screens) on CO tokens. New collection CO Nav: stepped values on the live site's breakpoints (992–1279 / ≥1280 / ≤991 / ≤767 / ≤479) and nav constants; Webflow applies the ≤991/≤767/≤479 modes, the ≥1280 step comes from repo CSS (no 1280 breakpoint on the dev site). Removed `size/nav`, `header/bar`, `logo/w`, `nav/link-x`, `nav/cta-x`, `drawer/w`, `drawer/link-y`; new effects `duration/nav-line`, `duration/nav-screen`, `shadow/nav-panel`, `shadow/nav-menu`. The header is now in normal flow (as on the live site), not absolute over the hero.
 - 3.5.0 (20 Dec 2026): Header, Nav drawer, Footer and Bottom bar built as CO / Layout components from measured artifact values; new tokens `size/nav, ui-md, ui-sm, menu, micro`, `header/bar`, `logo/w`, `nav/link-x`, `nav/cta-x`, `footer/*`, `drawer/*`, `radius/badge`, theme `text/utility`, `border/emphasis`, effects `duration/drawer`, `shadow/drawer`, `shadow/bottom-bar`. Rule: every page uses this system; page artifacts are matched in layout and content, sizes come from the shared fluid tokens.
 - 3.4.0 (20 Dec 2026): fluid-first. Every size token is one expression, exact on the artifact at 390 and 1440 and following its rule outside; stepped `-mobile`, `-md`, `-sm` size tokens and `button/h-compact` removed; new `button/px`, `button/gap`, `faq/py`, `faq/gap`, `faq/icon`, `faq/answer-pr`; breakpoints now carry layout only.
 - 3.3.0 (20 Dec 2026): tokens refit to measured artifact values (see FIDELITY.md); new `t-intro`, `t-subhead`; fidelity contract (identical at 1920/1440/1280/1024/768/390/360).

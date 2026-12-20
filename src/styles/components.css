@@ -28,43 +28,120 @@
 }
 
 /* --------------------------------------------------------------------------
-   Header — hover underline on primary links (pseudo-element, code only)
+   Header — states the Webflow classes can't express (pseudo-elements, hover,
+   open states set by modules/nav/nav-menu.js). Mirrors the live nav.
    -------------------------------------------------------------------------- */
-.c-header__link::after {
+.c-header__link-text::after {
   content: "";
   position: absolute;
-  left: var(--_co-spacing---nav--link-x);
-  right: var(--_co-spacing---nav--link-x);
-  bottom: var(--_co-spacing---space--8);
+  left: 0;
+  right: 0;
+  bottom: calc(var(--_co-spacing---space--4) * -1 - 1px);
   height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard);
+  transition: transform var(--_co-effects---duration--nav-line) var(--_co-effects---ease--standard);
 }
-.c-header__link:hover::after,
-.c-header__link:focus-visible::after,
-.c-header__link[aria-current="page"]::after { transform: scaleX(1); }
+.c-header__link:hover .c-header__link-text::after,
+.c-header__link:focus-visible .c-header__link-text::after,
+.c-header__link[aria-current="page"] .c-header__link-text::after,
+.c-header__item.is-open .c-header__link-text::after { transform: scaleX(1); }
+.c-header__chevron,
+.c-header__lang-chevron { transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+.c-header__item.is-open .c-header__chevron,
+.c-header__lang.is-open .c-header__lang-chevron { transform: rotate(180deg); }
+
+.c-header__utility-link { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 .c-header__utility-link:hover,
-.c-header__utility-link:focus-visible { color: var(--_co-primitives---neutral--0); }
-.c-header__login:hover { text-decoration: underline; text-underline-offset: 0.22em; }
-.c-header__cta { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-header__utility-link:focus-visible,
+.c-header__lang-btn:hover,
+.c-header__lang.is-open .c-header__lang-btn { color: var(--_co-primitives---neutral--0); border-bottom-color: var(--_co-primitives---neutral--0); }
+
+.c-header__login,
+.c-header__cta { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+@media screen and (min-width: 992px) {
+  .c-header__login:hover { background-color: var(--_co-primitives---neutral--0); border-color: var(--_co-primitives---neutral--0); color: var(--_co-primitives---ink--950); }
+}
+@media screen and (max-width: 991px) {
+  .c-header__login:hover { text-decoration: underline; }
+}
 .c-header__cta:hover { background-color: var(--_co-theme---action--primary-hover); border-color: var(--_co-theme---action--primary-hover); }
 
+/* Mega panel: caret at the trigger (--cx set by nav-menu.js), hover bridge,
+   fade, hover open on pointer devices, click/keyboard open via .is-open. */
+.c-header__panel {
+  box-shadow: var(--_co-effects---shadow--nav-panel);
+  transition: opacity var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), visibility 0s linear var(--_co-effects---duration--fast);
+}
+.c-header__panel::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--_co-nav---space-7) * -1);
+  left: calc(var(--cx, 75px) - var(--_co-spacing---space--8));
+  width: var(--_co-spacing---space--16);
+  height: var(--_co-spacing---space--16);
+  background-color: var(--_co-theme---surface--page);
+  transform: rotate(45deg);
+}
+.c-header__panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((var(--_co-nav---panel-offset) + var(--_co-spacing---space--12)) * -1);
+  height: calc(var(--_co-nav---panel-offset) + var(--_co-spacing---space--12));
+}
+.c-header__item.is-open > .c-header__panel { visibility: visible; opacity: 1; transition: opacity var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+@media (hover: hover) and (min-width: 992px) {
+  .c-header__item[data-creb="nav-item"]:hover > .c-header__panel { visibility: visible; opacity: 1; transition: opacity var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+  .c-header__item[data-creb="nav-item"]:hover .c-header__link-text::after { transform: scaleX(1); }
+  .c-header__item[data-creb="nav-item"]:hover .c-header__chevron { transform: rotate(180deg); }
+}
+.c-header__panel-link { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-header__panel-title-text {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size var(--_co-effects---duration--nav-line) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
+}
+.c-header__panel-link:hover .c-header__panel-title-text,
+.c-header__panel-link:focus-visible .c-header__panel-title-text { color: var(--_co-theme---text--accent); background-size: 100% 1px; }
+.c-header__feature-arrow { transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+.c-header__feature-card:hover .c-header__feature-arrow,
+.c-header__feature-card:focus-visible .c-header__feature-arrow { transform: translateX(var(--_co-spacing---space--4)); }
+.c-header__feature-card:hover .c-header__feature-title { color: var(--_co-theme---text--accent); }
+
+/* Language menu */
+.c-header__lang-menu { z-index: 10; box-shadow: var(--_co-effects---shadow--nav-menu); }
+.c-header__lang.is-open .c-header__lang-menu { display: block; }
+.c-header__lang-link:hover,
+.c-header__lang-link:focus-visible { background-color: var(--_co-theme---surface--subtle); }
+
 /* --------------------------------------------------------------------------
-   Nav drawer — open state (class set by modules/nav/nav-drawer.js)
+   Nav drawer (<=991) — open state and sub-screens (modules/nav/nav-drawer.js)
    -------------------------------------------------------------------------- */
+html.is-nav-locked { overflow: hidden; }
+html.is-nav-locked .c-header { z-index: 2001; }
 .c-drawer { transition: visibility 0s linear var(--_co-effects---duration--drawer); }
 .c-drawer__overlay { transition: opacity var(--_co-effects---duration--drawer) var(--_co-effects---ease--standard); }
 .c-drawer__panel {
-  right: calc(var(--_co-spacing---drawer--w) * -1);
+  transform: translateX(105%);
   box-shadow: var(--_co-effects---shadow--drawer);
-  transition: right var(--_co-effects---duration--drawer) var(--_co-effects---ease--standard);
+  transition: transform var(--_co-effects---duration--drawer) var(--_co-effects---ease--standard);
 }
 .c-drawer.is-open { visibility: visible; transition: none; }
 .c-drawer.is-open .c-drawer__overlay { opacity: 0.6; }
-.c-drawer.is-open .c-drawer__panel { right: 0; }
-@media screen and (min-width: 992px) { .c-drawer { display: none; } }
+.c-drawer.is-open .c-drawer__panel { transform: translateX(0); }
+.c-drawer .c-drawer__screen { transition: transform var(--_co-effects---duration--nav-screen) var(--_co-effects---ease--standard), visibility 0s linear var(--_co-effects---duration--nav-screen); }
+.c-drawer .c-drawer__screen--sub { visibility: hidden; }
+.c-drawer .c-drawer__screen--sub.is-on { transform: translateX(0); visibility: visible; transition: transform var(--_co-effects---duration--nav-screen) var(--_co-effects---ease--standard); }
+.c-drawer__panel.is-sub .c-drawer__screen--root { transform: translateX(-30%); visibility: hidden; }
+.c-drawer__link:hover,
+.c-drawer__sublink:hover .c-drawer__subtitle,
+.c-drawer__contact-link:hover { color: var(--_co-theme---text--accent); }
+.c-drawer__cta:hover { background-color: var(--_co-theme---action--primary-hover); }
 
 /* --------------------------------------------------------------------------
    Footer — link hover, bottom bar shadow / safe area / equal buttons
@@ -79,8 +156,14 @@
 .c-bottom-bar > * { flex: 1 1 0; min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-header__link::after,
+  .c-header__link-text::after,
+  .c-header__chevron,
+  .c-header__lang-chevron,
+  .c-header__panel,
+  .c-header__panel-title-text,
+  .c-header__feature-arrow,
   .c-drawer,
   .c-drawer__overlay,
-  .c-drawer__panel { transition: none; }
+  .c-drawer__panel,
+  .c-drawer .c-drawer__screen { transition: none; }
 }

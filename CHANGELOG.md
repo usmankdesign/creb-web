@@ -2,6 +2,17 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.11.0 — 2026-12-20
+
+Header matches the live site's nav at every breakpoint, on the CO design system. Breaking for token consumers (superseded nav tokens removed).
+
+- Webflow `CO / Layout / Header` rebuilt from the live compoundrealestatebonds.com nav: black top bar with Investor Relations, Newsroom and an English / Español language menu; logo; Bond Overview and Company mega panels (two link columns with badges and descriptions, featured column with two image cards), Dashboard, Insights, Customers, Help Center; Log in and Open account; burger. Mobile drawer with Bond Overview and Company sub-screens, Investor relations contact block and both buttons. Same links and copy as live. The old artifact-based Header and Nav drawer components were removed.
+- New token collection CO Nav (tokens 3.6.0): the live site's stepped values for 992–1279, ≥1280, ≤991, ≤767 and ≤479, plus nav constants. `build-tokens` emits the ≥1280 step on `.c-header` (the dev site has no 1280 breakpoint), and the others as fallbacks. Removed `size/nav`, `header/bar`, `logo/w`, `nav/link-x`, `nav/cta-x`, `drawer/w`, `drawer/link-y`. New effects `duration/nav-line`, `duration/nav-screen`, `shadow/nav-panel`, `shadow/nav-menu`.
+- New module `modules/nav/nav-menu.js`. Panels open on hover with pointer devices and on click or keyboard. One panel is open at a time, and Esc, an outside click or focus leaving closes it. The caret points at its trigger, and a panel that would overflow is kept 16px inside the viewport (`CONFIG.nav.panelEdge`), as on live. The language menu works the same way.
+- `nav-drawer.js`: sub-screens (`data-creb-nav-sub`, `data-creb-nav-back`), which reset when the drawer closes. `html.is-nav-locked` lifts the header above the page while the drawer is open. Hidden screens are skipped by the focus trap.
+- `components.css`: live-site hover and open states (link underline, chevron flip, panel fade, caret, hover bridge, title underline, arrow nudge, outline-to-solid Log in, language menu, drawer slide, sub-screen slide), all on tokens, all honouring reduced motion.
+- Tests: drawer sub-screens and lock class, panel open/close/one-at-a-time/Esc/outside, language menu, CO Nav generation, removed tokens absent.
+
 ## 0.10.0 — 2026-12-20
 
 Header, nav drawer, footer and mobile bottom bar.

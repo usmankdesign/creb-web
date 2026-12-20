@@ -5,6 +5,10 @@
               <div role="dialog"> … <div data-creb-nav-close role="button"> … links … </div>
             </div>
             Opener anywhere: <div data-creb-nav-open="nav-drawer" role="button" aria-expanded="false">
+   Sub-screens (live-site pattern): a root screen [data-creb="nav-root"] and
+   screens [data-creb="nav-screen" id="x"]; [data-creb-nav-sub="x"] slides a
+   screen in (.is-on, panel .is-sub), [data-creb-nav-back] returns.
+   While open, <html> gets .is-nav-locked (scroll lock, header above page).
    Opens with .is-open, locks page scroll, moves focus into the panel, keeps
    Tab inside it, closes on Esc / overlay / close button / any link, and
    returns focus to the opener. CSS: styles/components.css (.c-drawer.is-open).
@@ -27,9 +31,36 @@ export function initNavDrawer() {
     if (!openers.length) return;
     var lastOpener = null;
 
+    var panel = drawer.querySelector('[role="dialog"]') || drawer;
+    var root = drawer.querySelector('[data-creb="nav-root"]');
+    var screens = Array.prototype.slice.call(drawer.querySelectorAll('[data-creb="nav-screen"]'));
+    var lastSub = null;
+
     function focusables() {
       return Array.prototype.slice.call(drawer.querySelectorAll(FOCUSABLE))
-        .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+        .filter(function (el) {
+          var hidden = el.closest('[aria-hidden="true"]');
+          return (!hidden || hidden === drawer) && (el.offsetParent !== null || el === document.activeElement);
+        });
+    }
+
+    function showScreen(id, from) {
+      var target = null;
+      screens.forEach(function (sc) {
+        var on = sc.id === id;
+        if (on) target = sc;
+        sc.classList.toggle('is-on', on);
+        sc.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      panel.classList.toggle('is-sub', !!target);
+      if (root) root.setAttribute('aria-hidden', target ? 'true' : 'false');
+      if (target) {
+        lastSub = from || null;
+        var f = target.querySelector(FOCUSABLE);
+        if (f) setTimeout(function () { f.focus(); }, 50);
+      } else if (from) {
+        from.focus();
+      }
     }
 
     function set(open, opener) {
@@ -37,6 +68,8 @@ export function initNavDrawer() {
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       openers.forEach(function (o) { o.setAttribute('aria-expanded', open ? 'true' : 'false'); });
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      document.documentElement.classList.toggle('is-nav-locked', open);
+      if (!open && screens.length) showScreen(null);
       if (open) {
         lastOpener = opener || openers[0];
         var f = focusables();
@@ -52,6 +85,12 @@ export function initNavDrawer() {
       activate(o, function () { set(true, o); });
     });
     drawer.querySelectorAll('[data-creb-nav-close]').forEach(function (c) { activate(c, function () { set(false); }); });
+    drawer.querySelectorAll('[data-creb-nav-sub]').forEach(function (b) {
+      activate(b, function () { showScreen(b.getAttribute('data-creb-nav-sub'), b); });
+    });
+    drawer.querySelectorAll('[data-creb-nav-back]').forEach(function (b) {
+      activate(b, function () { showScreen(null, lastSub); });
+    });
     drawer.querySelectorAll('a[href]').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
 
     drawer.addEventListener('keydown', function (e) {

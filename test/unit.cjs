@@ -39,6 +39,9 @@ assert.ok(!/\{[a-z-]+\/[a-z0-9-]+\}/.test(css), 'unresolved {alias} in tokens.cs
 assert.ok(/:where\(\[data-ds-theme="dark"\], \.u-theme-dark\) \{[^}]*--_co-theme---text--primary: var\(--_co-primitives---neutral--0, #ffffff\)/.test(css), 'Dark theme maps text/primary to white');
 assert.ok(/@media screen and \(max-width: 767px\) \{\s*:where\(:root\) \{[^}]*--_co-shape---radius--xl: 20px/.test(css), 'Mobile shape mode sets radius/xl to 20px');
 for (const gone of ['display-mobile','h2-mobile','body-mobile','eyebrow-md','eyebrow-sm','intro-sm','subhead-sm','h-compact']) assert.ok(!css.includes('--' + gone + ':'), 'stepped size token removed: ' + gone);
+for (const gone of ['size--nav:','header--bar:','logo--w:','nav--link-x:','nav--cta-x:','drawer--w:','drawer--link-y:']) assert.ok(!css.includes('---' + gone), 'superseded nav token removed: ' + gone);
+assert.ok(/@media screen and \(min-width: 1280px\) \{\s*\.c-header \{[^}]*--_co-nav---pad-x: 76px;/.test(css), 'CO Nav Wide step emitted on .c-header');
+assert.ok(css.includes('--_co-nav---pad-x: 32px;'), 'CO Nav desktop base');
 assert.ok(css.includes('--_co-typography---size--h2: min(56px, calc(28.035px + 1.4114vw'), 'h2 is the fluid fit anchored at 390/1440');
 assert.ok(!css.includes('--ds--'), 'no legacy --ds-- names left in tokens.css');
 

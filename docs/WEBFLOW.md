@@ -47,12 +47,11 @@ Built so far (Design System page, 20 Dec 2026). Classes carry the look; Webflow 
 | Section head (`CO / Layout`) | `c-section-head` | Eyebrow, Title, Lead, Show eyebrow, Show lead | — (use combo `is-single` on the root for one column) |
 | Stat (`CO / Data`) | `c-stat` | Value, Label | — (place in a `c-stats` / `c-stats is-3` block) |
 | FAQ item (`CO / Content`) | `c-faq__item` | Question, Answer (rich text) | — (place in a `c-faq` block with `data-creb="faq"`) |
-| Header (`CO / Layout`) | `c-header` | — (site-wide; edit links once in the component) | — |
-| Nav drawer (`CO / Layout`) | `c-drawer` (`id="nav-drawer"`, `data-creb="nav-drawer"`) | — | — |
+| Header (`CO / Layout`) | `c-header` (`data-creb="header"`; contains the mega panels and the drawer `c-drawer`, `id="co-drawer"`) | — (site-wide; edit links once in the component) | — |
 | Footer (`CO / Layout`) | `c-footer` (`data-creb="footer"`) | — | — |
 | Bottom bar (`CO / Layout`) | `c-bottom-bar` (`data-creb="bottom-bar"`, starts `is-hidden`) | — | — |
 
-Page skeleton: Header → `main` (hero section carries `data-creb-hero`) → Footer → Nav drawer → Bottom bar. The header is absolute, so the hero's top padding (`hero/top`) clears it. Logo: asset `compound-reb-wordmark-white.svg` (taken from the approved artifact).
+Page skeleton: Header → `main` (hero section carries `data-creb-hero`) → Footer → Bottom bar. The header sits in normal flow, as on the live site, so heroes start below it; reduce a hero's `hero/top` padding if the page was laid out for the old absolute header. JS hooks inside the header: `data-creb="nav-menu" / "nav-item" / "nav-panel"`, `data-creb-nav-trigger`, `data-creb="lang"`, `data-creb-lang-trigger`, `data-creb="nav-drawer" / "nav-root" / "nav-screen"`, `data-creb-nav-open / -sub / -back / -close`. The ≥1280 step is in repo CSS, so check 1280+ on a staging page (with the code loaded), not on the Designer canvas. Logo: asset `compound-reb-wordmark-white.svg` (taken from the approved artifact).
 
 Class-only (no component yet, composed per page): `c-link` (+`is-quiet`), `c-card` (+`is-subtle`, `is-deep`, `is-interactive`), `c-stats`, `c-faq`, `c-cta-band`.
 
