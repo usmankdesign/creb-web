@@ -4,7 +4,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 
 ## 0.21.0 — 2026-12-21
 
-- Follow-up Webflow fixes (no new build): Header component gets a **White** variant (beige top bar, white nav) for white heroes, used on How it works; `c-feature` columns 5fr / 8fr so its heading stays on two lines; homepage `c-checklist__item` inset is `icon/check + space/10` (28px) instead of the borrowed `footer/social-gap`, which the 0.18.0 footer retune had shrunk to 14px and pushed the ticks into the text.
+- Follow-up Webflow fixes (no new build): Header component gets a **White** variant (beige top bar, white nav) for white heroes, used on How it works; `c-feature` keeps equal halves and only widens the copy column as far as its two-line title needs (`minmax(min-content,1fr)` + nowrap `c-feature__title`, normal wrapping ≤991); FAQ answers max 55% wide on desktop; homepage `c-checklist__item` inset is `icon/check + space/10` (28px) instead of the borrowed `footer/social-gap`, which the 0.18.0 footer retune had shrunk to 14px and pushed the ticks into the text.
 
 - Rails: arrow bar (line + square prev/next) sits above the cards on every rail, like Customer stories. New combo `c-rail-bar is-top`; the gap under it is `reviews/rail-mt` + `space/4`, identical to Customer stories (41px at 1440). How it works arrows are real `<button>`s (the HTML import had turned them into links). Home "How CREB works" bar moved above its rail; How it works bars rebuilt with the line. Section CTAs move under the cards, centred (How it works "View bond overview"; head button and phone-only duplicate removed).
 - Rail arrows: hover and focus turn the border ink, no fill (Webflow `c-rail-bar__btn:hover`, home.css).
