@@ -243,6 +243,7 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 |---|---|---|---|
 | Layout | `l-` | `l-section`, `l-container` (`is-narrow`, `is-text`), `l-grid` (`is-2`, `is-3`, `is-4`), `l-stack` (`is-xs`…`is-xl`, `is-row`, `is-center`), `l-split` | width, grid, gap, section padding |
 | Type | `t-` | `t-display`, `t-h2`…`t-h5`, `t-numeral-lg`, `t-numeral`, `t-lead`, `t-ui-lg`, `t-body`, `t-ui`, `t-body-sm`, `t-label`, `t-eyebrow`, `t-caption`, `t-fine` | family, size, leading, tracking, weight. **No colour, no spacing.** |
+| Layout variant | `l-container is-chrome` | site chrome container (Header, Footer): max `chrome/max` 1600, gutter `chrome/gutter` 32 / `chrome/gutter-sm` 20 ≤767 | |
 | Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-surface-page/subtle/muted/deep/inverse`, `u-theme-dark`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
 | Component | `c-` | `c-button`, `c-card`, `c-faq`, `c-hero`, `c-nav`, `c-footer` … with elements `c-card__media`, `c-card__body` | appearance of one component |
 
@@ -347,6 +348,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.11.0 (20 Dec 2026): site chrome margins from Homepage v3.2. New `chrome/max` 1600px, `chrome/gutter` 32px, `chrome/gutter-sm` 20px. Header (`nav/pad-x`) and Footer (`l-container is-chrome`) share one rule: 32px from the edge inside a 1600px frame (so 192px each side at 1920), 32px on tablet, 20px ≤767. Replaces the header's 32/76/60/40/20 steps and the footer's 1440 container.
 - 3.10.1 (20 Dec 2026): footer a little tighter: `footer/pt` 56–96 → 48–72px, bottom padding 56 → 40px (120px ≤767 unchanged, it clears the bottom bar). Header Light variant: top bar white.
 - 3.10.0 (20 Dec 2026): Compound Season Sans Medium. New `weight/medium` 500 and the rule for where it goes (§2.3). Header gets a **Light** variant (CO Theme Light; top bar white, bar on `surface/subtle`, logo inked with `filter: brightness(0)`, borderless Log in); the original is now the **Dark** variant; hovers in components.css read theme roles so both work. Bond guide popup built on the system (§4) with new sizes `modal/max`, `modal/media`, `modal/media-sm`.
 - 3.9.0 (20 Dec 2026): Testimonials consolidated onto the shared system. The 55 page-only `stories/*` sizes and `container/stories-inner` were removed; the page now uses the shared type scale, `space/*`, `stack/*`, `grid/gap`, `container/*` and 11 reusable tokens (`section/y-md`, `hero/page-pt`, `hero/page-pb`, `collage/unit`, `container/wide`, `icon/laurel`, `card/video-h`, `card/pad`, `card/pad-lg`, `avatar/md`, `size/quote-lg`). The `l-container is-stories` combo is gone (plain `l-container`).

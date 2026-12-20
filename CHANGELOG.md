@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.15.0 — 2026-12-20
+
+Nav and footer side margins from the Homepage v3.2 artifact.
+
+- Tokens 3.11.0: new `chrome/max` 1600px, `chrome/gutter` 32px, `chrome/gutter-sm` 20px. CO Nav `pad-x` is now 32px inside a 1600px frame on desktop and wide screens (192px each side at 1920), 32px on tablet, 20px on phones (was 32 / 76 / 60 / 40 / 20).
+- Webflow (dev site): Footer container uses the new `l-container is-chrome` (1600 max, 32/20 gutters) instead of the 1440 page container, so the logo, columns and legal line up with the header.
+
 ## 0.14.3 — 2026-12-20
 
 - Fix: on the published site the guide popup showed the error line and the "Your guide is on its way" state from the start. Webflow removes the `hidden` attribute when it publishes, so `ui/guide-popup.js` now sets the start state itself (form shown, error and done hidden). Test covers markup without `hidden`.
