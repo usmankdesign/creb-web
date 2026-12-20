@@ -443,3 +443,5 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 | Step figures | `c-numbered__row has-fig` + `c-numbered__fig` | Third column with value and caption, right-aligned. |
 | Support, copy first | `c-support__copy is-start` | Copy left, media right. |
 | Chips | `ul.c-chips` > `li.c-chip` (+ `svg.c-chip__icon`) | Pill tags on a light surface. |
+| Offer inside a band | `c-feature is-bleed is-follow` | Offer card sits inside the section above it (IRA: beige path-cards band). 80px / 56px top gap. |
+| Header, Overlay variant | Header component variant "Overlay" | Use on photo heroes (`c-hero is-photo`). Header goes transparent and sits over the photo; `c-hero.is-photo` pads its top by `header/h` (124) and `header/h-mobile` (72) at tablet and below. Every other page keeps the solid header. |
