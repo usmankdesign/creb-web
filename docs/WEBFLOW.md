@@ -79,9 +79,15 @@ Phase A only: the Group A pages and CMS templates listed in `MIGRATION.md` §3. 
 
 Each page: build from components → compare side by side with its artifact at 1440 and 390 → fix through tokens/components (never page overrides) → QA checklist (§6).
 
+### Footer (v0.18.0)
+
+Rebuilt from the Terms of Service v3 artifact inside the `CO / Layout / Footer` component, so every page gets it. Order: `c-footer__band` (stripe image `footer-band.webp`) → `l-container is-chrome` > `__top` (CO mark `footer-co-mark.svg` + `__cols`) → `__mid` (social SVGs, App Store / Google Play badge images `app-store-badge.png`, `google-play-badge.png`) → `__note` (investor count: confirm and date before production) → `__legal` (`__legal-title` + `__legal-p`; the last one is the address) → `__bottom` (`__fine`, `__fine.is-tight`, `__legal-links`). The year in the copyright line is a `copyright-year` span filled by code. Footer links keep `data-loc="footer"` for tracking.
+
+Guide popup timing lives in `src/config.js` → `guidePopup`: `everyLoad: true` opens it once per page view after half the page is read (≥768px); set `false` for once per session. `skipAfterRequest: true` stops it for people who already asked for the guide. To open it on demand anywhere, use `data-creb-guide-open`.
+
 ### Bond overview (`/bonds-overview`, dev site, v0.17.0)
 
-Built by duplicating Home (keeps Header, Footer, Bottom bar, FAQ shell, guide popup), then replacing the hero copy, facts and body. Order in `main`: `c-hero` (`#top`) → `c-facts is-subtle` → `c-subnav` → `c-doc` with six `c-panel` sections (`#overview`, `#portfolio` (+ `#loans`), `#protection` (+ `#record`), `#terms`, `#documents`, `#risks`) → FAQ on `u-surface-subtle` (7 bond questions). Chart values are written once in the markup as `data-creb-meter` (0–100) next to the visible figure; edit both together. Donut segments are SVG circles: to change a share, recompute `stroke-dasharray` (`share × 6.2832` and the remainder of 628.32) and the running `stroke-dashoffset`. Manager logos and loan photos are site assets (`logo-*.svg`, `loan-*.webp`); hero watermark `bo-hero-art.webp`. Leadership uses initials (`c-monogram`) until approved headshots exist.
+Built by duplicating Home (keeps Header, Footer, Bottom bar, FAQ shell, guide popup), then replacing the hero copy, facts and body. Order in `main`: `c-hero` (`#top`) → `c-facts is-subtle` → `c-subnav` → `c-doc` with six `c-panel` sections (`#overview`, `#portfolio` (+ `#loans`), `#protection` (+ `#record`), `#terms`, `#documents`, `#risks`) → FAQ on `l-section is-lg u-surface-subtle` (7 bond questions; no `is-flush-b`, because the footer follows directly — `is-flush-b` is only for sections followed by another padded section). Chart values are written once in the markup as `data-creb-meter` (0–100) next to the visible figure; edit both together. Donut segments are SVG circles: to change a share, recompute `stroke-dasharray` (`share × 6.2832` and the remainder of 628.32) and the running `stroke-dashoffset`. Manager logos and loan photos are site assets (`logo-*.svg`, `loan-*.webp`); hero watermark `bo-hero-art.webp`. Leadership uses initials (`c-monogram`) until approved headshots exist.
 
 ## 6. QA checklist per page
 

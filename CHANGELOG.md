@@ -2,6 +2,18 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.18.0 — 2026-12-21
+
+Footer rebuilt to match the Terms of Service v3 artifact, plus refinements from review.
+
+- Webflow footer: stripe band on top, CO mark, five fixed-width columns (adds "How it works"), social order Instagram, Facebook, X, LinkedIn, badge images, investor-count note, disclosures block with caps title, bottom block (viewing line, `|` links, trademark lines, copyright). Unused `c-footer__app-icon/-text/-small` and `c-footer__copyright` removed.
+- Tokens: `footer/pt`, `footer/mid-mt`, `footer/mid-pb`, `footer/mid-gap`, `footer/social-gap`, `footer/logo-w` retuned; new `footer/logo-col`, `footer/col-w`, `footer/app-w`, `footer/band-h`, `button/h-xs`.
+- Eyebrows (`t-eyebrow`) and FAQ questions now medium. Home steps section has an eyebrow ("Getting started").
+- Icon buttons: `c-iconbtn` now matches `c-faq__icon` (size, border, radius); both turn ink with a white icon on hover/focus, like the rail buttons.
+- Bond overview: subnav "Download bond guide" button black, 34px tall, 13px; FAQ section keeps its bottom padding above the footer; document icon column widened to the button size.
+- JS: guide popup auto-opens on every page load (`CONFIG.guidePopup.everyLoad`), once per page view; `skipAfterRequest` (off) can stop it for people who already asked for the guide. Storage keys unchanged.
+- Spec 3.14.0.
+
 ## 0.17.0 — 2026-12-21
 
 Bond overview page (`/bonds-overview`, dev site) from the Bond Overview v19 artifact, on the master design system.
