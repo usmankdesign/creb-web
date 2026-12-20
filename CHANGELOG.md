@@ -2,6 +2,15 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.17.0 — 2026-12-21
+
+Bond overview page (`/bonds-overview`, dev site) from the Bond Overview v19 artifact, on the master design system.
+
+- Webflow: page built from Home's shell; new type role `t-data`, utilities `u-weight-medium`, `u-data-1…4`, and bond components (`c-subnav`, `c-doc`, `c-panel`, `c-rule-head`, `c-spec`, `c-bars`, `c-alloc is-lg`, `c-donut`, `c-logo-wall`, `c-loan`, `c-stack`, `c-numbered`, `c-kpi`, `c-leader`, `c-monogram`, `c-doclist`, `c-iconbtn`, `c-risk`, `c-endnotes`, `c-ref`, `c-textlink`, `c-callout`), all bound to existing tokens. Reuses `c-hero` (+ `is-page`), `c-facts` (+ `is-subtle`), `c-card is-subtle`, buttons, grids, FAQ. No new tokens.
+- JS: `ui/meter` (passes `data-creb-meter` to CSS as `--creb-meter`), `ui/section-nav` (sticky in-page nav scroll-spy). Both in the site and page bundles.
+- CSS: `styles/bond.css` for what Webflow classes cannot express (meter-driven widths, donut strokes, gridlines, hatching, endnote counters, anchor offsets).
+- Spec 3.13.0.
+
 ## 0.16.0 — 2026-12-20
 
 Class architecture cleanup (Testimonials and Home, dev site): one shared system instead of a class per element.

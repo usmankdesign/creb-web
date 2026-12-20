@@ -79,6 +79,10 @@ Phase A only: the Group A pages and CMS templates listed in `MIGRATION.md` §3. 
 
 Each page: build from components → compare side by side with its artifact at 1440 and 390 → fix through tokens/components (never page overrides) → QA checklist (§6).
 
+### Bond overview (`/bonds-overview`, dev site, v0.17.0)
+
+Built by duplicating Home (keeps Header, Footer, Bottom bar, FAQ shell, guide popup), then replacing the hero copy, facts and body. Order in `main`: `c-hero` (`#top`) → `c-facts is-subtle` → `c-subnav` → `c-doc` with six `c-panel` sections (`#overview`, `#portfolio` (+ `#loans`), `#protection` (+ `#record`), `#terms`, `#documents`, `#risks`) → FAQ on `u-surface-subtle` (7 bond questions). Chart values are written once in the markup as `data-creb-meter` (0–100) next to the visible figure; edit both together. Donut segments are SVG circles: to change a share, recompute `stroke-dasharray` (`share × 6.2832` and the remainder of 628.32) and the running `stroke-dashoffset`. Manager logos and loan photos are site assets (`logo-*.svg`, `loan-*.webp`); hero watermark `bo-hero-art.webp`. Leadership uses initials (`c-monogram`) until approved headshots exist.
+
 ## 6. QA checklist per page
 
 - [ ] Visual diff against the artifact at 1440, 1024, 820, 390, 360, 280 (section heights, positions, type, spacing)
