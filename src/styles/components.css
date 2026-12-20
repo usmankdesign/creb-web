@@ -10,12 +10,12 @@
 
 .c-button:hover .c-button__arrow,
 .c-button:focus-visible .c-button__arrow {
-  transform: translate3d(var(--_ds-spacing---space--2), 0, 0);
+  transform: translate3d(var(--_co-spacing---space--2), 0, 0);
 }
 
 .c-card.is-interactive:hover,
 .c-card.is-interactive:focus-visible {
-  transform: translate3d(0, calc(var(--_ds-spacing---space--2) * -1), 0);
+  transform: translate3d(0, calc(var(--_co-spacing---space--2) * -1), 0);
 }
 
 @media (prefers-reduced-motion: reduce) {

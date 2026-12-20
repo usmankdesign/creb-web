@@ -32,12 +32,12 @@ for (let p = 0; p < 1000; p++) {
 
 // Generated tokens: every semantic alias resolves, required tokens exist
 const css = fs.readFileSync(path.join(root, 'src/styles/tokens.css'), 'utf8');
-['--_ds-theme---text--primary', '--_ds-theme---action--primary', '--_ds-typography---family--text', '--_ds-typography---size--display', '--_ds-spacing---section--y', '--_ds-shape---radius--xl', '--_ds-typography---tracking--text']
+['--_co-theme---text--primary', '--_co-theme---action--primary', '--_co-typography---family--text', '--_co-typography---size--display', '--_co-spacing---section--y', '--_co-shape---radius--xl', '--_co-typography---tracking--text']
   .forEach((t) => assert.ok(css.includes(t + ':'), 'token missing: ' + t));
-assert.ok(css.includes('var(--_ds-primitives---green--600, #37845e)'), 'action/primary aliases green/600 (AA value)');
+assert.ok(css.includes('var(--_co-primitives---green--600, #37845e)'), 'action/primary aliases green/600 (AA value)');
 assert.ok(!/\{[a-z-]+\/[a-z0-9-]+\}/.test(css), 'unresolved {alias} in tokens.css');
-assert.ok(/:where\(\[data-ds-theme="dark"\], \.u-theme-dark\) \{[^}]*--_ds-theme---text--primary: var\(--_ds-primitives---neutral--0, #ffffff\)/.test(css), 'Dark theme maps text/primary to white');
-assert.ok(/@media screen and \(max-width: 767px\) \{\s*:where\(:root\) \{[^}]*--_ds-shape---radius--xl: 20px/.test(css), 'Mobile shape mode sets radius/xl to 20px');
+assert.ok(/:where\(\[data-ds-theme="dark"\], \.u-theme-dark\) \{[^}]*--_co-theme---text--primary: var\(--_co-primitives---neutral--0, #ffffff\)/.test(css), 'Dark theme maps text/primary to white');
+assert.ok(/@media screen and \(max-width: 767px\) \{\s*:where\(:root\) \{[^}]*--_co-shape---radius--xl: 20px/.test(css), 'Mobile shape mode sets radius/xl to 20px');
 assert.ok(!css.includes('--ds--'), 'no legacy --ds-- names left in tokens.css');
 
 console.log('✓ Unit tests passed — calculator maths, token generation');

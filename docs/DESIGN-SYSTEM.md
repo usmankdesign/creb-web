@@ -27,9 +27,9 @@ Secondary reference (Group B, Nov 23–29): Bond Overview v19, How It Works, IRA
 
 ## 2. Tokens
 
-Token names below are written without their collection. In Webflow the design system is **six scoped variable collections**, each with its own modes, the way a library is organised in Figma: `DS Primitives` (raw palette, never used by components directly), `DS Theme` (semantic colour; modes **Light** and **Dark**), `DS Typography`, `DS Spacing`, `DS Shape` (radii; modes **Desktop** and **Mobile**, Mobile applies automatically at ≤767px), and `DS Effects` (shadows, easings, durations: repo-only, because Webflow has no variable type for them). Webflow derives each CSS name from collection + token: `--_<collection-slug>---<token with / as -->`, e.g. `DS Theme` · `text/primary` → `--_ds-theme---text--primary`. The repo's `tokens.css` emits exactly those names as zero-specificity fallbacks, so Webflow classes and repo CSS read the same variables. No legacy variable uses the `--_ds-` prefix.
+Token names below are written without their collection. In Webflow the design system is **six scoped variable collections**, each with its own modes, the way a library is organised in Figma: `CO Primitives` (raw palette, never used by components directly), `CO Theme` (semantic colour; modes **Light** and **Dark**), `CO Typography`, `CO Spacing`, `CO Shape` (radii; modes **Desktop** and **Mobile**, Mobile applies automatically at ≤767px), and `CO Effects` (shadows, easings, durations: repo-only, because Webflow has no variable type for them). Webflow derives each CSS name from collection + token: `--_<collection-slug>---<token with / as -->`, e.g. `CO Theme` · `text/primary` → `--_co-theme---text--primary`. The repo's `tokens.css` emits exactly those names as zero-specificity fallbacks, so Webflow classes and repo CSS read the same variables. No legacy variable uses the `--_co-` prefix.
 
-### 2.1 Colour primitives — `DS Primitives`
+### 2.1 Colour primitives — `CO Primitives`
 
 | Token | Value | Use |
 |---|---|---|
@@ -60,7 +60,7 @@ Token names below are written without their collection. In Webflow the design sy
 | `ink-alpha/{4,7,10,14,20,28,50,75}` | `rgba(0,20,16,a)` | Borders, rings, shadows on light |
 | `white-alpha/{10,12,20,40,55,60,70,82}` | `rgba(255,255,255,a)` | Text and borders on dark |
 
-### 2.2 Semantic colour — `DS Theme` (modes: Light, Dark)
+### 2.2 Semantic colour — `CO Theme` (modes: Light, Dark)
 
 Components reference only these. Dark sections add the utility class `u-theme-dark`, which applies the **Dark** mode (in code: `.u-theme-dark` or `[data-ds-theme="dark"]`); the component markup doesn't change.
 
@@ -92,7 +92,7 @@ Components reference only these. Dark sections add the utility class `u-theme-da
 
 Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on green/650 (hover) 5.68:1 ✓; green/700 on white 4.73:1 ✓; slate/600 on white 7.73:1 ✓; slate/500 on white 4.71:1 ✓; slate/500 on stone/100 4.18:1 ✗, so fine print on beige uses `text/tertiary` (6.85:1); white-alpha/55 on ink 6.19:1 ✓; white-alpha/70 on ink 9.47:1 ✓; green/400 on ink 7.45:1 ✓.
 
-### 2.3 Typography — `DS Typography`
+### 2.3 Typography — `CO Typography`
 
 **Families**
 
@@ -135,7 +135,7 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 
 **Rules**: one H1 per page (`display`); headings never skip levels; type classes carry no colour, margin or padding; links inside body text use `text/accent` with a 1px underline at 0.3 alpha that fills on hover.
 
-### 2.4 Space and layout — `DS Spacing`
+### 2.4 Space and layout — `CO Spacing`
 
 | Token | Value |
 |---|---|
@@ -155,7 +155,7 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 
 Grid: 12 columns, 20px gutter. Common spans: 6/6 (split), 5/7 (text/media), 4/4/4 (cards), 3×4 (KPIs). Tablet (≤991): 2 columns; mobile (≤767): 1 column.
 
-### 2.5 Shape, depth and motion — `DS Shape` (Desktop, Mobile) and `DS Effects` (code only)
+### 2.5 Shape, depth and motion — `CO Shape` (Desktop, Mobile) and `CO Effects` (code only)
 
 **Radius**
 
@@ -207,6 +207,8 @@ Artifacts used 1023/767/420; they map to 991/767/478. QA widths: 1920, 1440, 128
 
 ## 3. Class architecture (Webflow)
 
+**Naming.** The system is called **CO** (Compound). It is a brand-family system, not a CREB-only one, so the namespace is the parent brand's, the way IBM ships Carbon as `cds` and Shopify ships Polaris. CO names everything that is global and shared: the variable collections (`CO Primitives`, `CO Theme`, `CO Typography`, `CO Spacing`, `CO Shape`, `CO Effects`), their CSS names (`--_co-theme---text--primary`) and the Webflow component folders (`CO / Actions`, `CO / Layout` …). Classes keep short functional prefixes (`c- l- t- u-`), as the leading Webflow frameworks do (Client-First, Lumos, Relume), for two reasons: classes are typed hundreds of times in the Designer, and the legacy CREB site already uses `co-` on its own classes (`co-tabs`, `co-tab-wrap`, `co-card-…`), so a `co-` class prefix would collide with the system it replaces. JS hooks stay `data-creb` (the repo's runtime contract with the live site).
+
 Independent of every legacy class. Four layers, each with its own prefix; a class belongs to exactly one layer.
 
 | Layer | Prefix | Examples | Carries |
@@ -220,7 +222,7 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 - **Elements** use BEM-style double underscore: `c-{block}__{element}`.
 - **JS hooks** are attributes, never classes: `data-creb="calculator"`, `data-creb-reveal`, `data-faq-trigger`. Restyling or renaming a class can't break behaviour.
 - **IDs** only for anchors (`#faq`, `#leadership`, `#offices`) and ARIA relationships.
-- **Components** live in Webflow in the folder `DS / …` (e.g. `DS / Navigation / Header`), separate from legacy components.
+- **Components** live in Webflow in the folder `CO / …` (e.g. `CO / Navigation / Header`), separate from legacy components.
 - **Forbidden**: any legacy class or variable on a new page; numbered duplicates (`c-button 2`); size-named or page-named classes (`col-425px`, `home-hero-wrap`); colour or spacing on `t-` classes (each `t-` class does set margin-top/bottom to `space/0`: a reset of Webflow's default heading and paragraph margins, not spacing); raw hex/px values in component styles (variables only, except shadows and easings, which Webflow can't store as variables).
 
 ## 4. Components
@@ -231,20 +233,20 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 |---|---|---|---|
 | **Top bar** | black 40px bar, right links (Investor Relations, Newsroom), language menu | — | `nav/lang-menu` |
 | **Header / nav** | logo, primary links, mega-menu panels, Log in (text), Open account (button) | [Theme: dark-hero / light] | `nav/mega-menu`, `nav/drawer` (drawer at ≤991) |
-| **Button** | `c-button` link: label + optional `c-button__arrow` | Webflow component `DS / Actions / Button`: variants **Primary** (action/primary), **Secondary** (action/secondary), **Outline** (border/default); props Label, Link, Show arrow. Class combos for code or one-offs: `is-secondary`, `is-outline`, `is-pill`, `is-sm` (40px desktop, 48px ≤767 for tap size), `is-full`. No on-dark variant: inside `u-theme-dark`, `c-card is-deep` or `c-cta-band` the DS Theme Dark mode recolours all three | hover colour 150ms, 2px focus ring offset 2px; arrow nudges 2px on hover (components.css) |
+| **Button** | `c-button` link: label + optional `c-button__arrow` | Webflow component `CO / Actions / Button`: variants **Primary** (action/primary), **Secondary** (action/secondary), **Outline** (border/default); props Label, Link, Show arrow. Class combos for code or one-offs: `is-secondary`, `is-outline`, `is-pill`, `is-sm` (40px desktop, 48px ≤767 for tap size), `is-full`. No on-dark variant: inside `u-theme-dark`, `c-card is-deep` or `c-cta-band` the CO Theme Dark mode recolours all three | hover colour 150ms, 2px focus ring offset 2px; arrow nudges 2px on hover (components.css) |
 | **Text link** | `c-link`: 1px underline at 0.22em offset in border/strong | `is-quiet` (secondary colour, underline on hover only); dark surfaces via theme | hover: accent colour, underline in currentColor, 150ms |
 | **Eyebrow** | 15px/400 accent text | — | — |
-| **Section head** | `c-section-head`: `__title` (eyebrow + h2, capped at container/narrow) left, `__lead` right (6/6); stacks ≤991 | component `DS / Layout / Section head`: props Eyebrow, Title, Lead, Show eyebrow, Show lead; combo `is-single` | — |
+| **Section head** | `c-section-head`: `__title` (eyebrow + h2, capped at container/narrow) left, `__lead` right (6/6); stacks ≤991 | component `CO / Layout / Section head`: props Eyebrow, Title, Lead, Show eyebrow, Show lead; combo `is-single` | — |
 | **Hero** | dark band, display H1, lead, CTA row, optional media / calculator / KPI strip | [Media: none / image / calculator] [KPI strip] | — |
-| **Stats strip** | `c-stats` (white `radius/xl` card, subtle border) of `c-stat` cells (`t-numeral` value + `t-caption` label); dividers on desktop only | component `DS / Data / Stat` (props Value, Label); `c-stats is-3` for three. 4-up → 2×2 ≤991; 3-up stays 3 columns | optional count-up. Values only from the fact registry |
-| **Card** | `c-card`: page surface, border/subtle, `radius/xl`, padding 32 / 24 ≤767, stack/sm gap; `c-card__body` | `is-subtle` (stone, no border), `is-deep` (evergreen + DS Theme Dark), `is-interactive` (whole card is a link: border/strong on hover, lift 2px, focus ring), `is-photo` (to build) | — |
+| **Stats strip** | `c-stats` (white `radius/xl` card, subtle border) of `c-stat` cells (`t-numeral` value + `t-caption` label); dividers on desktop only | component `CO / Data / Stat` (props Value, Label); `c-stats is-3` for three. 4-up → 2×2 ≤991; 3-up stays 3 columns | optional count-up. Values only from the fact registry |
+| **Card** | `c-card`: page surface, border/subtle, `radius/xl`, padding 32 / 24 ≤767, stack/sm gap; `c-card__body` | `is-subtle` (stone, no border), `is-deep` (evergreen + CO Theme Dark), `is-interactive` (whole card is a link: border/strong on hover, lift 2px, focus ring), `is-photo` (to build) | — |
 | **Stacked cards** | sticky card stack with numbered cards, optional popup | [Popup: none / withdraw / interest] | `ui/stacked-cards` (sticky, scale 0.96 behind) |
 | **Popup (glass)** | small card on a photo card, `shadow/popover` | — | appears on enter |
 | **Calculator** | amount readout, slider, result numeral, two CTAs, fine print | [Rate token] [Preset amounts] | `calculators/returns` (daily compounding; rate from `config`) |
 | **Bond snapshot** | 2-col definition table | — | — |
 | **Allocation bars** | labelled horizontal bars (70/20/10) | — | reveal grow |
 | **Logo marquee** | "As featured in" logos, monochrome | — | `ui/marquee` (pauses on hover, stops on reduced motion) |
-| **FAQ** | `c-faq` wrapper (`data-creb="faq"`) of `c-faq__item`: `__trigger` (t-h5 question + `__icon` plus), `__panel` > `__answer` rich text | component `DS / Content / FAQ item` (props Question, Answer); `data-creb-faq="multi"` to allow several open | `ui/faq` (one open, ARIA disclosure, height animation; trigger may be a link, the module adds role and keys) |
+| **FAQ** | `c-faq` wrapper (`data-creb="faq"`) of `c-faq__item`: `__trigger` (t-h5 question + `__icon` plus), `__panel` > `__answer` rich text | component `CO / Content / FAQ item` (props Question, Answer); `data-creb-faq="multi"` to allow several open | `ui/faq` (one open, ARIA disclosure, height animation; trigger may be a link, the module adds role and keys) |
 | **Review card** | stars, quote, name, date, source | masonry 3/2/1 | — |
 | **Video story card** | thumb, play button, name, line | — | opens live testimonial |
 | **Blog card** | image 16:10, topic chip, title, excerpt, date | `is-featured` | `ui/blog-filter` (chips + search + "Show more", 12 per page) |
@@ -252,7 +254,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 | **Person card** | initials avatar / photo, name, role | — | — |
 | **Office card** | photo, label, address, meeting link | — | — |
 | **Form field** | label, input/select/textarea, help/error | `is-error`, disabled | `forms/*` (Klaviyo, phone input) |
-| **CTA band** | `c-cta-band`: deep surface + DS Theme Dark, `radius/xl`, padding 56 / 32·24 ≤767; copy left, `__actions` right, stacks ≤991 | [Variant: call / guide]; phone card and hours to add with the real page | — |
+| **CTA band** | `c-cta-band`: deep surface + CO Theme Dark, `radius/xl`, padding 56 / 32·24 ≤767; copy left, `__actions` right, stacks ≤991 | [Variant: call / guide]; phone card and hours to add with the real page | — |
 | **Fine print** | `fine` style, `text/fine`, max 2 lines on desktop where possible | — | `ui/fine-fit` (balances line breaks only) |
 | **Footer** | logo, 5 link columns, social + app badges, legal links, disclosures | — | — |
 | **Bottom bar (mobile)** | sticky Open account + Call | hidden until hero leaves view | `ui/bottom-bar` |
@@ -290,9 +292,9 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 | Legacy (stays untouched until retired) | New (independent) |
 |---|---|
-| Base, Typography, Colors, Radius, CREB Color Primitives, CREB Color, CREB Space | DS Primitives, DS Theme, DS Typography, DS Spacing, DS Shape, DS Effects (`--_ds-…`) |
+| Base, Typography, Colors, Radius, CREB Color Primitives, CREB Color, CREB Space | CO Primitives, CO Theme, CO Typography, CO Spacing, CO Shape, CO Effects (`--_co-…`) |
 | `creb-*`, `co-*`, `cn-*`, page-prefixed classes (4,823 styles) | `c-` `l-` `t-` `u-` classes |
-| Top-Nav, Primary Navbar (+ noindex), Navbar New, Footer, Footer New, Page CTA, FAQs, bottom-bar … | `DS /` components |
+| Top-Nav, Primary Navbar (+ noindex), Navbar New, Footer, Footer New, Page CTA, FAQs, bottom-bar … | `CO /` components |
 | Inline nav and help-accordion code in site settings | `creb-web` repo modules |
 
 ## 11. Open decisions ⚑
@@ -303,8 +305,9 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.2.0 (20 Dec 2026): system named CO: collections and CSS names `DS` → `CO` (`--_ds-` → `--_co-`), component folders `CO / …`; class prefixes unchanged (see §3 Naming).
 - 3.1.0 (20 Dec 2026): first components built in Webflow (Button, Text link, Section head, Card, Stats strip, FAQ, CTA band); Button, Section head, Stat and FAQ item are Webflow components with props; on-dark variants dropped in favour of the Dark theme mode; `t-` classes reset margins.
-- 3.0.0 (20 Dec 2026): variables reorganised into scoped collections with modes (Theme Light/Dark, Shape Desktop/Mobile); CSS names now `--_ds-<collection>---<token>`; `u-theme-inverse` renamed `u-theme-dark`; `radius/xl-mobile` replaced by the Shape Mobile mode. Season Sans at 400 only.
+- 3.0.0 (20 Dec 2026): variables reorganised into scoped collections with modes (Theme Light/Dark, Shape Desktop/Mobile); CSS names now `--_co-<collection>---<token>`; `u-theme-inverse` renamed `u-theme-dark`; `radius/xl-mobile` replaced by the Shape Mobile mode. Season Sans at 400 only.
 - 2.1.0 (18 Dec 2026): Sanomat Web confirmed as the display serif (licensed); serif numeral rule.
 
 - 2.0.0-draft (18 Dec 2026, later): independent namespace (`ds/` variables, `c- l- t- u-` classes), no reuse of legacy variables, classes or components.

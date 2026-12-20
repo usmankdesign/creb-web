@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.7.0 — 2026-12-20
+
+- **Breaking (tokens):** the design system is named **CO** (Compound). Collections renamed `DS …` → `CO …` in Webflow (renamed in place, so every binding and ID is kept) and in `tokens/tokens.json`; CSS names change from `--_ds-<collection>---…` to `--_co-<collection>---…`. All repo CSS and tests migrated. Component folders `CO / Actions`, `CO / Layout`, `CO / Data`, `CO / Content`.
+- Class prefixes `c- l- t- u-` unchanged: the legacy site already uses `co-` classes, so a `co-` class prefix would collide (spec §3 Naming).
+
 ## 0.6.0 — 2026-12-20
 
 - New `src/styles/components.css`: the effects Webflow classes cannot express (button arrow nudge on parent hover, interactive card lift, reduced-motion overrides). Imported in `main.css`.

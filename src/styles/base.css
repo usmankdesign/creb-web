@@ -8,18 +8,18 @@
 :where(html) {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--_ds-spacing---header--h, 124px);
+  scroll-padding-top: var(--_co-spacing---header--h, 124px);
 }
 
 :where(body) {
   margin: 0;
-  background-color: var(--_ds-theme---surface--page);
-  color: var(--_ds-theme---text--primary);
-  font-family: var(--_ds-typography---family--text);
-  font-size: var(--_ds-typography---size--body);
-  line-height: var(--_ds-typography---leading--body);
-  font-weight: var(--_ds-typography---weight--regular);
-  letter-spacing: var(--_ds-typography---tracking--text);
+  background-color: var(--_co-theme---surface--page);
+  color: var(--_co-theme---text--primary);
+  font-family: var(--_co-typography---family--text);
+  font-size: var(--_co-typography---size--body);
+  line-height: var(--_co-typography---leading--body);
+  font-weight: var(--_co-typography---weight--regular);
+  letter-spacing: var(--_co-typography---tracking--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -29,22 +29,22 @@
 /* Season Sans tracking on every text element without its own value.
    Zero specificity: any class that sets letter-spacing wins. */
 :where(body *) {
-  letter-spacing: var(--_ds-typography---tracking--text);
+  letter-spacing: var(--_co-typography---tracking--text);
 }
 
 /* Headings default to the display scale; type classes (t-*) override. */
 :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: var(--_ds-typography---family--display);
-  font-weight: var(--_ds-typography---weight--regular);
+  font-family: var(--_co-typography---family--display);
+  font-weight: var(--_co-typography---weight--regular);
   color: inherit;
   text-wrap: balance;
 }
-:where(h1) { font-size: var(--_ds-typography---size--display); line-height: var(--_ds-typography---leading--display); letter-spacing: var(--_ds-typography---tracking--display); }
-:where(h2) { font-size: var(--_ds-typography---size--h2); line-height: var(--_ds-typography---leading--h2); letter-spacing: var(--_ds-typography---tracking--h2); }
-:where(h3) { font-size: var(--_ds-typography---size--h3); line-height: var(--_ds-typography---leading--h3); letter-spacing: var(--_ds-typography---tracking--h3); }
-:where(h4) { font-size: var(--_ds-typography---size--h4); line-height: var(--_ds-typography---leading--h4); letter-spacing: var(--_ds-typography---tracking--h4); }
-:where(h5, h6) { font-size: var(--_ds-typography---size--h5); line-height: var(--_ds-typography---leading--h5); letter-spacing: var(--_ds-typography---tracking--serif-sm); }
+:where(h1) { font-size: var(--_co-typography---size--display); line-height: var(--_co-typography---leading--display); letter-spacing: var(--_co-typography---tracking--display); }
+:where(h2) { font-size: var(--_co-typography---size--h2); line-height: var(--_co-typography---leading--h2); letter-spacing: var(--_co-typography---tracking--h2); }
+:where(h3) { font-size: var(--_co-typography---size--h3); line-height: var(--_co-typography---leading--h3); letter-spacing: var(--_co-typography---tracking--h3); }
+:where(h4) { font-size: var(--_co-typography---size--h4); line-height: var(--_co-typography---leading--h4); letter-spacing: var(--_co-typography---tracking--h4); }
+:where(h5, h6) { font-size: var(--_co-typography---size--h5); line-height: var(--_co-typography---leading--h5); letter-spacing: var(--_co-typography---tracking--serif-sm); }
 
 :where(p) { margin: 0; text-wrap: pretty; }
 
@@ -64,64 +64,64 @@
 /* Uppercase labels get the caps tracking. */
 :where(.is-caps) {
   text-transform: uppercase;
-  letter-spacing: var(--_ds-typography---tracking--caps);
+  letter-spacing: var(--_co-typography---tracking--caps);
 }
 
 /* Rich text (blog posts, help articles, legal pages) */
 :where(.w-richtext, .u-prose) {
-  font-size: var(--_ds-typography---size--body);
-  line-height: var(--_ds-typography---leading--body);
-  color: var(--_ds-theme---text--secondary);
+  font-size: var(--_co-typography---size--body);
+  line-height: var(--_co-typography---leading--body);
+  color: var(--_co-theme---text--secondary);
 }
 :where(.w-richtext, .u-prose) > * + * { margin-top: 1em; }
-:where(.w-richtext, .u-prose) :is(h2, h3, h4) { color: var(--_ds-theme---text--primary); margin-top: 1.6em; }
+:where(.w-richtext, .u-prose) :is(h2, h3, h4) { color: var(--_co-theme---text--primary); margin-top: 1.6em; }
 :where(.w-richtext, .u-prose) :is(h2, h3, h4) + * { margin-top: 0.6em; }
 :where(.w-richtext, .u-prose) a {
-  color: var(--_ds-theme---text--accent);
+  color: var(--_co-theme---text--accent);
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--_ds-effects---duration--fast) ease;
+  transition: text-decoration-color var(--_co-effects---duration--fast) ease;
 }
 :where(.w-richtext, .u-prose) a:hover { text-decoration-color: currentColor; }
 :where(.w-richtext, .u-prose) :is(ul, ol) { padding-left: 1.25em; }
 :where(.w-richtext, .u-prose) li + li { margin-top: 0.4em; }
 :where(.w-richtext, .u-prose) blockquote {
   margin-left: 0;
-  padding-left: var(--_ds-spacing---space--20);
-  border-left: 2px solid var(--_ds-theme---border--default);
-  font-family: var(--_ds-typography---family--display);
-  font-size: var(--_ds-typography---size--h4);
-  line-height: var(--_ds-typography---leading--h4);
-  color: var(--_ds-theme---text--primary);
+  padding-left: var(--_co-spacing---space--20);
+  border-left: 2px solid var(--_co-theme---border--default);
+  font-family: var(--_co-typography---family--display);
+  font-size: var(--_co-typography---size--h4);
+  line-height: var(--_co-typography---leading--h4);
+  color: var(--_co-theme---text--primary);
 }
-:where(.w-richtext, .u-prose) table { width: 100%; border-collapse: collapse; font-size: var(--_ds-typography---size--body-sm); }
-:where(.w-richtext, .u-prose) :is(th, td) { padding: var(--_ds-spacing---space--12) var(--_ds-spacing---space--8); border-bottom: 1px solid var(--_ds-theme---border--divider); text-align: left; }
+:where(.w-richtext, .u-prose) table { width: 100%; border-collapse: collapse; font-size: var(--_co-typography---size--body-sm); }
+:where(.w-richtext, .u-prose) :is(th, td) { padding: var(--_co-spacing---space--12) var(--_co-spacing---space--8); border-bottom: 1px solid var(--_co-theme---border--divider); text-align: left; }
 
 /* Focus: visible ring for keyboard users only. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--_ds-theme---focus--ring);
+  outline: 2px solid var(--_co-theme---focus--ring);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--_ds-theme---focus--ring) 35%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--_co-theme---focus--ring) 35%, transparent);
 }
 
 ::selection {
-  background: var(--_ds-theme---surface--accent-subtle);
-  color: var(--_ds-theme---text--primary);
+  background: var(--_co-theme---surface--accent-subtle);
+  color: var(--_co-theme---text--primary);
 }
 
 /* Skip link (first element in the Header component) */
 .c-skip {
   position: absolute;
-  left: var(--_ds-spacing---space--16);
+  left: var(--_co-spacing---space--16);
   top: -100px;
   z-index: 1000;
-  padding: var(--_ds-spacing---space--12) var(--_ds-spacing---space--16);
-  border-radius: var(--_ds-shape---radius--btn);
-  background: var(--_ds-theme---action--secondary);
-  color: var(--_ds-theme---action--on-secondary);
-  font-size: var(--_ds-typography---size--ui);
+  padding: var(--_co-spacing---space--12) var(--_co-spacing---space--16);
+  border-radius: var(--_co-shape---radius--btn);
+  background: var(--_co-theme---action--secondary);
+  color: var(--_co-theme---action--on-secondary);
+  font-size: var(--_co-typography---size--ui);
   text-decoration: none;
 }
-.c-skip:focus { top: var(--_ds-spacing---space--16); }
+.c-skip:focus { top: var(--_co-spacing---space--16); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

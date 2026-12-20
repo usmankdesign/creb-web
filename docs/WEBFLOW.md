@@ -10,20 +10,20 @@ The design system is **six scoped collections**, mirroring `tokens/tokens.json` 
 
 | Collection | Webflow ID | Count | Modes |
 |---|---|---|---|
-| DS Primitives | `collection-55a92bbe-e925-1aef-698d-919c1166b891` | 42 colours | — |
-| DS Theme | `collection-a66de3ed-6d54-3254-c38f-78c74d2de5b9` | 23 colours, each an alias of a primitive | Light (base), **Dark** `mode-dc2ba425-f7e8-4d5b-dfc9-c8d69f6ec615` (19 values) |
-| DS Typography | `collection-9c132ea6-df73-0dcf-c6b3-972b845958e3` | 41 (families, weight, leading, sizes, tracking) | — |
-| DS Spacing | `collection-a31a1724-4bd9-b945-3888-9aa6eced6b0c` | 41 (space scale, section, container, gutter, stack, header, button) | — |
-| DS Shape | `collection-52ff0885-8fe8-cd85-a107-ff376baa2854` | 6 radii | Desktop (base), **Mobile** `mode-08026ffc-495d-3419-d7f7-7fc967692bc8`, bound to the small breakpoint so it applies on the body automatically (`radius/xl` 28px → 20px) |
-| DS Effects | repo only | shadows, easings, durations | Webflow has no variable type for them |
+| CO Primitives | `collection-55a92bbe-e925-1aef-698d-919c1166b891` | 42 colours | — |
+| CO Theme | `collection-a66de3ed-6d54-3254-c38f-78c74d2de5b9` | 23 colours, each an alias of a primitive | Light (base), **Dark** `mode-dc2ba425-f7e8-4d5b-dfc9-c8d69f6ec615` (19 values) |
+| CO Typography | `collection-9c132ea6-df73-0dcf-c6b3-972b845958e3` | 41 (families, weight, leading, sizes, tracking) | — |
+| CO Spacing | `collection-a31a1724-4bd9-b945-3888-9aa6eced6b0c` | 41 (space scale, section, container, gutter, stack, header, button) | — |
+| CO Shape | `collection-52ff0885-8fe8-cd85-a107-ff376baa2854` | 6 radii | Desktop (base), **Mobile** `mode-08026ffc-495d-3419-d7f7-7fc967692bc8`, bound to the small breakpoint so it applies on the body automatically (`radius/xl` 28px → 20px) |
+| CO Effects | repo only | shadows, easings, durations | Webflow has no variable type for them |
 
-CSS names: Webflow writes `--_<collection slug>---<token, / as -->`, e.g. `--_ds-theme---text--primary`, `--_ds-shape---radius--xl`. `scripts/build-tokens.mjs` emits the same names in `tokens.css` inside `:where()` (zero specificity), so Webflow's values win where they exist and the repo values are the fallback.
+CSS names: Webflow writes `--_<collection slug>---<token, / as -->`, e.g. `--_co-theme---text--primary`, `--_co-shape---radius--xl`. `scripts/build-tokens.mjs` emits the same names in `tokens.css` inside `:where()` (zero specificity), so Webflow's values win where they exist and the repo values are the fallback.
 
-Dark sections: add the class `u-theme-dark` (sets the DS Theme Dark mode). Mobile radii need nothing: the Shape Mobile mode follows the breakpoint.
+Dark sections: add the class `u-theme-dark` (sets the CO Theme Dark mode). Mobile radii need nothing: the Shape Mobile mode follows the breakpoint.
 
 Build order used: primitives → theme aliases → Dark values → typography → spacing → shape + Mobile mode → rebind every class → delete the old flat variables. Legacy variables and classes are never edited.
 
-**Leftover to remove by hand**: the default "Base collection" is now empty but still has the old **Inverse** mode (`mode-0ef8f0fe-…`), which the API cannot delete. Variables panel › Base collection › modes › delete Inverse. (In Webflow the first mode of each collection shows as "Base mode"; that is Light in DS Theme and Desktop in DS Shape.)
+**Leftover to remove by hand**: the default "Base collection" is now empty but still has the old **Inverse** mode (`mode-0ef8f0fe-…`), which the API cannot delete. Variables panel › Base collection › modes › delete Inverse. (In Webflow the first mode of each collection shows as "Base mode"; that is Light in CO Theme and Desktop in CO Shape.)
 
 **Webflow quirks found**: `row-gap`/`column-gap` cannot bind a variable; use `grid-row-gap`/`grid-column-gap` (Webflow emits them as `row-gap`/`column-gap`). Size variables reject `ms`. The API cannot rename or delete collections, and caps variable deletes at about 50 per burst (HTTP 429).
 
@@ -43,16 +43,16 @@ Built so far (Design System page, 20 Dec 2026). Classes carry the look; Webflow 
 
 | Component (folder) | Root class | Props | Variants |
 |---|---|---|---|
-| Button (`DS / Actions`) | `c-button` | Label, Link, Show arrow | Primary (base), Secondary, Outline |
-| Section head (`DS / Layout`) | `c-section-head` | Eyebrow, Title, Lead, Show eyebrow, Show lead | — (use combo `is-single` on the root for one column) |
-| Stat (`DS / Data`) | `c-stat` | Value, Label | — (place in a `c-stats` / `c-stats is-3` block) |
-| FAQ item (`DS / Content`) | `c-faq__item` | Question, Answer (rich text) | — (place in a `c-faq` block with `data-creb="faq"`) |
+| Button (`CO / Actions`) | `c-button` | Label, Link, Show arrow | Primary (base), Secondary, Outline |
+| Section head (`CO / Layout`) | `c-section-head` | Eyebrow, Title, Lead, Show eyebrow, Show lead | — (use combo `is-single` on the root for one column) |
+| Stat (`CO / Data`) | `c-stat` | Value, Label | — (place in a `c-stats` / `c-stats is-3` block) |
+| FAQ item (`CO / Content`) | `c-faq__item` | Question, Answer (rich text) | — (place in a `c-faq` block with `data-creb="faq"`) |
 
 Class-only (no component yet, composed per page): `c-link` (+`is-quiet`), `c-card` (+`is-subtle`, `is-deep`, `is-interactive`), `c-stats`, `c-faq`, `c-cta-band`.
 
 Still to build: Top bar, Header [Theme], Footer, Hero [Media, KPI], Stacked cards, Calculator, Review card, Video story card, Blog card, Press row, Person card, Office card, Fine print, Bottom bar, Bond guide popup, Form field.
 
-Global tag style: `body` is bound to DS Typography/Theme (family/text, size/body, leading/body, text/primary on surface/page). Webflow's default h1–h6/p margins are reset by every `t-` class.
+Global tag style: `body` is bound to CO Typography/Theme (family/text, size/body, leading/body, text/primary on surface/page). Webflow's default h1–h6/p margins are reset by every `t-` class.
 
 Behaviour is attached with `data-creb` / `data-*` custom attributes (Element settings › Custom attributes), never by class.
 
