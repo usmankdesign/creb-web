@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.12.1 — 2026-12-20
+
+Tighter gap between section heads and their content, on every section.
+
+- Tokens 3.7.1: `section-head/mb` 46–78px → 32–48px (390 → 1440) and `faq/head-mb` 32–64px → 16–32px, so the FAQ head sits 48px above the list on desktop like the other sections. Same change made to the Webflow variables.
+- Webflow (dev site, not published): Home page built from homepage classes, the Header, Footer and Bottom bar components, and the CO system classes (`c-button`, `c-section-head`, `c-faq`). Webflow defaults reset where they leaked through: blockquote border/padding on review quotes, link underline on `c-faq__trigger` and `c-trust`, bold on two headings. Trustpilot badge links to CREB's Trustpilot profile; hero subheading breaks after "portfolio" on desktop.
+
 ## 0.12.0 — 2026-12-20
 
 Homepage, built on the CO system from the approved artifact.
@@ -10,7 +17,6 @@ Homepage, built on the CO system from the approved artifact.
 - New `src/styles/home.css`: the homepage parts Webflow classes cannot express (shadows, transitions, CO mark stripes, card rings and photo shade, button and review arrows, checklist ticks, range-input track and thumb, stacked-card offsets, notification reveal, rail scroll snapping, step copy variants, FAQ chevron).
 - New module `ui/rail.js`: `initRails` (prev/next by one card, disabled at the ends, aria-controls, arrow keys) and `initNotices` (notification cards slide in at 40% of their card). Registered in both bundles.
 - `hero-calculator`: also sets `--creb-pv` (0–1) so the track fill ends under the thumb. `fine-fit`: `data-creb-balance="off"` keeps natural line breaks.
-- Webflow (dev site only, not published): Home page built from the Header, Section head, Button and FAQ item components plus the homepage classes; Footer and Bottom bar.
 - Tests: rails, notices, fine-fit option, `--creb-pv`, homepage tokens.
 
 ## 0.11.0 — 2026-12-20
