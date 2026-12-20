@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.3.1 — 2026-12-20
+
+- Webflow: design system built on the CREB II dev project. All `ds/` variables in the default collection (Base + Inverse modes) so CSS names match `tokens.css` exactly; documented in `docs/WEBFLOW.md` and spec §2.
+- Base classes created: 16 `t-`, `l-section/container/stack/grid/split` (+ combos, responsive), `u-color-*`, `u-surface-*`, `u-theme-inverse` (Inverse mode), `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only`.
+- `webflow/*.html` reference files written (they were empty in 0.3.0); new `webflow/dev-site-code.html`.
+- `docs/TRACKING.md`: GTM-KCBJ92CH v23 inventory and redesign constraints.
+
 ## 0.3.0 — 2026-12-18
 
 - Display serif set to Sanomat Web (licensed). Compound Arizona removed from the token stack.

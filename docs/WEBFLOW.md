@@ -4,18 +4,29 @@ How the design system in `DESIGN-SYSTEM.md` is built in Webflow. Environment and
 
 ## 1. Variables
 
-Five **new** collections, created from `tokens/tokens.json` in this order (aliases need their targets first). Every variable is named `ds/<token>`, so its CSS name is `--ds--…`. Legacy collections are never edited.
+**Built on CREB II (site `6b2790e4b0b917cbaa455535`, crebonds.webflow.io) on 2026-12-20.**
 
-1. **DS 1 · Primitives** — colours.
-2. **DS 2 · Color** — modes Base + Inverse; every value aliases a primitive.
-3. **DS 3 · Type** — families, weights, leading (Number), sizes and tracking (Size, `custom_value` for clamp/max).
-4. **DS 4 · Space** — spacing, section rhythm, containers, gutter, stacks, header and button sizes.
-5. **DS 5 · Effects** — radius and durations. Shadows and easings stay in classes and repo CSS (Webflow has no variable type for them).
+All 156 variables live in the site's **default collection** ("Base collection") with two modes, **Base mode** and **Inverse** (`mode-0ef8f0fe-f1fc-876c-2888-4b66cc156900`). Every variable is named `ds/<token>`, so its CSS name is exactly `--ds--…`, the same name the repo's `tokens.css` uses as a fallback. A separate collection would not work: Webflow prefixes its CSS names (`--_ds-1-·-primitives---ds--ink--950`).
+
+| Group (tokens.json) | Count | Notes |
+|---|---|---|
+| Primitives | 42 colours | static values |
+| Color | 23 colours | each aliases a primitive; 19 have an Inverse value |
+| Type | 43 | families, weights, leading (Number), sizes and tracking (Size; `custom_value` for clamp/max) |
+| Space | 41 | spacing, section rhythm, containers, gutter, stacks, header, button |
+| Effects | 7 radii | durations, shadows and easings stay in repo CSS (no Webflow type) |
+
+Build order: primitives → semantic (alias) → Inverse values → type → space → radii. Legacy variables and classes are never edited.
+
+**Leftovers to delete by hand** (the API cannot delete collections): empty collections `DS 1 · Primitives`, `DS 2 · Color`, `DS 3 · Type`, `DS 4 · Space`, `DS 5 · Effects`, `ds-test`. Variables panel › collection menu › Delete.
+
+**Webflow quirks found**: `row-gap`/`column-gap` cannot bind a variable; use `grid-row-gap`/`grid-column-gap` (Webflow emits them as `row-gap`/`column-gap`). Size variables reject `ms`.
 
 ## 2. Global styles
 
 - Body tag style: family/text, size/body, leading/body, text/primary, surface/page (API can set Body; headings and rich text come from repo `base.css`).
-- Fonts: upload Compound Season Sans (+ Medium/SemiBold when supplied) and the display serif in Site settings › Fonts.
+- Fonts (done 2026-12-20): `Sanomat Web` 400 and `Compound Season Sans` 400, both woff2, `font-display: swap`. ⚑ Season Sans Medium 500 / SemiBold 600 still to upload; the family name must stay exactly `Compound Season Sans`.
+- Site custom code: `webflow/dev-site-code.html` (noindex, creb.min.css, creb-page.min.js @v0.3.0).
 
 ## 3. Classes
 

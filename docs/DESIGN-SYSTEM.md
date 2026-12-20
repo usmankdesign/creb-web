@@ -27,7 +27,7 @@ Secondary reference (Group B, Nov 23–29): Bond Overview v19, How It Works, IRA
 
 ## 2. Tokens
 
-Token names below are written without their namespace. In Webflow every variable is named `ds/<token>` (e.g. `ds/text/primary`), so Webflow's CSS name is `--ds--text--primary`; no legacy variable uses that prefix. Collections: **DS 1 · Primitives, DS 2 · Color (Base, Inverse), DS 3 · Type, DS 4 · Space, DS 5 · Effects**. The repo's `tokens/tokens.json` mirrors them 1:1.
+Token names below are written without their namespace. In Webflow every variable is named `ds/<token>` (e.g. `ds/text/primary`), so Webflow's CSS name is `--ds--text--primary`; no legacy variable uses that prefix. **In Webflow all `ds/` variables live in the site's default collection** (with modes Base + Inverse), because Webflow prefixes the CSS name of every other collection (`--_ds-1-·-primitives---ds--…`), which would break the 1:1 link with the repo. The five groups below (Primitives, Color, Type, Space, Effects) are the logical groups in `tokens/tokens.json`; in Webflow they appear as folders of the `ds/` path. Shadows, easings and durations are not Webflow variables (Webflow has no type for them); they exist only in the repo's `tokens.css`.
 
 ### 2.1 Colour primitives — `DS 1 · Primitives`
 
