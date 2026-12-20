@@ -72,6 +72,9 @@ const FULL_PAGE = `
       <button data-creb-toggle aria-expanded="false" aria-controls="rmb" hidden>Read more</button>
     </article>
     <div data-creb="rating" data-creb-rating="4.3" id="sr"><span data-creb-rating-fill></span></div>
+    <span id="mt" data-creb-meter="85"></span><span id="mt2" data-creb-meter="140"></span>
+    <nav data-creb="section-nav" id="sn"><div><a href="#s1" data-creb-section-link id="sn1">One</a><a href="#s2" data-creb-section-link>Two</a><a href="#nope" data-creb-section-link>Missing</a></div></nav>
+    <section id="s1">One</section><section id="s2">Two</section>
   </main>
   <button id="gp-open" data-creb-guide-open>Get the guide</button>
   <div class="c-guide" data-creb="guide-popup" role="dialog" aria-modal="true" id="gp">
@@ -233,6 +236,11 @@ const FULL_PAGE = `
   assert.ok(!$('#rmb').classList.contains('is-clamped'), 'No clamp when text fits');
   // Star rating
   assert.strictEqual($('#sr [data-creb-rating-fill]').style.width, '86%', 'Star fill matches rating');
+
+  // Meters + section nav
+  assert.strictEqual($('#mt').style.getPropertyValue('--creb-meter'), '85', 'Meter passes value to CSS');
+  assert.strictEqual($('#mt2').style.getPropertyValue('--creb-meter'), '100', 'Meter clamps to 100');
+  if ('IntersectionObserver' in w) assert.ok($('#sn1').classList.contains('is-active'), 'Section nav marks the first section');
 
   // Carried-over modules
   assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');

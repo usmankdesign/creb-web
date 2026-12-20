@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Bond overview — what Webflow classes cannot express
+   Layout, type and colour live in Webflow classes (docs/WEBFLOW.md). This
+   file only adds: values driven by data-creb-meter (modules/ui/meter.js),
+   SVG chart strokes, chart gridlines and hatching, endnote counters,
+   anchor offsets and the scrollbar-free section nav.
+   ========================================================================== */
+
+/* Anchor targets clear the sticky section nav */
+.c-panel, .c-panel__block { scroll-margin-top: var(--_co-spacing---space--80); }
+
+/* Section nav: horizontal scroll without a visible scrollbar */
+.c-subnav__links { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.c-subnav__links::-webkit-scrollbar { display: none; }
+.c-subnav__link { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-subnav__link:hover { color: var(--_co-theme---text--primary); }
+
+/* Meter-driven geometry (value 0–100) */
+.c-bars__fill { width: calc(var(--creb-meter, 0) * 1%); transition: width var(--_co-effects---duration--slow) var(--_co-effects---ease--out); }
+.c-alloc__seg[data-creb-meter] { flex: var(--creb-meter, 1) 1 0; min-width: 0; }
+.c-stack__loan[data-creb-meter] { width: calc(var(--creb-meter, 55) * 1%); }
+.c-stack__max[data-creb-meter] { left: calc(var(--creb-meter, 60) * 1%); }
+
+/* Bar chart gridlines: five equal steps behind the bars */
+.c-bars__track {
+  background-image: linear-gradient(90deg, var(--_co-theme---border--hairline) 1px, transparent 1px);
+  background-size: 20% 100%;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  box-shadow: inset -1px 0 0 var(--_co-theme---border--hairline);
+}
+
+/* Borrower equity hatch (capital stack + legend swatch) */
+.c-stack__equity,
+.c-swatch.is-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--_co-theme---border--divider) 0 1px, transparent 1px 7px);
+}
+
+/* Donut segments */
+.c-donut__seg { fill: none; stroke-width: 22; }
+.c-donut__seg[data-creb-series="1"] { stroke: var(--_co-theme---data--series-1); }
+.c-donut__seg[data-creb-series="2"] { stroke: var(--_co-theme---data--series-2); }
+.c-donut__seg[data-creb-series="3"] { stroke: var(--_co-theme---data--series-3); }
+.c-donut__seg[data-creb-series="4"] { stroke: var(--_co-theme---data--copper); }
+
+/* Endnotes: [1] … [10] counters */
+.c-endnotes__list { counter-reset: creb-note; }
+.c-endnotes__item { counter-increment: creb-note; }
+.c-endnotes__item::before {
+  content: "[" counter(creb-note) "]";
+  position: absolute; left: 0; top: 0;
+  font-weight: var(--_co-typography---weight--medium);
+  color: var(--_co-theme---text--primary);
+}
+
+/* Last rows lose their divider where a panel edge already ends them */
+.c-numbered__row:last-child, .c-doclist__row:last-child { border-bottom-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-bars__fill, .c-subnav__link { transition: none; }
+}

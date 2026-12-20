@@ -36,6 +36,8 @@ import { initLoadMore } from './modules/ui/load-more.js';
 import { initReadMore } from './modules/ui/read-more.js';
 import { initStarRating } from './modules/ui/star-rating.js';
 import { initGuidePopup } from './modules/ui/guide-popup.js';
+import { initMeters } from './modules/ui/meter.js';
+import { initSectionNav } from './modules/ui/section-nav.js';
 
 // Calculators
 import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
@@ -65,6 +67,8 @@ export var MODULES = [
   ['read-more',       initReadMore],
   ['star-rating',     initStarRating],
   ['guide-popup',     initGuidePopup],
+  ['meters',          initMeters],
+  ['section-nav',     initSectionNav],
   ['hero-calculator', initHeroCalculator]
 ];
 
