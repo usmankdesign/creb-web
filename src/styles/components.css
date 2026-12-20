@@ -157,22 +157,14 @@ html.is-nav-locked .c-header { z-index: 2001; }
 
 /* --------------------------------------------------------------------------
    Square icon buttons (FAQ toggle, document links): one look, one hover —
-   ink fill with white icon, as c-rail-bar__btn.
+   the border turns ink, the fill stays. (c-iconbtn:hover is set in Webflow.)
    -------------------------------------------------------------------------- */
 .c-faq__trigger .t-subhead { font-weight: var(--_co-typography---weight--medium); }
 .c-faq__icon,
-.c-iconbtn { transition: background-color var(--_co-effects---duration--nav-line), color var(--_co-effects---duration--nav-line), border-color var(--_co-effects---duration--nav-line); }
+.c-iconbtn { transition: border-color var(--_co-effects---duration--nav-line); }
 .c-faq__trigger:hover .c-faq__icon,
-.c-faq__trigger:focus-visible .c-faq__icon {
-  background-color: var(--_co-theme---text--primary);
-  border-color: var(--_co-theme---text--primary);
-  color: var(--_co-theme---text--inverse);
-}
-.c-iconbtn:focus-visible {
-  background-color: var(--_co-theme---text--primary);
-  border-color: var(--_co-theme---text--primary);
-  color: var(--_co-theme---text--inverse);
-}
+.c-faq__trigger:focus-visible .c-faq__icon,
+.c-iconbtn:focus-visible { border-color: var(--_co-theme---text--primary); }
 .c-bottom-bar {
   box-shadow: var(--_co-effects---shadow--bottom-bar);
   padding-bottom: calc(var(--_co-spacing---space--10) + env(safe-area-inset-bottom));

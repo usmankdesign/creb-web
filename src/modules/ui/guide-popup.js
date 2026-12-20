@@ -2,7 +2,7 @@
    UI — Bond guide popup
    A modal that offers the investor guide PDF in exchange for an email.
 
-   Opens:  when the visitor has read CONFIG.guidePopup.scrollRatio of the
+   Opens:  on CONFIG.guidePopup.autoOpenPaths only (homepage), when the visitor has read CONFIG.guidePopup.scrollRatio of the
            page (desktop/tablet only), on every page load when
            CONFIG.guidePopup.everyLoad is true (else once per browser
            session), or any time from an element with [data-creb-guide-open].
@@ -153,7 +153,9 @@ export function initGuidePopup() {
   // Scroll trigger: desktop/tablet; once per page load (everyLoad) or once
   // per session; optionally never after a request.
   var seen = function () { return !C.everyLoad && sessionGet(C.seenKey); };
-  if (!seen() && !(C.skipAfterRequest && safeGet(C.doneKey))) {
+  var path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  var autoHere = !C.autoOpenPaths || C.autoOpenPaths.indexOf(path) !== -1;
+  if (autoHere && !seen() && !(C.skipAfterRequest && safeGet(C.doneKey))) {
     var onScroll = function () {
       if (window.innerWidth < C.autoOpenMinWidth) return;
       var de = document.documentElement;

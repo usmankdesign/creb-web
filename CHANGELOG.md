@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.19.1 — 2026-12-21
+
+- Square icon buttons (FAQ toggle, document links): hover/focus turns the border ink; no fill change (Webflow `c-iconbtn:hover` and components.css).
+- FAQ answers: max 40% wide on desktop (≥992), full width on tablet and phone (Webflow `c-faq__answer`).
+- Guide popup: auto-opens on the homepage only (`CONFIG.guidePopup.autoOpenPaths`); bond overview keeps it for its download buttons; removed from How it works. Media image is now the guide-book artwork (`guide-popup-book.webp`). Submit button inset is even: the empty status div Webflow adds inside the form no longer creates a second gap.
+- Spec 3.15.1.
+
 ## 0.19.0 — 2026-12-21
 
 How it works page (`/product-overview`, dev site) from the How It Works artifact, on the master design system.

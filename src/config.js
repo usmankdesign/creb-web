@@ -50,6 +50,9 @@ export const CONFIG = {
     everyLoad: true,
     // Stop auto-opening for someone who already requested the guide.
     skipAfterRequest: false,
+    // Auto-open (scroll trigger) only on these paths; other pages open the
+    // popup only from [data-creb-guide-open] buttons. Usman, 21 Dec 2026.
+    autoOpenPaths: ['/'],
     seenKey: 'creb_guide_seen',   // sessionStorage: shown this session
     doneKey: 'creb_guide_done',   // localStorage: already requested the guide
     leadSource: 'Bond Investment Guide',

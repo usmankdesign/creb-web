@@ -308,6 +308,9 @@ const FULL_PAGE = `
     g.d.dispatchEvent(new g.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     g.w.dispatchEvent(new g.w.Event('scroll'));
     assert.ok(!g.d.documentElement.classList.contains('is-guide-open'), 'Guide popup: only auto-opens once per page view');
+    const g2 = load('<div class="c-guide" data-creb="guide-popup" id="gp3"><div data-creb-guide-card><button type="button" data-creb-guide-close>x</button></div></div>', 'https://www.compoundrealestatebonds.com/bonds-overview');
+    g2.w.dispatchEvent(new g2.w.Event('scroll'));
+    assert.ok(!g2.d.getElementById('gp3').classList.contains('is-open'), 'Guide popup: no auto-open off the homepage');
   }
 
   await new Promise((r) => setTimeout(r, 450));
