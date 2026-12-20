@@ -45,6 +45,11 @@ export const CONFIG = {
     pdfName: 'CREB-Bond-Investment-Guide.pdf',
     scrollRatio: 0.5,        // auto-open once this share of the page is read
     autoOpenMinWidth: 768,   // below this, open only from [data-creb-guide-open]
+    // Auto-open on every page load (true), or only once per browser session
+    // (false). Usman asked for every load, 21 Dec 2026.
+    everyLoad: true,
+    // Stop auto-opening for someone who already requested the guide.
+    skipAfterRequest: false,
     seenKey: 'creb_guide_seen',   // sessionStorage: shown this session
     doneKey: 'creb_guide_done',   // localStorage: already requested the guide
     leadSource: 'Bond Investment Guide',

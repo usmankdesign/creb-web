@@ -149,6 +149,30 @@ html.is-nav-locked .c-header { z-index: 2001; }
 .c-footer__link:hover,
 .c-footer__link:focus-visible { text-decoration: underline; text-underline-offset: 0.22em; }
 .c-footer__social-link svg { display: block; width: 100%; height: 100%; }
+.c-footer__legal-p b { font-weight: var(--_co-typography---weight--medium); }
+.c-footer__legal-p a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.c-footer__legal-p:last-child,
+.c-footer__bottom > :last-child { margin-bottom: 0; }
+.c-footer__band { pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   Square icon buttons (FAQ toggle, document links): one look, one hover —
+   ink fill with white icon, as c-rail-bar__btn.
+   -------------------------------------------------------------------------- */
+.c-faq__trigger .t-subhead { font-weight: var(--_co-typography---weight--medium); }
+.c-faq__icon,
+.c-iconbtn { transition: background-color var(--_co-effects---duration--nav-line), color var(--_co-effects---duration--nav-line), border-color var(--_co-effects---duration--nav-line); }
+.c-faq__trigger:hover .c-faq__icon,
+.c-faq__trigger:focus-visible .c-faq__icon {
+  background-color: var(--_co-theme---text--primary);
+  border-color: var(--_co-theme---text--primary);
+  color: var(--_co-theme---text--inverse);
+}
+.c-iconbtn:focus-visible {
+  background-color: var(--_co-theme---text--primary);
+  border-color: var(--_co-theme---text--primary);
+  color: var(--_co-theme---text--inverse);
+}
 .c-bottom-bar {
   box-shadow: var(--_co-effects---shadow--bottom-bar);
   padding-bottom: calc(var(--_co-spacing---space--10) + env(safe-area-inset-bottom));
@@ -165,5 +189,7 @@ html.is-nav-locked .c-header { z-index: 2001; }
   .c-drawer,
   .c-drawer__overlay,
   .c-drawer__panel,
-  .c-drawer .c-drawer__screen { transition: none; }
+  .c-drawer .c-drawer__screen,
+  .c-faq__icon,
+  .c-iconbtn { transition: none; }
 }

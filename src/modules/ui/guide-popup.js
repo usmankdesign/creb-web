@@ -2,11 +2,12 @@
    UI — Bond guide popup
    A modal that offers the investor guide PDF in exchange for an email.
 
-   Opens:  once per browser session, when the visitor has read
-           CONFIG.guidePopup.scrollRatio of the page (desktop/tablet only),
-           or any time from an element with [data-creb-guide-open].
-           Never auto-opens for someone who already requested the guide,
-           or while the mobile menu is open.
+   Opens:  when the visitor has read CONFIG.guidePopup.scrollRatio of the
+           page (desktop/tablet only), on every page load when
+           CONFIG.guidePopup.everyLoad is true (else once per browser
+           session), or any time from an element with [data-creb-guide-open].
+           With skipAfterRequest it stops auto-opening for someone who
+           already requested the guide. Never opens over the mobile menu.
    Submit: subscribes the email to the Bond Guide Klaviyo list (with stored
            UTMs / click IDs; only on CONFIG.guidePopup.liveHosts, so the
            dev site never sends leads), starts the PDF download, pushes
@@ -93,6 +94,7 @@ export function initGuidePopup() {
   if (done) done.hidden = true;
   if (err) err.hidden = true;
   var isOpen = false;
+  var shown = false; // opened at least once on this page view
   var lastFocus = null;
   var closeTimer = null;
 
@@ -100,6 +102,7 @@ export function initGuidePopup() {
     if (isOpen) return;
     if (document.querySelector('.c-drawer.is-open')) return;
     isOpen = true;
+    shown = true;
     clearTimeout(closeTimer);
     sessionSet(C.seenKey, '1');
     lastFocus = document.activeElement;
@@ -147,15 +150,17 @@ export function initGuidePopup() {
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
 
-  // Scroll trigger: desktop/tablet, once per session, not after a request.
-  if (!sessionGet(C.seenKey) && !safeGet(C.doneKey)) {
+  // Scroll trigger: desktop/tablet; once per page load (everyLoad) or once
+  // per session; optionally never after a request.
+  var seen = function () { return !C.everyLoad && sessionGet(C.seenKey); };
+  if (!seen() && !(C.skipAfterRequest && safeGet(C.doneKey))) {
     var onScroll = function () {
       if (window.innerWidth < C.autoOpenMinWidth) return;
       var de = document.documentElement;
       var read = (window.pageYOffset + window.innerHeight) / Math.max(de.scrollHeight, 1);
       if (read >= C.scrollRatio) {
         window.removeEventListener('scroll', onScroll);
-        if (!sessionGet(C.seenKey)) open('scroll');
+        if (!shown && !seen()) open('scroll');
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });

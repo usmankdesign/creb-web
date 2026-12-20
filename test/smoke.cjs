@@ -12,7 +12,7 @@ const assert = require('assert');
 
 const bundle = fs.readFileSync(path.join(__dirname, '..', 'dist', 'creb.min.js'), 'utf8');
 
-function load(html, url) {
+function load(html, url, seed) {
   const errors = [];
   const dom = new JSDOM('<!doctype html><html><body>' + html + '</body></html>', {
     runScripts: 'outside-only',
@@ -26,6 +26,7 @@ function load(html, url) {
   w.matchMedia = w.matchMedia || ((q) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   w.console.error = (...args) => errors.push(args.join(' '));
   w.fetch = () => Promise.resolve({ status: 202, ok: true, json: () => Promise.resolve({}) });
+  if (seed) seed(w);
   w.eval(bundle);
   return { w, d: w.document, errors };
 }
@@ -273,6 +274,20 @@ const FULL_PAGE = `
   assert.strictEqual(d.getElementById('gp-submit').value, 'Get the guide', 'Guide popup: submit label restored');
   d.getElementById('gp-x').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
   assert.ok(!d.documentElement.classList.contains('is-guide-open'), 'Guide popup: close button closes');
+
+  // Guide popup auto-opens on every page load (CONFIG.guidePopup.everyLoad),
+  // even when it was already seen this session and the guide was requested.
+  {
+    const g = load('<div class="c-guide" data-creb="guide-popup" id="gp2"><div data-creb-guide-card><button type="button" data-creb-guide-close>x</button></div></div>', null, (win) => {
+      win.sessionStorage.setItem('creb_guide_seen', '1');
+      win.localStorage.setItem('creb_guide_done', '1');
+    });
+    g.w.dispatchEvent(new g.w.Event('scroll'));
+    assert.ok(g.d.getElementById('gp2').classList.contains('is-open'), 'Guide popup: auto-opens on a new page load despite session/done flags');
+    g.d.dispatchEvent(new g.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    g.w.dispatchEvent(new g.w.Event('scroll'));
+    assert.ok(!g.d.documentElement.classList.contains('is-guide-open'), 'Guide popup: only auto-opens once per page view');
+  }
 
   await new Promise((r) => setTimeout(r, 450));
   assert.deepStrictEqual(errors, [], 'Errors on full page: ' + errors.join(' | '));
