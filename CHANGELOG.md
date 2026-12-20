@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.18.1 — 2026-12-21
+
+- Token: `tracking/text` (Season Sans letter-spacing, every page) tightened from `max(0px, calc(0.48px - 0.02em))` to `calc(0.32px - 0.025em)`.
+- Webflow: header utility links and language button medium; bond page team role lines medium (`u-weight-medium`).
+- Spec 3.14.1.
+
 ## 0.18.0 — 2026-12-21
 
 Footer rebuilt to match the Terms of Service v3 artifact, plus refinements from review.
