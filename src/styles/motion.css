@@ -9,8 +9,8 @@
   opacity: 0;
   transform: translate3d(0, 16px, 0);
   transition:
-    opacity var(--ds--duration--slow) var(--ds--ease--out),
-    transform var(--ds--duration--slow) var(--ds--ease--out);
+    opacity var(--_ds-effects---duration--slow) var(--_ds-effects---ease--out),
+    transform var(--_ds-effects---duration--slow) var(--_ds-effects---ease--out);
   transition-delay: calc(var(--creb-reveal-i, 0) * 60ms);
 }
 
@@ -40,14 +40,14 @@
 /* FAQ disclosure panel height transition */
 [data-creb="faq"] [data-faq-panel] {
   overflow: hidden;
-  transition: height var(--ds--duration--base) var(--ds--ease--standard);
+  transition: height var(--_ds-effects---duration--base) var(--_ds-effects---ease--standard);
 }
-[data-creb="faq"] [data-faq-icon] { transition: transform var(--ds--duration--base) var(--ds--ease--standard); }
+[data-creb="faq"] [data-faq-icon] { transition: transform var(--_ds-effects---duration--base) var(--_ds-effects---ease--standard); }
 [data-creb="faq"] .is-open [data-faq-icon] { transform: rotate(45deg); }
 
 /* Mobile bottom bar */
 [data-creb="bottom-bar"] {
-  transition: transform var(--ds--duration--slow) var(--ds--ease--standard), visibility 0s linear var(--ds--duration--slow);
+  transition: transform var(--_ds-effects---duration--slow) var(--_ds-effects---ease--standard), visibility 0s linear var(--_ds-effects---duration--slow);
 }
 [data-creb="bottom-bar"].is-hidden {
   transform: translate3d(0, 100%, 0);
@@ -55,5 +55,5 @@
   pointer-events: none;
 }
 [data-creb="bottom-bar"]:not(.is-hidden) {
-  transition: transform var(--ds--duration--slow) var(--ds--ease--standard), visibility 0s;
+  transition: transform var(--_ds-effects---duration--slow) var(--_ds-effects---ease--standard), visibility 0s;
 }

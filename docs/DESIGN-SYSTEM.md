@@ -27,9 +27,9 @@ Secondary reference (Group B, Nov 23–29): Bond Overview v19, How It Works, IRA
 
 ## 2. Tokens
 
-Token names below are written without their namespace. In Webflow every variable is named `ds/<token>` (e.g. `ds/text/primary`), so Webflow's CSS name is `--ds--text--primary`; no legacy variable uses that prefix. **In Webflow all `ds/` variables live in the site's default collection** (with modes Base + Inverse), because Webflow prefixes the CSS name of every other collection (`--_ds-1-·-primitives---ds--…`), which would break the 1:1 link with the repo. The five groups below (Primitives, Color, Type, Space, Effects) are the logical groups in `tokens/tokens.json`; in Webflow they appear as folders of the `ds/` path. Shadows, easings and durations are not Webflow variables (Webflow has no type for them); they exist only in the repo's `tokens.css`.
+Token names below are written without their collection. In Webflow the design system is **six scoped variable collections**, each with its own modes, the way a library is organised in Figma: `DS Primitives` (raw palette, never used by components directly), `DS Theme` (semantic colour; modes **Light** and **Dark**), `DS Typography`, `DS Spacing`, `DS Shape` (radii; modes **Desktop** and **Mobile**, Mobile applies automatically at ≤767px), and `DS Effects` (shadows, easings, durations: repo-only, because Webflow has no variable type for them). Webflow derives each CSS name from collection + token: `--_<collection-slug>---<token with / as -->`, e.g. `DS Theme` · `text/primary` → `--_ds-theme---text--primary`. The repo's `tokens.css` emits exactly those names as zero-specificity fallbacks, so Webflow classes and repo CSS read the same variables. No legacy variable uses the `--_ds-` prefix.
 
-### 2.1 Colour primitives — `DS 1 · Primitives`
+### 2.1 Colour primitives — `DS Primitives`
 
 | Token | Value | Use |
 |---|---|---|
@@ -60,11 +60,11 @@ Token names below are written without their namespace. In Webflow every variable
 | `ink-alpha/{4,7,10,14,20,28,50,75}` | `rgba(0,20,16,a)` | Borders, rings, shadows on light |
 | `white-alpha/{10,12,20,40,55,60,70,82}` | `rgba(255,255,255,a)` | Text and borders on dark |
 
-### 2.2 Semantic colour — `DS 2 · Color` (modes: Base, Inverse)
+### 2.2 Semantic colour — `DS Theme` (modes: Light, Dark)
 
-Components reference only these. Dark sections add the utility class `u-theme-inverse`, which applies the **Inverse** mode; the component markup doesn't change.
+Components reference only these. Dark sections add the utility class `u-theme-dark`, which applies the **Dark** mode (in code: `.u-theme-dark` or `[data-ds-theme="dark"]`); the component markup doesn't change.
 
-| Token | Base | Inverse |
+| Token | Light | Dark |
 |---|---|---|
 | `text/primary` | ink/950 | neutral/0 |
 | `text/secondary` | slate/700 | white-alpha/82 |
@@ -92,7 +92,7 @@ Components reference only these. Dark sections add the utility class `u-theme-in
 
 Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on green/650 (hover) 5.68:1 ✓; green/700 on white 4.73:1 ✓; slate/600 on white 7.73:1 ✓; slate/500 on white 4.71:1 ✓; slate/500 on stone/100 4.18:1 ✗, so fine print on beige uses `text/tertiary` (6.85:1); white-alpha/55 on ink 6.19:1 ✓; white-alpha/70 on ink 9.47:1 ✓; green/400 on ink 7.45:1 ✓.
 
-### 2.3 Typography — `DS 3 · Type`
+### 2.3 Typography — `DS Typography`
 
 **Families**
 
@@ -135,7 +135,7 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 
 **Rules**: one H1 per page (`display`); headings never skip levels; type classes carry no colour, margin or padding; links inside body text use `text/accent` with a 1px underline at 0.3 alpha that fills on hover.
 
-### 2.4 Space and layout — `DS 4 · Space`
+### 2.4 Space and layout — `DS Spacing`
 
 | Token | Value |
 |---|---|
@@ -155,7 +155,7 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 
 Grid: 12 columns, 20px gutter. Common spans: 6/6 (split), 5/7 (text/media), 4/4/4 (cards), 3×4 (KPIs). Tablet (≤991): 2 columns; mobile (≤767): 1 column.
 
-### 2.5 Shape, depth and motion — `DS 5 · Effects`
+### 2.5 Shape, depth and motion — `DS Shape` (Desktop, Mobile) and `DS Effects` (code only)
 
 **Radius**
 
@@ -213,7 +213,7 @@ Independent of every legacy class. Four layers, each with its own prefix; a clas
 |---|---|---|---|
 | Layout | `l-` | `l-section`, `l-container` (`is-narrow`, `is-text`), `l-grid` (`is-2`, `is-3`, `is-4`), `l-stack` (`is-xs`…`is-xl`, `is-row`, `is-center`), `l-split` | width, grid, gap, section padding |
 | Type | `t-` | `t-display`, `t-h2`…`t-h5`, `t-numeral-lg`, `t-numeral`, `t-lead`, `t-ui-lg`, `t-body`, `t-ui`, `t-body-sm`, `t-label`, `t-eyebrow`, `t-caption`, `t-fine` | family, size, leading, tracking, weight. **No colour, no spacing.** |
-| Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-surface-page/subtle/muted/deep/inverse`, `u-theme-inverse`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
+| Utility | `u-` | `u-color-primary/secondary/tertiary/fine/accent/inverse`, `u-surface-page/subtle/muted/deep/inverse`, `u-theme-dark`, `u-visually-hidden`, `u-hide-mobile`, `u-mobile-only` | one property each |
 | Component | `c-` | `c-button`, `c-card`, `c-faq`, `c-hero`, `c-nav`, `c-footer` … with elements `c-card__media`, `c-card__body` | appearance of one component |
 
 - **Modifiers and states** are Webflow combo classes on a `c-`/`l-` base: `is-*` for variants (`c-button is-secondary`), `has-*` for optional parts (`c-button has-arrow`), `is-open` / `is-active` / `is-hidden` for states. Combos are scoped to their base class, so they never touch legacy styles of the same name.
@@ -290,7 +290,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 | Legacy (stays untouched until retired) | New (independent) |
 |---|---|
-| Base, Typography, Colors, Radius, CREB Color Primitives, CREB Color, CREB Space | DS 1 · Primitives … DS 5 · Effects (`ds/…`) |
+| Base, Typography, Colors, Radius, CREB Color Primitives, CREB Color, CREB Space | DS Primitives, DS Theme, DS Typography, DS Spacing, DS Shape, DS Effects (`--_ds-…`) |
 | `creb-*`, `co-*`, `cn-*`, page-prefixed classes (4,823 styles) | `c-` `l-` `t-` `u-` classes |
 | Top-Nav, Primary Navbar (+ noindex), Navbar New, Footer, Footer New, Page CTA, FAQs, bottom-bar … | `DS /` components |
 | Inline nav and help-accordion code in site settings | `creb-web` repo modules |
@@ -303,6 +303,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.0.0 (20 Dec 2026): variables reorganised into scoped collections with modes (Theme Light/Dark, Shape Desktop/Mobile); CSS names now `--_ds-<collection>---<token>`; `u-theme-inverse` renamed `u-theme-dark`; `radius/xl-mobile` replaced by the Shape Mobile mode. Season Sans at 400 only.
 - 2.1.0 (18 Dec 2026): Sanomat Web confirmed as the display serif (licensed); serif numeral rule.
 
 - 2.0.0-draft (18 Dec 2026, later): independent namespace (`ds/` variables, `c- l- t- u-` classes), no reuse of legacy variables, classes or components.

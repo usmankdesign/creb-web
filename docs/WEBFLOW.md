@@ -6,21 +6,26 @@ How the design system in `DESIGN-SYSTEM.md` is built in Webflow. Environment and
 
 **Built on CREB II (site `6b2790e4b0b917cbaa455535`, crebonds.webflow.io) on 2026-12-20.**
 
-All 156 variables live in the site's **default collection** ("Base collection") with two modes, **Base mode** and **Inverse** (`mode-0ef8f0fe-f1fc-876c-2888-4b66cc156900`). Every variable is named `ds/<token>`, so its CSS name is exactly `--ds--…`, the same name the repo's `tokens.css` uses as a fallback. A separate collection would not work: Webflow prefixes its CSS names (`--_ds-1-·-primitives---ds--ink--950`).
+The design system is **six scoped collections**, mirroring `tokens/tokens.json` one to one (collection names, token names and modes are identical in both):
 
-| Group (tokens.json) | Count | Notes |
-|---|---|---|
-| Primitives | 42 colours | static values |
-| Color | 23 colours | each aliases a primitive; 19 have an Inverse value |
-| Type | 43 | families, weights, leading (Number), sizes and tracking (Size; `custom_value` for clamp/max) |
-| Space | 41 | spacing, section rhythm, containers, gutter, stacks, header, button |
-| Effects | 7 radii | durations, shadows and easings stay in repo CSS (no Webflow type) |
+| Collection | Webflow ID | Count | Modes |
+|---|---|---|---|
+| DS Primitives | `collection-55a92bbe-e925-1aef-698d-919c1166b891` | 42 colours | — |
+| DS Theme | `collection-a66de3ed-6d54-3254-c38f-78c74d2de5b9` | 23 colours, each an alias of a primitive | Light (base), **Dark** `mode-dc2ba425-f7e8-4d5b-dfc9-c8d69f6ec615` (19 values) |
+| DS Typography | `collection-9c132ea6-df73-0dcf-c6b3-972b845958e3` | 41 (families, weight, leading, sizes, tracking) | — |
+| DS Spacing | `collection-a31a1724-4bd9-b945-3888-9aa6eced6b0c` | 41 (space scale, section, container, gutter, stack, header, button) | — |
+| DS Shape | `collection-52ff0885-8fe8-cd85-a107-ff376baa2854` | 6 radii | Desktop (base), **Mobile** `mode-08026ffc-495d-3419-d7f7-7fc967692bc8`, bound to the small breakpoint so it applies on the body automatically (`radius/xl` 28px → 20px) |
+| DS Effects | repo only | shadows, easings, durations | Webflow has no variable type for them |
 
-Build order: primitives → semantic (alias) → Inverse values → type → space → radii. Legacy variables and classes are never edited.
+CSS names: Webflow writes `--_<collection slug>---<token, / as -->`, e.g. `--_ds-theme---text--primary`, `--_ds-shape---radius--xl`. `scripts/build-tokens.mjs` emits the same names in `tokens.css` inside `:where()` (zero specificity), so Webflow's values win where they exist and the repo values are the fallback.
 
-**Leftovers to delete by hand** (the API cannot delete collections): empty collections `DS 1 · Primitives`, `DS 2 · Color`, `DS 3 · Type`, `DS 4 · Space`, `DS 5 · Effects`, `ds-test`. Variables panel › collection menu › Delete.
+Dark sections: add the class `u-theme-dark` (sets the DS Theme Dark mode). Mobile radii need nothing: the Shape Mobile mode follows the breakpoint.
 
-**Webflow quirks found**: `row-gap`/`column-gap` cannot bind a variable; use `grid-row-gap`/`grid-column-gap` (Webflow emits them as `row-gap`/`column-gap`). Size variables reject `ms`.
+Build order used: primitives → theme aliases → Dark values → typography → spacing → shape + Mobile mode → rebind every class → delete the old flat variables. Legacy variables and classes are never edited.
+
+**Leftover to remove by hand**: the default "Base collection" is now empty but still has the old **Inverse** mode (`mode-0ef8f0fe-…`), which the API cannot delete. Variables panel › Base collection › modes › delete Inverse. (In Webflow the first mode of each collection shows as "Base mode"; that is Light in DS Theme and Desktop in DS Shape.)
+
+**Webflow quirks found**: `row-gap`/`column-gap` cannot bind a variable; use `grid-row-gap`/`grid-column-gap` (Webflow emits them as `row-gap`/`column-gap`). Size variables reject `ms`. The API cannot rename or delete collections, and caps variable deletes at about 50 per burst (HTTP 429).
 
 ## 2. Global styles
 

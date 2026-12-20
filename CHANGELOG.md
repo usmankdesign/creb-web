@@ -2,6 +2,14 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.5.0 — 2026-12-20
+
+- **Breaking (tokens):** design system reorganised into scoped collections, matching Webflow 1:1: `DS Primitives`, `DS Theme` (Light/Dark), `DS Typography`, `DS Spacing`, `DS Shape` (Desktop/Mobile), `DS Effects` (code only). CSS names change from `--ds--<token>` to `--_ds-<collection>---<token>` (e.g. `--ds--text--primary` → `--_ds-theme---text--primary`). All repo CSS migrated.
+- **Breaking (classes):** `u-theme-inverse` → `u-theme-dark`; `data-ds-theme="inverse"` → `"dark"`.
+- `radius/xl-mobile` removed; `radius/xl` is 20px through the Shape Mobile mode (≤767px), in Webflow and in `tokens.css`.
+- `scripts/build-tokens.mjs` rewritten for collections and modes; unit tests cover the Dark and Mobile output.
+- Webflow CREB II: variables rebuilt in the new collections, every class rebound, old flat variables deleted.
+
 ## 0.4.0 — 2026-12-20
 
 - **Breaking (tokens):** removed `weight/medium` and `weight/semibold`. Season Sans is used at 400 only (decision 2026-12-20); `t-ui`, `t-label` and `t-eyebrow` are 400. Removed from Webflow CREB II as well.
