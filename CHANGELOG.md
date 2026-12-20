@@ -2,6 +2,16 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.13.0 — 2026-12-20
+
+Testimonials (customer stories) page, built on the CO system from the approved artifact.
+
+- Tokens 3.8.0: 68 new tokens: three primitives, seven theme roles (rating ink, empty star, rating separator, note and date text, bright action and its hover), `radius/card`, effects `duration/zoom` and `mask/vignette`, and 55 sizes taken from the artifact's own fluid clamps (`stories/*`, `container/stories-inner`).
+- New `src/styles/testimonials.css`: hover zoom and arrow nudge on story cards, 2-line and 5-line clamps, the CTA vignette mask, ratings-rail snapping, text balancing, the load-more hidden state.
+- New modules `ui/load-more.js` (shows a list three at a time, moves focus to the first new item), `ui/read-more.js` (clamps long reviews and adds "Read more" only when the text overflows) and `ui/star-rating.js` (fills the stars to the rating). Registered in both bundles.
+- Tests: load more, read more, star fill.
+- Webflow (dev site, not published): `testimonials` page built from these classes and the Header, Footer and Bottom bar components.
+
 ## 0.12.1 — 2026-12-20
 
 Tighter gap between section heads and their content, on every section.

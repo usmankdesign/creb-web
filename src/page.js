@@ -20,6 +20,9 @@ import { initFineFit } from './modules/ui/fine-fit.js';
 import { initRails, initNotices } from './modules/ui/rail.js';
 import { initBottomBar } from './modules/ui/bottom-bar.js';
 import { initBlogFilter } from './modules/ui/blog-filter.js';
+import { initLoadMore } from './modules/ui/load-more.js';
+import { initReadMore } from './modules/ui/read-more.js';
+import { initStarRating } from './modules/ui/star-rating.js';
 import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
 
 document.documentElement.classList.add('creb-js');
@@ -35,6 +38,9 @@ var MODULES = [
   ['notices',         initNotices],
   ['bottom-bar',      initBottomBar],
   ['blog-filter',     initBlogFilter],
+  ['load-more',       initLoadMore],
+  ['read-more',       initReadMore],
+  ['star-rating',     initStarRating],
   ['hero-calculator', initHeroCalculator]
 ];
 

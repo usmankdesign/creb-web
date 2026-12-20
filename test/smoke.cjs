@@ -63,6 +63,15 @@ const FULL_PAGE = `
       <p data-creb-empty hidden>None</p>
       <button data-creb-more>More</button>
     </div>
+    <div data-creb="load-more" data-creb-step="2" id="lm">
+      <ul><li data-creb-item><a href="#a">A</a></li><li data-creb-item><a href="#b">B</a></li><li data-creb-item><a href="#c">C</a></li></ul>
+      <button data-creb-more hidden>Load more</button>
+    </div>
+    <article data-creb="read-more" id="rm">
+      <div id="rmb" data-creb-clamp><p>Long review text</p></div>
+      <button data-creb-toggle aria-expanded="false" aria-controls="rmb" hidden>Read more</button>
+    </article>
+    <div data-creb="rating" data-creb-rating="4.3" id="sr"><span data-creb-rating-fill></span></div>
   </main>
   <div data-creb="bottom-bar" class="is-hidden"></div>
   <div id="burger" data-creb-nav-open="nav-drawer" aria-expanded="false">menu</div>
@@ -196,6 +205,20 @@ const FULL_PAGE = `
   assert.ok($('#lang').classList.contains('is-open'), 'Language menu opens');
   d.body.click();
   assert.ok(!$('#lang').classList.contains('is-open'), 'Language menu closes outside');
+
+  // Load more
+  const lmItems = $$('#lm [data-creb-item]');
+  assert.deepStrictEqual(lmItems.map((x) => x.hidden), [false, false, true], 'Load more shows first step');
+  assert.ok(!$('#lm [data-creb-more]').hidden, 'Load more button shown');
+  $('#lm [data-creb-more]').click();
+  assert.ok(lmItems.every((x) => !x.hidden), 'Load more reveals the rest');
+  assert.ok($('#lm [data-creb-more]').hidden, 'Load more button hides when done');
+  assert.strictEqual(d.activeElement.getAttribute('href'), '#c', 'Focus moves to first new item');
+  // Read more (jsdom has no layout, so nothing overflows: button stays hidden, text unclamped)
+  assert.ok($('#rm [data-creb-toggle]').hidden, 'Read more hidden when text fits');
+  assert.ok(!$('#rmb').classList.contains('is-clamped'), 'No clamp when text fits');
+  // Star rating
+  assert.strictEqual($('#sr [data-creb-rating-fill]').style.width, '86%', 'Star fill matches rating');
 
   // Carried-over modules
   assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');
