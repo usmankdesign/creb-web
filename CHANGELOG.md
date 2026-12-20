@@ -2,6 +2,16 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.9.0 — 2026-12-20
+
+Fluid-first sizing. Breaking for token consumers (stepped size tokens removed).
+
+- Every type and spacing size is now one fluid expression: exact on the approved artifact at 390px and 1440px, linear in between, and following the artifact's own rule below 390 and above 1440. Checked in a real browser against the artifact at 360–1920 (31 roles, worst 0.08px) and read back from the Webflow canvas.
+- Refit: `size/display, h2, h3, h4, h5, numeral, numeral-lg, lead, subhead, body, intro, eyebrow, button, ui-lg, label, caption, fine`, `gutter`, `section/y` (was far too large: 108 → 64.8 at 1440), `section-head/mb`, `button/h`.
+- New: `button/px`, `button/gap`, `faq/py`, `faq/gap`, `faq/icon`, `faq/answer-pr`.
+- Removed: `size/display-mobile, h2-mobile, body-mobile, eyebrow-md, eyebrow-sm, intro-sm, subhead-sm`, `button/h-compact`. In Webflow, the per-breakpoint size overrides on t-display, t-h2, t-eyebrow, t-body, t-intro, t-subhead, c-button, c-button__arrow and c-faq__* were removed; breakpoints now change layout only.
+- New scripts: `scripts/fidelity/sample_roles.py`, `scripts/fidelity/fit_fluid.py`; data in `docs/fidelity/roles-homepage.json`, `docs/fidelity/fluid-fit.json`. FIDELITY.md contract rewritten.
+
 ## 0.8.0 — 2026-12-20
 
 - **Fidelity pass against the homepage artifact** (`docs/FIDELITY.md`, measurements in `docs/fidelity/`, harness in `scripts/fidelity/`). Tokens refit so Webflow output equals the artifact at 1920/1440/1280/1024/768/390/360: gutter, display and H2 (incl. mobile rules), body 16/14, eyebrow 15/14.5/14 at leading 1.3, button 16px/leading 1/padding 20 (46px ≤991, 15px and 16px padding on mobile), nav button 44px.

@@ -2,25 +2,55 @@
 
 The approved artifacts (claude.ai "CREB homepage revamp" and its About, Contact, Customers, Press and Blog pages) are the visual source of truth. Every CO component and every rebuilt page is checked against them by measurement, not by eye.
 
-## Contract
+## Contract (fluid-first, v0.9.0)
 
-- **Identical at the test widths**: 1920, 1440, 1280, 1024, 768, 390, 360. "Identical" means the same computed font size, line height, letter spacing, colour, padding, margin, gap, border, radius and box size (±0.5px for sub-pixel rounding).
-- **Between breakpoints**: within 2px. The artifact CSS uses ten breakpoints (359, 560, 640, 760, 767, 860, 900, 1000, 1023, 1100); Webflow has 991 / 767 / 479. In the narrow windows where they differ (for example 992–1023px), sizes can be off by up to 2px. This is a platform limit, not a design change.
-- **Two intentional differences**, both later decisions that the artifact predates:
+- **Exact at the anchors.** Every size token (type, spacing, button and FAQ metrics) equals the artifact's computed value at **1440px** (desktop design width) and **390px** (mobile design width), within 0.1px.
+- **Fluid between them.** From 1440 down to 390 every size scales on one straight line, so a page never jumps at a breakpoint. The artifact itself steps at ten widths (359, 560, 640, 760, 767, 860, 900, 1000, 1023, 1100); between the anchors the Webflow build is deliberately smoother than the artifact, by design.
+- **Identical outside them.** Below 390 (down to 360) and above 1440 (up to 1920) each token follows the artifact's own rule (its vw slope and its cap), within 0.1px.
+- **Breakpoints are for layout only.** Columns stacking (991 / 767 / 479) stay as Webflow breakpoints. No class has a per-breakpoint font size, padding or gap any more.
+- **Three intentional differences**, all later decisions the artifact predates:
   1. Display serif is **Sanomat Web** (the artifact still renders Compound Arizona). Same sizes, leading and tracking.
-  2. Season Sans is used at **400 only** (the artifact uses 500 for buttons and eyebrows).
-  The action green is the AA-corrected `#37845e` (artifact `#38855f`, 1 step brighter; not visible).
+  2. Season Sans at **400 only** (the artifact uses 500 for buttons, eyebrows and FAQ questions).
+  3. Action green is the AA-corrected `#37845e` (artifact `#38855f`).
+
+## How each token is built
+
+`fit_fluid.py` turns two anchors plus the artifact's slope outside them into one CSS expression:
+
+- Plain case: `clamp(<390 value>, <a>px + <b>vw, <1440 value>)`.
+- When the artifact keeps scaling outside the anchors (display, H2, gutter, section spacing): `min(<cap>, calc(<a>px + <b>vw + k0 * min(0px, 100vw - 390px) + k2 * max(0px, 100vw - 1440px)))`. The two extra terms are zero between 390 and 1440 and reproduce the artifact's own slope outside.
 
 ## How it is checked
 
-1. `scripts/fidelity/measure_artifact.py <artifact.html> <out.json> 1440,1059,768,393` renders the artifact in headless Chrome and records computed styles per component (selectors at the top of the file).
-2. `scripts/fidelity/sweep_type.py <artifact.html>` sweeps 18 widths to recover how type and gutters scale (clamp, step or vw rule).
-3. The same properties are read from the Webflow Designer canvas (or the webflow.io preview) at the same widths and compared field by field.
-4. Differences are fixed in tokens or classes, never with page-level overrides.
+1. `scripts/fidelity/sample_roles.py <artifact.html> <out.json>` renders the artifact in headless Chrome at 320–1920 and records each design role (selectors at the top of the file).
+2. `scripts/fidelity/fit_fluid.py <roles.json> <fit.json>` fits the expressions and reports any width where they miss the artifact by more than 0.05px.
+3. The expressions are rendered in a real browser at 360, 390, 1440, 1460, 1520, 1600, 1760 and 1920 and compared with the artifact (20 Dec: 31 roles, worst 0.08px).
+4. The Webflow Designer canvas is read back to confirm Webflow evaluates the same values (20 Dec, canvas 1059px: H2 42.98, eyebrow 14.64, button 47.27h, matching the expressions).
+5. Differences are fixed in tokens or classes, never with page-level overrides.
 
-Measurements: `docs/fidelity/homepage-revamp.json`.
+Data: `docs/fidelity/roles-homepage.json` (sampled values), `docs/fidelity/fluid-fit.json` (expressions and anchors), `docs/fidelity/homepage-revamp.json` (component measurements).
 
-## Findings that changed the system (20 Dec 2026)
+## Fluid tokens (20 Dec 2026)
+
+| Token | 390 | 1440 | Outside |
+|---|---|---|---|
+| size/display | 36.47 | 61.92 | 9.35vw below; 4.3vw to 68 above |
+| size/h2 | 33.54 | 48.36 | 8.6vw below; to 56 above |
+| size/h3 / h4 / h5 | 22 / 21 / 20 | 38.04 / 29.96 / 26.08 | caps 40 / 30 / 28 |
+| size/numeral | 26.19 | 40 | 6.72vw below |
+| size/lead / subhead | 15.09 / 15.75 | 18 / 19 | |
+| size/body / intro | 14 | 16 | |
+| size/eyebrow / button | 14 / 15 | 15 / 16 | |
+| size/ui-lg / label / caption / fine | 15.5 / 12 / 12.5 / 11 | 17 / 13 / 13.5 / 11.5 | |
+| gutter | 20 | 32.48 | to 40 above |
+| section/y | 38.4 | 64.8 | to 67.2 above |
+| section-head/mb | 46 | 74.88 | to 78 above |
+| button/h · px · gap | 46 · 16 · 6 | 48 · 20 · 14 | |
+| faq/py · gap · icon · answer-pr | 18 · 16 · 36 · 0 | 20 · 24 · 40 · 64 | |
+
+Still stepped on purpose (layout, not size): `container/lead` (440 desktop, 560 tablet/mobile), `section-head/gap` (6vw, only used when two columns exist), card / stats / CTA band padding (to be measured with those components).
+
+## Earlier findings (v0.8.0, superseded by the fluid tokens where sizes are concerned)
 
 | Area | Artifact (measured) | Change |
 |---|---|---|

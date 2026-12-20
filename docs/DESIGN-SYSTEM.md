@@ -105,33 +105,36 @@ Contrast checks (computed, WCAG 2.2): white on green/600 4.54:1 ✓; white on gr
 
 **Weights**: one weight only, `weight/regular 400`, for both families (decision 2026-12-20: Season Sans is used at 400 only). Hierarchy comes from size, family, colour and case, never from bold. The browser is not allowed to fake bold (`font-synthesis: none`).
 
-**Display scale (serif, weight 400)** — fluid 390→1440px
+**Display scale (serif, weight 400)** — fluid. Each size is exact on the artifact at 390 and 1440, linear between, and follows the artifact's own rule outside (expressions in `tokens/tokens.json`, method in `docs/FIDELITY.md`).
 
-| Style | Size | Leading | Tracking | Use |
-|---|---|---|---|---|
-| `display` | `clamp(32px, calc(27.06px + 2.421vw), 72px)` (36.5 → 61.9) | 1.05 | −0.014em | Page H1 (heroes) |
-| `h2` | `clamp(25px, calc(20.99px + 1.901vw), 56px)` (28.4 → 48.4) | 1.06 | −0.014em | Section headings |
-| `h3` | `clamp(19px, calc(17.36px + 0.933vw), 34px)` (21 → 30.8) | 1.10 | −0.01em | Card and stacked-card titles |
-| `h4` | `clamp(18px, calc(17.85px + 0.552vw), 28px)` (20 → 25.8) | 1.18 | −0.005em | Sub-sections, FAQ group titles |
-| `h5` | `clamp(16px, calc(15.89px + 0.286vw), 21px)` (17 → 20) | 1.20 | 0 | Small serif titles (people, offices) |
-| `numeral-lg` | `clamp(32px, calc(25.90px + 2.590vw), 72px)` (36 → 63.2) | 1.00 | −0.014em | Calculator result, hero rate |
-| `numeral` | `clamp(24px, calc(21.07px + 1.314vw), 44px)` (26.2 → 40) | 1.00 | −0.01em | Stats strip, KPI cards |
+| Style | 360 | 390 → 1440 | 1920 | Leading | Tracking | Use |
+|---|---|---|---|---|---|---|
+| `display` | 33.66 | 36.47 → 61.92 | 68 | 1.05 | −0.014em | Page H1 (heroes) |
+| `h2` | 30.96 | 33.54 → 48.36 | 56 | 1.08 | −0.014em | Section headings |
+| `h3` | 22 | 22 → 38.04 | 40 | 1.10 | −0.01em | Large card titles |
+| `h4` | 21 | 21 → 29.96 | 30 | 1.18 | −0.005em | Step titles, sub-sections |
+| `h5` | 20 | 20 → 26.08 | 28 | 1.20 | 0 | Small serif titles |
+| `numeral-lg` | 40 | 40 → 64.8 | 72 | 1.00 | −0.014em | Calculator result, hero rate |
+| `numeral` | 25.56 | 26.19 → 40 | 40 | 1.00 | −0.01em | Stats strip, KPI cards |
 
 Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-numeric: tabular-nums lining-nums`. **Sanomat has no tabular or lining figure features** (it ships `case, frac, numr, dnom, ordn`), so serif numerals are proportional: static figures (stats, rates) are fine; figures that change in place (calculator result, counters) sit in a fixed-width box, right-aligned, so the layout never shifts.
 
-**Text scale (Season Sans)**
+**Text scale (Season Sans, weight 400)** — fluid, same method
 
-| Style | Size | Leading | Weight | Use |
-|---|---|---|---|---|
-| `lead` | `clamp(16px, calc(15.26px + 0.190vw), 19px)` (16 → 18) | 1.50 | 400 | Hero sub, section intros |
-| `ui-lg` | `clamp(15px, calc(14.94px + 0.143vw), 17px)` (15.5 → 17) | 1.30 | 400 | Nav links, footer links, list rows |
-| `body` | `clamp(14px, calc(13.94px + 0.143vw), 16.5px)` (14.5 → 16) | 1.55 | 400 | Paragraphs, card copy |
-| `ui` | 15px | 1.00 (single line) / 1.30 (wrapping) | 400 | Buttons, tabs, chips, form labels |
-| `body-sm` | `clamp(13px, calc(12.63px + 0.095vw), 14px)` (13 → 14) | 1.50 | 400 | Secondary copy, meta |
-| `label` | 13.5px | 1.30 | 400 | Card labels, table headers |
-| `eyebrow` | 15px | 1.20 | 400 | Section eyebrows (`text/accent`) |
-| `caption` | `clamp(12px, calc(11.81px + 0.048vw), 12.5px)` | 1.50 | 400 | Captions, dates, footnotes |
-| `fine` | `clamp(10.5px, calc(10.81px + 0.048vw), 11.5px)` | 1.55 | 400 | Disclaimers (never below 10.5px; the fit script may tighten line breaks, not size) |
+| Style | 390 → 1440 | Leading | Use |
+|---|---|---|---|
+| `lead` | 15.09 → 18 | 1.50 | Hero sub |
+| `subhead` | 15.75 → 19 | 1.35 | FAQ questions, list titles |
+| `ui-lg` | 15.5 → 17 | 1.30 | Nav links, footer links |
+| `body` | 14 → 16 | 1.55 | Paragraphs, card copy (also the `body` tag) |
+| `intro` | 14 → 16 | 1.60 | Section-head lead |
+| `button` | 15 → 16 | 1.00 | Buttons |
+| `ui` | 15 | 1.30 | Tabs, chips, form labels |
+| `body-sm` | 13 → 14 | 1.50 | Secondary copy, meta |
+| `eyebrow` | 14 → 15 | 1.30 | Section eyebrows (`text/accent`) |
+| `label` | 12 → 13 | 1.30 | Card labels, table headers |
+| `caption` | 12.5 → 13.5 | 1.50 | Footer legal, dates |
+| `fine` | 11 → 11.5 | 1.55 | Disclaimers |
 
 **Tracking (Season Sans).** One size-aware formula replaces Inter's negative table: `letter-spacing: max(0px, calc(.48px - .02em))` → +0.02em at 12px, +0.01em at 16px, 0 from 24px. Uppercase labels add `+0.04em`. Serif styles carry their own tracking (table above).
 
@@ -142,14 +145,17 @@ Numerals: Season Sans has tabular figures, so sans numbers use `font-variant-num
 | Token | Value |
 |---|---|
 | `space/{0,2,4,6,8,10,12,14,16,20,24,28,32,40,48,56,64,72,80,96,112,128,160}` | px, 2/4px base |
-| `section/y` | `clamp(64px, 7.5vw, 112px)` (108 at 1440, 64 on mobile) — **every** section, all pages |
+| `section/y` | fluid 38.4 (390) → 64.8 (1440) → 67.2 cap — **every** section, all pages |
 | `section/y-sm` | `clamp(40px, 4.5vw, 64px)` — tight bands (logo marquee, stats) |
 | `hero/top` | `clamp(104px, calc(69.83px + 8.762vw), 196px)` — content start under the absolute header |
 | `hero/bottom` | `section/y` |
 | `container/max` | `clamp(1440px, 80vw, 1920px)` (1440 up to 1800px viewports, then grows to 80vw, max 1920) |
 | `container/narrow` | `872px` (articles, legal, FAQ) |
 | `container/text` | `640px` (paragraph measure ≈ 68ch) |
-| `gutter` | `clamp(20px, calc(15.36px + 1.189vw), 40px)` (20 on phones, 32.5 at 1440) |
+| `gutter` | fluid 20 (390) → 32.48 (1440) → 40 cap |
+| `section-head/mb` | fluid 46 → 74.88 → 78 cap |
+| `button/h` · `button/px` · `button/gap` | fluid 46 · 16 · 6 (390) → 48 · 20 · 14 (1440) |
+| `faq/py` · `faq/gap` · `faq/icon` · `faq/answer-pr` | fluid 18 · 16 · 36 · 0 → 20 · 24 · 40 · 64 |
 | `grid/gap` | `20px` (12-column grid, Usman's 1440 frame) |
 | `stack/{xs,sm,md,lg,xl}` | `8 / 14 / 24 / 48 / 72px` (vertical rhythm inside sections; fluid −30% on mobile) |
 | `header/h` | `124px` desktop / `72px` mobile (absolute over dark heroes) |
@@ -264,7 +270,7 @@ Each is a Webflow component (props in brackets) backed by `c-` classes; behaviou
 
 ## 5. Responsive rules
 
-- Type and space are fluid tokens; never override font sizes per breakpoint except where a token says so.
+- Sizes (type, space, button and FAQ metrics) are fluid tokens anchored on the artifact at 390 and 1440. **Never set a font size, padding or gap per breakpoint.** Breakpoints change layout only (columns, stacking, visibility).
 - ≤991: nav becomes the drawer; split layouts stack (media below text); grids go to 2 columns.
 - ≤767: 1 column; `radius/xl` → 20px; section CTAs move to the end of the section, after its cards (standing rule); bond snapshot keeps 2 columns at smaller type; stacked-card popups sit centred between title and eyebrow.
 - ≤478: mobile bottom bar; disclaimers may wrap to 3 lines below 360px.
@@ -307,6 +313,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.4.0 (20 Dec 2026): fluid-first. Every size token is one expression, exact on the artifact at 390 and 1440 and following its rule outside; stepped `-mobile`, `-md`, `-sm` size tokens and `button/h-compact` removed; new `button/px`, `button/gap`, `faq/py`, `faq/gap`, `faq/icon`, `faq/answer-pr`; breakpoints now carry layout only.
 - 3.3.0 (20 Dec 2026): tokens refit to measured artifact values (see FIDELITY.md); new `t-intro`, `t-subhead`; fidelity contract (identical at 1920/1440/1280/1024/768/390/360).
 - 3.2.0 (20 Dec 2026): system named CO: collections and CSS names `DS` → `CO` (`--_ds-` → `--_co-`), component folders `CO / …`; class prefixes unchanged (see §3 Naming).
 - 3.1.0 (20 Dec 2026): first components built in Webflow (Button, Text link, Section head, Card, Stats strip, FAQ, CTA band); Button, Section head, Stat and FAQ item are Webflow components with props; on-dark variants dropped in favour of the Dark theme mode; `t-` classes reset margins.
