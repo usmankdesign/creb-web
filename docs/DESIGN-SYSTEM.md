@@ -437,11 +437,11 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 ### IRA additions (2026-12-21)
 | Piece | Classes | Notes |
 |---|---|---|
-| Bleed feature card | `c-feature is-bleed` > `c-feature__media is-bleed` (img `c-feature__img is-bleed`) + `c-feature__copy is-pad` | Image flush to card edge, cover fit; stacks at medium. |
+| Inset feature card | `c-feature is-bleed` > `c-feature__media is-bleed` (img `c-feature__img is-bleed`) + `c-feature__copy is-pad` | Image inset 16px (12px phone) with radius/lg corners, same as the support card; cover fit; stacks at medium. |
 | Photo tag | `c-photo-tag` | "Illustrative imagery" label, bottom-right of a positioned media box. Dark mode. |
 | Photo frame + overlay | `c-photo-frame` > `c-photo` + `c-photo-frame__over` | Bottom gradient overlay for a caption and app badges (reuses `c-footer__apps`). Dark mode. |
 | Step figures | `c-numbered__row has-fig` + `c-numbered__fig` | Third column with value and caption, right-aligned. |
 | Support, copy first | `c-support__copy is-start` | Copy left, media right. |
 | Chips | `ul.c-chips` > `li.c-chip` (+ `svg.c-chip__icon`) | Pill tags on a light surface. |
 | Offer inside a band | `c-feature is-bleed is-follow` | Offer card sits inside the section above it (IRA: beige path-cards band). 80px / 56px top gap. |
-| Header, Overlay variant | Header component variant "Overlay" | Use on photo heroes (`c-hero is-photo`). Header goes transparent and sits over the photo; `c-hero.is-photo` pads its top by `header/h` (124) and `header/h-mobile` (72) at tablet and below. Every other page keeps the solid header. |
+| Header, Overlay variant | Header component variant "Overlay" | Use on photo heroes (`c-hero is-photo`). Main nav goes transparent over the photo; the utility top bar stays solid beige (surface/subtle, light mode); `c-hero.is-photo` pads its top by `header/h` (124) and `header/h-mobile` (72) at tablet and below. Every other page keeps the solid header. |
