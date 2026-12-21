@@ -180,3 +180,9 @@
   .c-help-topic:hover .c-video-card__arrow,
   .c-help-more:hover .c-arrow-link__icon { transform: none; }
 }
+
+/* Legal documents (Privacy, Terms): one centred narrow column, no TOC (artifact, 21 Dec 2026).
+   Sections breathe like the artifact: 72 between sections, 24 from heading to text. */
+[data-creb-legal-main] > .c-help-section { padding-bottom: var(--_co-spacing---space--72); }
+[data-creb-legal-main] > .c-help-section:last-child { padding-bottom: 0; }
+[data-creb-legal-main] .c-help-section__title { margin-bottom: var(--_co-spacing---space--8); }

@@ -146,8 +146,25 @@ html.is-nav-locked .c-header { z-index: 2001; }
 /* --------------------------------------------------------------------------
    Footer — link hover, bottom bar shadow / safe area / equal buttons
    -------------------------------------------------------------------------- */
+/* Footer nav links: same language as inline links (green text + moving line), but the
+   line is hidden at rest and draws in from the left on hover, then exits right on leave. */
+.c-footer__link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  padding-bottom: 0.08em;
+  transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard),
+              background-size var(--_co-effects---duration--base) var(--_co-effects---ease--standard);
+}
 .c-footer__link:hover,
-.c-footer__link:focus-visible { text-decoration: underline; text-underline-offset: 0.22em; }
+.c-footer__link:focus-visible {
+  color: var(--_co-theme---text--accent);
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) { .c-footer__link { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); } }
 .c-footer__social-link svg { display: block; width: 100%; height: 100%; }
 .c-footer__legal-p b { font-weight: var(--_co-typography---weight--medium); }
 .c-footer__legal-p a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }

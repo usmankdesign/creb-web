@@ -2,6 +2,15 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.25.0 — 2026-12-21
+
+- Slugs: /legal-filings → /legal, /referral-program → /referral (Help Center already /help). 301s on staging for /legal-filings, /legal-fillings, /referral-program and /help-center; every internal link, footer, header, CMS article and JSON-LD URL points at the new paths.
+- Footer nav links: hover turns the text green and draws the line in from the left (same language as inline links); reduced motion keeps the colour only.
+- Privacy and Terms follow the artifact layout: centred hero, one narrow column, H2 section titles, no table of contents. New Webflow combo `c-help-section__title.t-h2`; spacing in help.css (`[data-creb-legal-main]`).
+- Legal directory: SEC filings and Terms and privacy sit side by side (`l-grid is-2`, new combo `c-releases.is-stack`).
+- Referral page follows the artifact with system parts: dark hero (`c-page-hero.is-dark`), step cards overlapping the hero (`l-section…is-overlap`, `c-card.is-step`), qualification as a deep card with copy and timeline side by side (`c-timeline.is-flush`), rewards as ruled columns (`c-card.is-rule`).
+- Every Calendly link now books /discovery-call (pages, header, footer, bottom bar, 18 help articles).
+
 ## 0.24.0 — 2026-12-21
 
 - New pages on staging, all on the CO system: Referral program (/referral-program), Legal directory (/legal-filings), Privacy policy, Terms of service. Legal pages share one layout (help topic layout + sticky table of contents); production URLs, SEO and JSON-LD carried over.
