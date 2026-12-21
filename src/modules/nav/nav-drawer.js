@@ -91,7 +91,13 @@ export function initNavDrawer() {
     drawer.querySelectorAll('[data-creb-nav-back]').forEach(function (b) {
       activate(b, function () { showScreen(null, lastSub); });
     });
-    drawer.querySelectorAll('a[href]').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    // Real navigation links close the drawer; in-drawer controls (sub-screen, back, close,
+    // href="#") must not, or a sub-menu would open and the drawer shut in the same tap.
+    drawer.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.hasAttribute('data-creb-nav-sub') || a.hasAttribute('data-creb-nav-back') || a.hasAttribute('data-creb-nav-close')) return;
+      if (a.getAttribute('href') === '#') return;
+      a.addEventListener('click', function () { set(false); });
+    });
 
     drawer.addEventListener('keydown', function (e) {
       if (!drawer.classList.contains('is-open')) return;

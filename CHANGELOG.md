@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.27.1 — 2026-12-21
+
+- Mobile drawer: tapping a sub-menu (Bond Overview, Company, Offers) no longer shuts the drawer. Webflow renders those buttons as `a href="#"`, which the "close on link tap" handler treated as navigation; in-drawer controls are now excluded.
+
 ## 0.27.0 — 2026-12-21
 
 - Rails scroll sideways only (`overflow-y: hidden`): the homepage Getting started cards no longer wobble up and down while dragged.
