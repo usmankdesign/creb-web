@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.35.1 — 2026-12-21 (Webflow only, no code change)
+
+- 404 page rebuilt in the design system (stone page hero, two CTAs, popular-pages links, shared header, footer and bottom bar).
+- Offers dropdown: eyebrows removed, panel one `space/56` wider, column right padding `space/40`.
+
 ## 0.35.0 — 2026-12-21
 
 - Removed token `nav/panel-min-h` (added in 0.34.1, never on production): dropdowns size to their own content again. Removal of a token, so a minor bump while the project is pre-1.0.
