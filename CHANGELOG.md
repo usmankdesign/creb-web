@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.23.1 — 2026-12-21
+
+- Help hub topic cards: "View topic" now uses the shared 16px card CTA (`c-video-card__cta` + `c-video-card__arrow`, new combo `is-topic` for spacing), same as the Popular cards.
+- Hover on topic cards and Popular cards turns the title accent green and nudges the arrow; reduced motion respected.
+
 ## 0.23.0 — 2026-12-21
 
 - Help Center. New modules: `ui/help-search` (instant suggestions from the hidden article index, ARIA combobox, keyboard, empty state to Contact), `ui/help-toc` (topic page table of contents from section headings, then `ui/section-nav` marks the active one), `ui/share` (Facebook / X / LinkedIn share links from the canonical URL without query or hash; copy link with a live status), `ui/href-override` (`data-creb-href` path override for CMS cards; `data-creb-href-base` + slug for referenced items).

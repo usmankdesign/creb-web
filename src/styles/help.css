@@ -69,14 +69,18 @@
 .c-help-section { scroll-margin-top: var(--_co-spacing---space--80); }
 .w-dyn-item:last-child > .c-help-section { padding-bottom: 0; }
 
-/* Topic cards and "Read more" links: title turns accent, arrow nudges right */
-.c-help-topic h3 { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
-.c-help-topic .c-arrow-link__icon,
+/* Hover on help cards (topic cards, popular cards) and "Read more": title turns accent green,
+   the 16px card arrow nudges right like every other arrow CTA */
+.c-help-topic h3,
+.c-video-card.is-help h3 { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-help-topic .c-video-card__arrow,
 .c-help-more .c-arrow-link__icon { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 .c-help-topic:hover h3,
-.c-help-topic:focus-visible h3 { color: var(--_co-theme---text--accent); }
-.c-help-topic:hover .c-arrow-link__icon,
-.c-help-more:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--4)); }
+.c-help-topic:focus-visible h3,
+.c-video-card.is-help:hover h3,
+.c-video-card.is-help:focus-visible h3 { color: var(--_co-theme---text--accent); }
+.c-help-topic:hover .c-video-card__arrow,
+.c-help-more:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--3)); }
 
 /* Table of contents links (written by ui/help-toc, marked by ui/section-nav) */
 .c-help-toc__link {
@@ -164,9 +168,10 @@
 @media (prefers-reduced-motion: reduce) {
   .c-help-search__input,
   .c-help-topic h3,
-  .c-help-topic .c-arrow-link__icon,
+  .c-video-card.is-help h3,
+  .c-help-topic .c-video-card__arrow,
   .c-help-more .c-arrow-link__icon,
   .c-help-toc__link { transition: none; }
-  .c-help-topic:hover .c-arrow-link__icon,
+  .c-help-topic:hover .c-video-card__arrow,
   .c-help-more:hover .c-arrow-link__icon { transform: none; }
 }
