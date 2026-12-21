@@ -4,6 +4,8 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 
 ## 0.31.0 — 2026-12-21
 
+- Webflow (dev): `c-join__text` now carries the section-head title gap below the CTA heading (18px at 1440), so every join CTA (Referral, Press, Is CREB legit, dark and light) spaces heading and subheading the same.
+
 - Notification card on a photo (`c-photo-frame .c-notice`, Referral hero): inset 24 from the bottom-right of the photo (12 on phones) instead of flush against its edge, and an opaque card so the stacked ghost cards peek out above it rather than showing through.
 - Header, Overlay variant (white nav over dark photo heroes: IRA, Referral): black top bar with light utility links, matching the Dark variant (it was stone).
 - Header, Overlay Light variant (stone page heroes: Help Center, help topics and articles, Is CREB legit, Privacy, Terms, Legal…): the bar is solid `surface/subtle` instead of transparent, so the hero stripes no longer show behind the nav.
