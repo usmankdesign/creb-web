@@ -13,6 +13,8 @@ Checks, at 1440 and 390:
      (another colour band, the hero, the footer) has section/y-md
      padding (`is-edge-t` / `is-edge-b`, 96 desktop / 56 phone, as the artifacts measure); edges between same-background
      sections have 1 x section/y-sm. `is-overlap` sections start at 0 (they sit over the hero).
+  4. Type system: no t-overline eyebrows (one eyebrow style: t-eyebrow
+     u-color-accent) and every section-level h2 uses t-h2.
 Exits 1 on any failure.
 """
 import sys
@@ -40,6 +42,13 @@ JS = r'''() => {
     const wantB = nextDiff ? ymd : ysm;
     if (Math.abs(r.pt - wantT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wantT}`);
     if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
+  });
+  // 4. Type system: one eyebrow style, one section heading style.
+  main.querySelectorAll('.t-overline').forEach(e => { if (!e.classList.contains('c-signup__or')) out.push(`eyebrow uses t-overline: "${e.textContent.trim().slice(0,30)}" (use t-eyebrow u-color-accent)`); });
+  main.querySelectorAll('.t-eyebrow').forEach(e => { if (!e.classList.contains('u-color-accent')) out.push(`eyebrow without u-color-accent: "${e.textContent.trim().slice(0,30)}"`); });
+  main.querySelectorAll('section > .l-container > h2, section .c-section-head h2, section > .l-container > .c-section-head h2').forEach(h => {
+    if (h.classList.contains('u-visually-hidden')) return;
+    if (!h.classList.contains('t-h2')) out.push(`section heading not t-h2: "${h.textContent.trim().slice(0,30)}" (${h.className})`);
   });
   return { sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, errs: out };
 }'''

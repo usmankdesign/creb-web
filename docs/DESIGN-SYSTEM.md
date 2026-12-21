@@ -468,3 +468,9 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 - 3.19.0 (21 Dec 2026): Contact Us page. Stone page hero (`c-page-hero is-subtle` + `__bg`), Office card (`c-office`), Contact card links (`c-card__links`); `l-section is-sm is-edge-t is-edge-b` chain for white sections between stone neighbours.
 - 3.21.0 (21 Dec 2026, v0.23.0): Help Center (`/help`, `/help-topic/{slug}`, `/help/{slug}`). New components above (breadcrumb, help search, tabs, popular card, topic group/card, topic layout + TOC, article layout + share). Reused: stone page hero, section nav, video card, FAQ, arrow link, icon button, edge sections. New modules `ui/help-search`, `ui/help-toc`, `ui/share`, `ui/href-override`; `styles/help.css`. No new tokens. All text CTAs (`c-link`, `c-text-link`) are `weight/medium`; card copy on Contact is `t-body`.
 - 3.20.0 (21 Dec 2026): Edge padding is now `section/y-md` (96 / 56), not 2 × `section/y-sm`, matching the artifacts; applies on every page that uses `is-edge-t` / `is-edge-b`. Header **Overlay Light** variant: transparent top bar and nav over a light hero, light-mode (dark) text; use it with `c-page-hero is-subtle`. Header **Overlay** stays for dark photo heroes.
+
+## Type roles that must not vary (rule, 21 Dec 2026)
+
+- **Eyebrow**: every small label above a hero, section, card or panel title is `t-eyebrow u-color-accent` (sentence case, medium, accent; dark sections recolour it through the theme). `t-overline` (all caps) is retired as an eyebrow; it stays only for the sign-up "or" divider. Add `u-text-center` when the heading is centred. Never `t-ui`, `t-label` or an uncoloured `t-eyebrow` as an eyebrow.
+- **Section heading**: every section-level `h2` is `t-h2` (component classes may sit beside it, e.g. `c-product__title t-h2`). Card and group titles are `h3` with `t-h3`–`t-h6`; the closing CTA title is `t-display`.
+- `scripts/qa_layout.py` fails a page that breaks either rule.

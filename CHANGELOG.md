@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.27.0 — 2026-12-21
+
+- Rails scroll sideways only (`overflow-y: hidden`): the homepage Getting started cards no longer wobble up and down while dragged.
+- Type system rule (DESIGN-SYSTEM.md): one eyebrow style (`t-eyebrow u-color-accent`), all-caps `t-overline` retired as an eyebrow; every section-level h2 is `t-h2`. qa_layout now fails pages that break it. Webflow: eyebrows unified on Home, About, Bond overview, How it works, Legal and Referral; Home product heading, Bond overview section headings and Referral "Program terms" set to t-h2.
+- Nav: "Dashboard" is now "How it works"; new Offers menu (desktop panel and mobile drawer screen) with the IRA new customer offer and Refer a friend.
+- Legal directory column gap space/96; homepage product CTA (Start investing + note) hidden on phones.
+
 ## 0.26.0 — 2026-12-21
 
 - Rails (every `[data-creb="rail"]`): arrows go to real card positions, clamped to the first and last card, so tapping back at the start can no longer strand the cards off to the right on iPhone. When a swipe settles outside the range or between cards, the rail goes back to the nearest card. `overscroll-behavior-x: contain`, one card per swipe (`scroll-snap-stop`), and no hover lift on touch screens. A rail no longer needs an id. The homepage steps rail now has `data-creb="rail"`.
