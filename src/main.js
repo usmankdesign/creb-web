@@ -54,6 +54,7 @@ import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
 document.documentElement.classList.add('creb-js');
 
 export var MODULES = [
+  ['href-override',   initHrefOverride],
   ['nav-menu',        initNavMenu],
   ['nav-drawer',      initNavDrawer],
   ['attribution',     initAttribution],
@@ -78,7 +79,6 @@ export var MODULES = [
   ['star-rating',     initStarRating],
   ['guide-popup',     initGuidePopup],
   ['meters',          initMeters],
-  ['href-override',   initHrefOverride],
   ['help-toc',        initHelpToc],
   ['section-nav',     initSectionNav],
   ['help-search',     initHelpSearch],
