@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.35.2 — 2026-12-21
+
+- Spec tables: a legend directly under a rule head gets 14px top/bottom padding and 14px between items (fixes the cramped Assets list on /is-creb-legit).
+
 ## 0.35.1 — 2026-12-21 (Webflow only, no code change)
 
 - 404 page rebuilt in the design system (stone page hero, two CTAs, popular-pages links, shared header, footer and bottom bar).

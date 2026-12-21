@@ -94,3 +94,11 @@
 @media (prefers-reduced-motion: reduce) {
   .c-bars__fill, .c-subnav__link, .c-trend__dot { transition: none; }
 }
+
+/* Legend inside a spec table (e.g. Assets on /is-creb-legit): same rhythm as
+   c-spec__row, so the first item sits as far below the rule as a spec row does. */
+.c-spec > .c-rule-head + .c-legend {
+  row-gap: var(--_co-spacing---space--14);
+  padding-top: var(--_co-spacing---space--14);
+  padding-bottom: var(--_co-spacing---space--14);
+}
