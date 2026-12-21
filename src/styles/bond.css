@@ -56,6 +56,33 @@
 /* Last rows lose their divider where a panel edge already ends them */
 .c-numbered__row:last-child, .c-doclist__row:last-child { border-bottom-color: transparent; }
 
+
+/* Trend chart (modules/ui/trend-chart.js draws the SVG from the data table) */
+.c-trend__plot { position: relative; touch-action: pan-y; cursor: crosshair; outline: none; border-radius: var(--_co-shape---radius--xs); }
+.c-trend__plot:focus-visible { box-shadow: var(--_co-effects---shadow--ring); }
+.c-trend__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.c-trend__grid line { stroke: var(--_co-theme---border--hairline); stroke-width: 1; }
+.c-trend__tick { fill: var(--_co-theme---text--tertiary); font-family: var(--_co-typography---family--text); font-size: var(--_co-typography---size--label); }
+.c-trend__line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.c-trend__line[data-creb-series="1"], .c-trend__dot[data-creb-series="1"] { stroke: var(--_co-theme---data--series-1); }
+.c-trend__line[data-creb-series="2"], .c-trend__dot[data-creb-series="2"] { stroke: var(--_co-theme---text--accent); }
+.c-trend__dot { fill: var(--_co-theme---surface--page); stroke-width: 2.5; opacity: 0; transition: opacity var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-trend__guide { stroke: var(--_co-theme---border--strong); stroke-width: 1; opacity: 0; }
+.c-trend.is-active .c-trend__guide { opacity: 1; }
+.c-trend__mark { stroke: var(--_co-theme---text--tertiary); stroke-width: 1; stroke-dasharray: 3 3; }
+.c-trend__mark-label { fill: var(--_co-theme---text--tertiary); font-family: var(--_co-typography---family--text); font-size: var(--_co-typography---size--label); }
+.c-swatch[data-creb-series="1"] { background-color: var(--_co-theme---data--series-1); }
+.c-swatch[data-creb-series="2"] { background-color: var(--_co-theme---text--accent); }
+.c-trend__data > summary { cursor: pointer; list-style: none; color: var(--_co-theme---text--primary); font-weight: var(--_co-typography---weight--medium); }
+.c-trend__data > summary::-webkit-details-marker { display: none; }
+.c-trend__data > summary::after { content: "+"; display: inline-block; margin-left: var(--_co-spacing---space--8); color: var(--_co-theme---text--accent); }
+.c-trend__data[open] > summary::after { content: "\2212"; }
+.c-trend__data > summary:hover { color: var(--_co-theme---text--accent); }
+.c-trend__data caption { caption-side: top; text-align: left; padding: var(--_co-spacing---space--16) 0 var(--_co-spacing---space--4); font-size: var(--_co-typography---size--body-sm); color: var(--_co-theme---text--tertiary); }
+.c-trend__data :is(th, td) { font-variant-numeric: tabular-nums; }
+.c-trend__data tbody th { font-weight: var(--_co-typography---weight--regular); color: var(--_co-theme---text--secondary); }
+.c-alloc.is-gap { gap: var(--_co-spacing---space--2); }
+
 @media (prefers-reduced-motion: reduce) {
-  .c-bars__fill, .c-subnav__link { transition: none; }
+  .c-bars__fill, .c-subnav__link, .c-trend__dot { transition: none; }
 }

@@ -28,6 +28,7 @@ import { initReadMore } from './modules/ui/read-more.js';
 import { initStarRating } from './modules/ui/star-rating.js';
 import { initGuidePopup } from './modules/ui/guide-popup.js';
 import { initMeters } from './modules/ui/meter.js';
+import { initTrendCharts } from './modules/ui/trend-chart.js';
 import { initSectionNav } from './modules/ui/section-nav.js';
 import { initHelpSearch } from './modules/ui/help-search.js';
 import { initHelpToc } from './modules/ui/help-toc.js';
@@ -57,6 +58,7 @@ var MODULES = [
   ['star-rating',     initStarRating],
   ['guide-popup',     initGuidePopup],
   ['meters',          initMeters],
+  ['trend-charts',    initTrendCharts],
   ['help-toc',        initHelpToc],
   ['section-nav',     initSectionNav],
   ['help-search',     initHelpSearch],

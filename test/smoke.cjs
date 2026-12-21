@@ -78,6 +78,11 @@ const FULL_PAGE = `
       <button data-creb-toggle aria-expanded="false" aria-controls="rmb" hidden>Read more</button>
     </article>
     <div data-creb="rating" data-creb-rating="4.3" id="sr"><span data-creb-rating-fill></span></div>
+    <figure data-creb="trend" id="tr" data-creb-trend-unit="M" data-creb-trend-mark-at="1.5" data-creb-trend-mark="Closed">
+      <div data-creb-trend-plot></div><p data-creb-trend-readout id="tro">Start</p>
+      <table data-creb-trend-data><thead><tr><th>Date</th><th>Series 1</th><th>Series 2</th></tr></thead>
+      <tbody><tr><th>30 Jun 2023</th><td>1,000,000</td><td>–</td></tr><tr><th>31 Dec 2023</th><td>2,500,000</td><td>0</td></tr><tr><th>30 Jun 2024</th><td>3,000,000</td><td>4,250,000</td></tr></tbody></table>
+    </figure>
     <span id="mt" data-creb-meter="85"></span><span id="mt2" data-creb-meter="140"></span>
     <nav data-creb="section-nav" id="sn"><div><a href="#s1" data-creb-section-link id="sn1">One</a><a href="#s2" data-creb-section-link>Two</a><a href="#nope" data-creb-section-link>Missing</a></div></nav>
     <section id="s1">One</section><section id="s2">Two</section>
@@ -251,6 +256,19 @@ const FULL_PAGE = `
   assert.strictEqual($('#sr [data-creb-rating-fill]').style.width, '86%', 'Star fill matches rating');
 
   // Meters + section nav
+  // Trend chart: drawn from its table, keyboard moves the readout
+  assert.strictEqual($('#tr').getAttribute('data-creb-ready'), 'true', 'Trend chart ready');
+  assert.strictEqual($$('#tr .c-trend__line').length, 2, 'Trend chart draws one line per series');
+  assert.ok($('#tr .c-trend__mark'), 'Trend chart marker drawn');
+  var plot = $('#tr [data-creb-trend-plot]');
+  plot.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+  assert.strictEqual($('#tro').textContent, '30 Jun 2024: Series 1 $3.00M, Series 2 $4.25M.', 'Trend readout at the last date');
+  plot.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+  assert.strictEqual($('#tro').textContent, '31 Dec 2023: Series 1 $2.50M, Series 2 $0.', 'Trend readout steps back');
+  plot.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+  assert.strictEqual($('#tro').textContent, '30 Jun 2023: Series 1 $1.00M.', 'Trend readout skips empty series');
+  plot.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.strictEqual($('#tro').textContent, 'Start', 'Trend readout resets');
   assert.strictEqual($('#mt').style.getPropertyValue('--creb-meter'), '85', 'Meter passes value to CSS');
   assert.strictEqual($('#mt2').style.getPropertyValue('--creb-meter'), '100', 'Meter clamps to 100');
   if ('IntersectionObserver' in w) assert.ok($('#sn1').classList.contains('is-active'), 'Section nav marks the first section');

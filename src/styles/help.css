@@ -119,16 +119,16 @@
   line-height: var(--_co-typography---leading--h4);
   color: var(--_co-theme---text--primary);
 }
-.c-help-article__body h3 {
+.c-help-article__body h3:not([class]) {
   margin-top: var(--_co-spacing---space--32);
   font-family: var(--_co-typography---family--display);
   font-size: var(--_co-typography---size--h5);
   font-weight: 400;
   line-height: var(--_co-typography---leading--h5);
 }
-.c-help-article__body ul { list-style: none; padding-left: var(--_co-spacing---space--20); }
-.c-help-article__body ul > li { position: relative; }
-.c-help-article__body ul > li::before {
+.c-help-article__body ul:not([class]) { list-style: none; padding-left: var(--_co-spacing---space--20); }
+.c-help-article__body ul:not([class]) > li { position: relative; }
+.c-help-article__body ul:not([class]) > li::before {
   content: "";
   position: absolute;
   left: calc(-1 * var(--_co-spacing---space--16));
@@ -161,6 +161,21 @@
   color: var(--_co-theme---text--primary);
 }
 .c-help-article__body .c-table tr:last-child td { border-bottom: 0; }
+
+
+/* Static article (Is CREB legit?): prose blocks and figures stacked in
+   chapters. [data-creb-article] on c-help-article__body; each chapter is a
+   [data-creb-toc-target] with an id; text sits in u-prose blocks, figures
+   (c-card is-subtle panels, c-callout, c-risk) between them. */
+[data-creb-article] > * + *,
+[data-creb-article] [data-creb-toc-target] > * + * { margin-top: var(--_co-spacing---space--28); }
+[data-creb-article] > [data-creb-toc-target] { margin-top: var(--_co-spacing---space--56); scroll-margin-top: var(--_co-spacing---space--96); }
+[data-creb-article] [data-creb-toc-target] > .u-prose:first-child > h2:first-child { margin-top: 0; }
+[data-creb-article] .u-prose > h3:first-child { margin-top: 0; }
+[data-creb-article] .c-card .c-rule-head + * { margin-top: var(--_co-spacing---space--16); }
+[data-creb-article] .c-figure-source { margin-top: var(--_co-spacing---space--12); }
+.c-help-share .c-help-toc__nav { margin-top: var(--_co-spacing---space--40); }
+@media (max-width: 991px) { .c-help-share .c-help-toc__box { display: none; } }
 
 @media (max-width: 767px) {
   /* Popular cards swipe sideways on phones */

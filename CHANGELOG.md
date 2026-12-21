@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.28.0 — 2026-12-21
+
+- New module `ui/trend-chart` (`data-creb="trend"`): an interactive line chart drawn from the data table inside it, so the chart and the "View the data behind this chart" table can never disagree. Hover, tap or arrow keys move a live readout between dates; Escape or leaving the chart restores the summary. It redraws at its real width (labels stay legible on phones), shows every other date label on narrow screens, and supports a dashed event marker. Styles in bond.css; smoke-tested.
+- Static help article pattern (`[data-creb-article]` on `c-help-article__body`): chapters (`c-help-chapter`, `data-creb-toc-target`) of `u-prose` text and system figures, with a table of contents in the share rail. Article rich-text heading and bullet styles now apply only to class-less h3 and ul, so `c-rule-head`, `c-risk` and other components inside an article keep their own type.
+- Webflow (dev): new page `/is-creb-legit` built from the production v2 content on the Help article layout, with the balance-sheet asset mix (`c-alloc is-lg`), the bonds-outstanding trend chart, spec panels, leadership cards, risks grid, FAQ, join CTA and fine print. SEO, Open Graph and JSON-LD (Article, Breadcrumb, FAQ) set.
+
 ## 0.27.1 — 2026-12-21
 
 - Mobile drawer: tapping a sub-menu (Bond Overview, Company, Offers) no longer shuts the drawer. Webflow renders those buttons as `a href="#"`, which the "close on link tap" handler treated as navigation; in-drawer controls are now excluded.
