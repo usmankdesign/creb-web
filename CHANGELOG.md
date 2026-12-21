@@ -5,6 +5,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 ## 0.23.1 — 2026-12-21
 
 - Help hub topic cards: "View topic" now uses the shared 16px card CTA (`c-video-card__cta` + `c-video-card__arrow`, new combo `is-topic` for spacing), same as the Popular cards.
+- Help topic FAQ answers: new Webflow combo `c-faq__answer.t-body.is-help` sets the answer width to 70% (full width at tablet and below). FAQs elsewhere stay at 55%.
 - Hover on topic cards and Popular cards turns the title accent green and nudges the arrow; reduced motion respected.
 
 ## 0.23.0 — 2026-12-21

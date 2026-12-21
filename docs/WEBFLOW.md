@@ -154,3 +154,9 @@ Built 21 Dec 2026 (v0.23.0) from the three Help artifacts. Header **Overlay Ligh
 **Item links:** card links use Webflow's "Current Help Article / Current Help Topic" link (set in the Designer; the API cannot write it). Links the Designer step did not reach yet (search index, topic "Read more", newsroom cards) fall back to `data-creb-href-base` + bound slug, which `ui/href-override` turns into the item URL. ⚑ In the Designer set these to "Current …" too: Help hub › hidden index link, Help Topic template › Read more, Article template › topic crumb (Primary Topic), Newsroom › release card, Release template › related card.
 
 **Collection lists:** never delete a list's Empty State (Webflow removes the whole list with it); hide its text block instead.
+
+
+### Help Center combos (0.23.1)
+
+- `c-video-card__cta.is-topic`: the 16px card CTA used on hub topic cards (pushes to the card bottom).
+- `c-faq__answer.t-body.is-help`: Help topic FAQ answers at 70% width; full width at tablet and below.
