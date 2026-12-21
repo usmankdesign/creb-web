@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.34.0 — 2026-12-21
+
+- New token `filter/backdrop` (blur 6px): the bond guide popup now softly blurs the page behind it.
+- Bond guide popup smaller: `modal/max` 1000 → 880, `modal/media` 500 → 440 (body padding 48 / 40 set in Webflow).
+- Nav (Webflow): Bond and Company promo graphics redrawn with the striped CO mark (no bubbles); Company promo shows 10,000+ investors; Resources is two columns (Education, Support, Reviews | Press, Careers); Company "Reviews" renamed "Customer reviews".
+
 ## 0.33.1 — 2026-12-21
 
 - Home (mobile): one-line "What is CREB" title now measured against the title's max width as well as the screen, with a small safety margin, so it stays on one line from 320px to 767px.

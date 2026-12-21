@@ -10,6 +10,9 @@
 .c-guide.is-open { display: flex; }
 .c-guide {
   opacity: 0;
+  /* Page behind the dialog is softly blurred (on top of the ink-alpha/50 scrim). */
+  -webkit-backdrop-filter: var(--_co-effects---filter--backdrop);
+  backdrop-filter: var(--_co-effects---filter--backdrop);
   transition: opacity var(--_co-effects---duration--base) var(--_co-effects---ease--standard);
 }
 .c-guide.is-shown { opacity: 1; }
