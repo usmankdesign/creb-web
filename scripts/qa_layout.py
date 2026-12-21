@@ -10,8 +10,8 @@ Checks, at 1440 and 390:
   2. Exactly one <h1>.
   3. Section spacing rule (DESIGN-SYSTEM.md, "Spacing rule"):
      every `l-section is-sm` edge that touches a different background
-     (another colour band, the hero, the footer) has 2 x section/y-sm
-     padding (`is-edge-t` / `is-edge-b`); edges between same-background
+     (another colour band, the hero, the footer) has section/y-md
+     padding (`is-edge-t` / `is-edge-b`, 96 desktop / 56 phone, as the artifacts measure); edges between same-background
      sections have 1 x section/y-sm.
 Exits 1 on any failure.
 """
@@ -25,7 +25,8 @@ JS = r'''() => {
   const footer = document.querySelector('footer, .c-footer');
   const bg = e => { const c = getComputedStyle(e).backgroundColor; return (c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)') ? 'page' : c; };
   const probe = document.createElement('div'); probe.style.height = 'var(--_co-spacing---section--y-sm)'; document.body.appendChild(probe);
-  const ysm = probe.getBoundingClientRect().height; probe.remove();
+  const ysm = probe.getBoundingClientRect().height; probe.style.height = 'var(--_co-spacing---section--y-md)'; document.body.appendChild(probe);
+  const ymd = probe.getBoundingClientRect().height; probe.remove();
   const rows = kids.map(e => ({ cls: e.className, id: e.id, bg: bg(e), pt: parseFloat(getComputedStyle(e).paddingTop), pb: parseFloat(getComputedStyle(e).paddingBottom) }));
   if (footer) rows.push({ cls: 'footer', id: '', bg: 'footer', pt: 0, pb: 0 });
   const out = [];
@@ -34,8 +35,8 @@ JS = r'''() => {
     const prev = rows[i - 1], next = rows[i + 1];
     const prevDiff = !prev || prev.bg !== r.bg;
     const nextDiff = !next || next.bg !== r.bg;
-    const wantT = (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? 2 * ysm : ysm);
-    const wantB = nextDiff ? 2 * ysm : ysm;
+    const wantT = (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? ymd : ysm);
+    const wantB = nextDiff ? ymd : ysm;
     if (Math.abs(r.pt - wantT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wantT}`);
     if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
   });

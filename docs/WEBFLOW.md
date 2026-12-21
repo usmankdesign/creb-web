@@ -125,7 +125,7 @@ From the IRA v1.0 artifact. Production slug and title kept (Group A). Duplicated
 
 ## Contact Us (`/contact-us`)
 
-- Same slug as the live page; SEO title and description kept from live. Header Light.
+- Same slug as the live page; SEO title and description kept from live. Header Overlay Light (transparent over the stone hero). Hero stripes are the artifact's own image (`contact-hero-stripes.webp`).
 - Sections: stone hero `#top`; Main offices `#locations` (two `c-office` cards, HQ and Boca Raton photos as managed assets); Investor inquiries `#inquiries` on stone (three `c-card`s); Media inquiries `#media` (one `c-card is-subtle`). Edge rule: every section is `is-edge-t is-edge-b` because the backgrounds alternate stone / white / stone / white / footer.
 - Tracking: phone links `data-cta="phone"`, Calendly links `data-cta="book_meeting" data-dest="calendly"`, press email `data-cta="email"`, each with `data-loc`.
 - ⚑ The HQ phone shows 561-600-0707, flagged in the artifact as "confirm". Confirm before launch.
