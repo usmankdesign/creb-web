@@ -70,6 +70,10 @@
 
 /* Mega panel: caret at the trigger (--cx set by nav-menu.js), hover bridge,
    fade, hover open on pointer devices, click/keyboard open via .is-open. */
+/* Header over stone heroes (variant Overlay Light): solid stone bar, so the
+   hero's stripe artwork starts below the header instead of showing through it. */
+.c-header[data-wf--header--variant="overlay-light"] { background-color: var(--_co-theme---surface--subtle); }
+
 .c-header__panel {
   box-shadow: var(--_co-effects---shadow--nav-panel);
   transition: opacity var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), visibility 0s linear var(--_co-effects---duration--fast);

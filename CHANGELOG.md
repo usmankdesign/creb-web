@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.31.0 — 2026-12-21
+
+- Notification card on a photo (`c-photo-frame .c-notice`, Referral hero): inset 24 from the bottom-right of the photo (12 on phones) instead of flush against its edge, and an opaque card so the stacked ghost cards peek out above it rather than showing through.
+- Header, Overlay Light variant (stone page heroes: Help Center, help topics and articles, Is CREB legit, Privacy, Terms, Legal…): the bar is solid `surface/subtle` instead of transparent, so the hero stripes no longer show behind the nav.
+
 ## 0.30.2 — 2026-12-21
 
 - Webflow (dev), Help Center hub: topic rows 32 apart (was 48) and topic groups (CREB 101, The Bond, …) now 32 apart too (was 80); outer edges unchanged.
