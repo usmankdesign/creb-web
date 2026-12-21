@@ -271,7 +271,7 @@ const FULL_PAGE = `
   assert.strictEqual($('#tro').textContent, 'Start', 'Trend readout resets');
   assert.strictEqual($('#mt').style.getPropertyValue('--creb-meter'), '85', 'Meter passes value to CSS');
   assert.strictEqual($('#mt2').style.getPropertyValue('--creb-meter'), '100', 'Meter clamps to 100');
-  if ('IntersectionObserver' in w) assert.ok($('#sn1').classList.contains('is-active'), 'Section nav marks the first section');
+  assert.ok($('#sn1').classList.contains('is-active'), 'Section nav marks the first section');
 
   // Carried-over modules
   assert.strictEqual($('.copyright-year').textContent, String(new Date().getFullYear()), 'Copyright year');

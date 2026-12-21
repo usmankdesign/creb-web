@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.29.0 — 2026-12-21
+
+- Section nav / table of contents: scroll-spy rewritten. The active link follows the last section whose top has passed 30% of the viewport, the final sections light up at the bottom of the page, a clicked link is marked at once, and every section nav on a page works (before, only the first one did, and the active section was lost when the 5% detection band fell between sections).
+- Help TOC active link is now clearly visible: accent colour, medium weight and a 2px accent bar on the divider (it was ink on a 1px line, barely different from the rest).
+
 ## 0.28.1 — 2026-12-21
 
 - Trend chart: round axis steps (0, 10, 20, 30), first and last date labels no longer clipped, the event label flips left when it would overflow, hover dots now show, every date label shown above 420px wide.

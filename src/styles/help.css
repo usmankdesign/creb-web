@@ -101,7 +101,12 @@
   transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
 }
 .c-help-toc__link:hover { color: var(--_co-theme---text--primary); }
-.c-help-toc__link.is-active { color: var(--_co-theme---text--primary); border-left-color: var(--_co-theme---text--primary); }
+.c-help-toc__link.is-active {
+  color: var(--_co-theme---text--accent);
+  font-weight: var(--_co-typography---weight--medium);
+  border-left-color: var(--_co-theme---text--accent);
+  box-shadow: inset 1px 0 0 var(--_co-theme---text--accent);
+}
 
 /* Share buttons */
 .c-help-share__list .c-iconbtn { display: inline-flex; align-items: center; justify-content: center; }
