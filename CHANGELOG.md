@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.34.2 — 2026-12-21
+
+- Dropdown bottom padding 1.25x the top (35 / 28); `nav/panel-min-h` 336 → 329 to match. Nav promo pills enlarged (Webflow images).
+
 ## 0.34.1 — 2026-12-21
 
 - Token `nav/panel-min-h` (336px): every nav dropdown is the Bond dropdown's height. Dropdown bottom padding is 1.5x the top (42 / 28); promo CTA text one step smaller (`size/ui-sm`).
