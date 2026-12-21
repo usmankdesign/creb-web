@@ -129,3 +129,15 @@
   .c-step:hover .c-step__img { transform: none; }
   .c-text-link::after { transition: none; }
 }
+
+/* Rail hardening (all [data-creb="rail"], every page): the rail never pulls past
+   its first or last card (no elastic overscroll handed to the page on iOS), a swipe
+   moves one card at a time and stops on it, and touch screens get no hover lift
+   (a tap leaves :hover stuck on iOS, which made cards jump while dragging). */
+[data-creb="rail"] { overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; }
+[data-creb="rail"] > * { scroll-snap-stop: always; }
+@media (hover: none) {
+  html [data-creb="rail"] > *:hover,
+  html [data-creb="rail"] > *:active { transform: none; box-shadow: none; }
+  html .c-step:hover .c-step__img { transform: none; }
+}

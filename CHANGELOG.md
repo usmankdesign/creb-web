@@ -2,6 +2,13 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.26.0 — 2026-12-21
+
+- Rails (every `[data-creb="rail"]`): arrows go to real card positions, clamped to the first and last card, so tapping back at the start can no longer strand the cards off to the right on iPhone. When a swipe settles outside the range or between cards, the rail goes back to the nearest card. `overscroll-behavior-x: contain`, one card per swipe (`scroll-snap-stop`), and no hover lift on touch screens. A rail no longer needs an id. The homepage steps rail now has `data-creb="rail"`.
+- Fine print (`c-legal`): on phones it runs full width with centred text on every page (fine-fit shrink-wrap is desktop and tablet only). The Legal, Referral and Testimonials disclaimers now use the standard `c-legal t-fine u-color-fine u-text-center`.
+- Legal directory: wider gap between the two columns (Webflow combo `l-grid.is-2.is-wide`, space/128 desktop, space/48 tablet).
+- Privacy and Terms: the artifact's in-page Table of Contents (numbered accent links) after the introduction.
+
 ## 0.25.0 — 2026-12-21
 
 - Slugs: /legal-filings → /legal, /referral-program → /referral (Help Center already /help). 301s on staging for /legal-filings, /legal-fillings, /referral-program and /help-center; every internal link, footer, header, CMS article and JSON-LD URL points at the new paths.

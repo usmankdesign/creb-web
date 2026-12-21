@@ -227,3 +227,9 @@ html.is-nav-locked .c-header { z-index: 2001; }
   .c-timeline__step::before { right: auto; bottom: 0; width: 1px; height: auto; }
   .c-timeline__step::after { top: var(--_co-spacing---space--6); left: calc(var(--_co-spacing---space--4) * -1 + 0.5px); }
 }
+
+/* Fine print under sections (c-legal): on phones it runs the full content width,
+   text centred, on every page (fine-fit shrink-wrap is desktop/tablet only). */
+@media screen and (max-width: 767px) {
+  html .c-legal { width: 100%; max-width: none; margin-left: 0; margin-right: 0; text-align: center; text-wrap: pretty; }
+}

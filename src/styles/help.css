@@ -186,3 +186,7 @@
 [data-creb-legal-main] > .c-help-section { padding-bottom: var(--_co-spacing---space--72); }
 [data-creb-legal-main] > .c-help-section:last-child { padding-bottom: 0; }
 [data-creb-legal-main] .c-help-section__title { margin-bottom: var(--_co-spacing---space--8); }
+/* In-page table of contents on Privacy and Terms (artifact): numbered list of
+   accent links under the introduction; links keep the inline-link line. */
+[data-creb-legal-toc] .u-prose a:not([class]) { color: var(--_co-theme---text--accent); }
+[data-creb-legal-toc] .u-prose li + li { margin-top: var(--_co-spacing---space--12); }

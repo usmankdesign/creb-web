@@ -5,11 +5,16 @@
    so a two-line disclaimer reads as two even lines centred under its card.
    data-creb-balance="off" keeps the natural line breaks and only shrink-wraps
    (homepage legal lines, matching the approved artifact).
+   On phones (≤767) it steps aside: fine print runs full width, centred.
    It never changes the font size (fine print stays ≥ 10.5px, spec §2.3).
    ========================================================================== */
 
+var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
 function fit(el) {
   el.style.maxWidth = '';
+  // Phones: fine print runs full width, centred (components.css); no shrink-wrap.
+  if (phone && phone.matches) return;
   if (el.getAttribute('data-creb-balance') !== 'off') el.style.textWrap = 'balance';
   // Measure the rendered lines, then cap the width at the widest one
   if (!document.createRange) return;
