@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.34.1 — 2026-12-21
+
+- Token `nav/panel-min-h` (336px): every nav dropdown is the Bond dropdown's height. Dropdown bottom padding is 1.5x the top (42 / 28); promo CTA text one step smaller (`size/ui-sm`).
+- Nav promo graphics redrawn on the dark CTA stripes with a larger white card; Company Newsroom moved to the second column.
+- Bond guide popup columns 1.45fr / 1fr so the heading sits on two lines.
+
 ## 0.34.0 — 2026-12-21
 
 - New token `filter/backdrop` (blur 6px): the bond guide popup now softly blurs the page behind it.
