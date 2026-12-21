@@ -12,7 +12,7 @@ Checks, at 1440 and 390:
      every `l-section is-sm` edge that touches a different background
      (another colour band, the hero, the footer) has section/y-md
      padding (`is-edge-t` / `is-edge-b`, 96 desktop / 56 phone, as the artifacts measure); edges between same-background
-     sections have 1 x section/y-sm.
+     sections have 1 x section/y-sm. `is-overlap` sections start at 0 (they sit over the hero).
 Exits 1 on any failure.
 """
 import sys
@@ -35,7 +35,8 @@ JS = r'''() => {
     const prev = rows[i - 1], next = rows[i + 1];
     const prevDiff = !prev || prev.bg !== r.bg;
     const nextDiff = !next || next.bg !== r.bg;
-    const wantT = (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? ymd : ysm);
+    // is-overlap pulls the section up over the hero (referral steps): the hero supplies the top space.
+    const wantT = /\bis-overlap\b/.test(r.cls) ? 0 : (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? ymd : ysm);
     const wantB = nextDiff ? ymd : ysm;
     if (Math.abs(r.pt - wantT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wantT}`);
     if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
