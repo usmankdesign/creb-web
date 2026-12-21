@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.33.1 — 2026-12-21
+
+- Home (mobile): one-line "What is CREB" title now measured against the title's max width as well as the screen, with a small safety margin, so it stays on one line from 320px to 767px.
+
 ## 0.33.0 — 2026-12-21
 
 - Hero calculator: new optional `data-creb-start` sets the starting amount (the slider moves to it on load). Homepage now starts at $100,000 on a $500 to $1,000,000 range.

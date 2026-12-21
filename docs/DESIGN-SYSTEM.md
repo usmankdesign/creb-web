@@ -475,6 +475,6 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 ## Type roles that must not vary (rule, 21 Dec 2026)
 
 - **Eyebrow**: every small label above a hero, section, card or panel title is `t-eyebrow u-color-accent` (sentence case, medium, accent; dark sections recolour it through the theme). `t-overline` (all caps) is retired as an eyebrow; it stays only for the sign-up "or" divider. Add `u-text-center` when the heading is centred. Never `t-ui`, `t-label` or an uncoloured `t-eyebrow` as an eyebrow.
-- **Mobile one-line titles**: at ≤767 `c-product__title` is capped to (content width ÷ 10.8) so the homepage "What is CREB" title sits on one line; `c-snapshot__title` uses `size/title-sm` × 1.2 on mobile.
+- **Mobile one-line titles**: at ≤767 `c-product__title` is capped to (content width ÷ 11.4) so the homepage "What is CREB" title sits on one line; `c-snapshot__title` uses `size/title-sm` × 1.2 on mobile.
 - **Section heading**: every section-level `h2` is `t-h2` (component classes may sit beside it, e.g. `c-product__title t-h2`). Card and group titles are `h3` with `t-h3`–`t-h6`; the closing CTA title is `t-display`.
 - `scripts/qa_layout.py` fails a page that breaks either rule.
