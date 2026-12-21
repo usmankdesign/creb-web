@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.33.0 — 2026-12-21
+
+- Hero calculator: new optional `data-creb-start` sets the starting amount (the slider moves to it on load). Homepage now starts at $100,000 on a $500 to $1,000,000 range.
+- Home (mobile): "What is CREB" section title capped so "A real estate income bond" fits one line on phones; Bond snapshot card title 1.2x larger on mobile.
+
 ## 0.32.0 — 2026-12-21
 
 - Nav: each dropdown's right column is now a single promo card (image, title, one line, accent link with arrow) instead of two small cards, and the same card appears at the bottom of each mobile drawer screen. Bond Overview → How CREB pays 8.50% APY; Company → investor stories; Offers → IRA new customer offer. New classes `c-nav-promo*`, `c-drawer__promo`.

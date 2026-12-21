@@ -40,6 +40,12 @@ const FULL_PAGE = `
         <input type="range" min="0" max="1000" step="1" value="434" data-creb-in="amount">
         <b data-creb-out="balance">$10,850</b>
       </div>
+      <div id="calc-start" data-creb="hero-calc" data-creb-min="500" data-creb-max="1000000" data-creb-start="100000">
+        <span data-creb-out="interest">+$8,500</span>
+        <span data-creb-out="amount">$100,000.00</span>
+        <input type="range" min="0" max="1000" step="1" value="0" data-creb-in="amount">
+        <b data-creb-out="balance">$108,500</b>
+      </div>
     </section>
     <div data-creb-reveal-group><div data-creb-reveal>a</div><div data-creb-reveal>b</div></div>
     <div data-creb="faq">
@@ -138,6 +144,14 @@ const FULL_PAGE = `
   assert.strictEqual($('[data-creb-out="amount"]').textContent, '$10,000.00', 'Calc amount at 434');
   assert.strictEqual($('[data-creb-out="interest"]').textContent, '+$850', 'Calc interest');
   assert.strictEqual($('[data-creb-out="balance"]').textContent, '$10,850', 'Calc balance');
+  // data-creb-start: $100,000 default on a $500–$1M range
+  const cs = d.getElementById('calc-start');
+  assert.strictEqual(cs.querySelector('[data-creb-out="amount"]').textContent, '$100,000.00', 'Calc start amount');
+  assert.strictEqual(cs.querySelector('[data-creb-out="interest"]').textContent, '+$8,500', 'Calc start interest');
+  const csIn = cs.querySelector('input'); csIn.value = '1000'; csIn.dispatchEvent(new w.Event('input'));
+  assert.strictEqual(cs.querySelector('[data-creb-out="amount"]').textContent, '$1,000,000.00', 'Calc max $1M');
+  csIn.value = '0'; csIn.dispatchEvent(new w.Event('input'));
+  assert.strictEqual(cs.querySelector('[data-creb-out="amount"]').textContent, '$500.00', 'Calc min $500');
   const range = $('[data-creb-in="amount"]');
   range.value = '1000';
   range.dispatchEvent(new w.Event('input', { bubbles: true }));

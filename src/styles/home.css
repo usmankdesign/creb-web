@@ -154,3 +154,11 @@
   html [data-creb="rail"] > *:active { transform: none; box-shadow: none; }
   html .c-step:hover .c-step__img { transform: none; }
 }
+
+/* Mobile: "What is CREB" section title fits one line on phones. The sentence is
+   about 10.8em long, so the size is capped to the content width / 10.8 (it still
+   wraps safely if the copy changes). Bond snapshot title steps up 1.2x on mobile. */
+@media screen and (max-width: 767px) {
+  .c-product__title { font-size: min(var(--_co-typography---size--h2), calc((100vw - 2 * var(--_co-spacing---gutter)) / 10.8)); }
+  .c-snapshot__title { font-size: calc(var(--_co-typography---size--title-sm) * 1.2); }
+}

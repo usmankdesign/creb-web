@@ -1,12 +1,14 @@
 /* ==========================================================================
    Hero earnings calculator (homepage, IRA, landing pages)
    Markup:
-     <div data-creb="hero-calc" data-creb-min="500" data-creb-max="500000" data-creb-months="12">
+     <div data-creb="hero-calc" data-creb-min="500" data-creb-max="500000" data-creb-start="10000" data-creb-months="12">
        <span data-creb-out="interest">+$850</span>
        <span data-creb-out="amount">$10,000.00</span>
        <input type="range" min="0" max="1000" step="1" value="434" data-creb-in="amount">
        <span data-creb-out="balance">$10,850</span>
      </div>
+   - data-creb-start (optional) sets the starting amount; the slider is moved
+     to the matching position on load, so the input's own value can stay as is.
    - The slider is logarithmic (500 → 500,000 by default) so small and large
      amounts are both easy to reach; values round to 100 / 500 / 1,000 / 5,000.
    - Rate is the stated APY from config.rates.creb (never hard-coded here).
@@ -34,6 +36,12 @@ export function amountFromPosition(p, min, max, steps) {
   return Math.max(min, Math.min(max, Math.round(raw / st) * st));
 }
 
+export function positionForAmount(amount, min, max, steps) {
+  if (!(amount > 0) || max <= min) return 0;
+  var a = Math.max(min, Math.min(max, amount));
+  return Math.round(steps * Math.log(a / min) / Math.log(max / min));
+}
+
 export function balanceAfter(amount, apy, months) {
   return amount * Math.pow(1 + apy, months / 12);
 }
@@ -50,6 +58,8 @@ export function initHeroCalculator() {
     var steps = parseFloat(input.max) || 1000;
     var apy = CONFIG.rates.creb;
     var fired = false;
+    var start = parseFloat(root.getAttribute('data-creb-start'));
+    if (start > 0) input.value = String(positionForAmount(start, min, max, steps));
 
     var set = function (nodes, text) { nodes.forEach(function (n) { n.textContent = text; }); };
 
