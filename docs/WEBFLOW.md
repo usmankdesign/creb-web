@@ -150,3 +150,7 @@ Built 21 Dec 2026 (v0.23.0) from the three Help artifacts. Header **Overlay Ligh
 **Tracking:** `data-section` help_hero, help_popular, help_topics, help_topic_hero, help_topic_body, help_article_hero, help_article_body; `data-loc` help_tabs, help_popular, help_topics, help_search, help_toc, help_topic_answer, help_breadcrumb, help_share.
 
 ⚑ Content flags carried over from production: several articles still contain `[CONFIRM]` placeholders; `what-is-a-bond` mentions a "$10 face value"; read times are 1 min in the CMS (the artifact showed 4); the artifact's "Is CREB legit?" popular card uses the `sec-qualified` article with card-link `/is-creb-legit`.
+
+**Item links:** card links use Webflow's "Current Help Article / Current Help Topic" link (set in the Designer; the API cannot write it). Links the Designer step did not reach yet (search index, topic "Read more", newsroom cards) fall back to `data-creb-href-base` + bound slug, which `ui/href-override` turns into the item URL. ⚑ In the Designer set these to "Current …" too: Help hub › hidden index link, Help Topic template › Read more, Article template › topic crumb (Primary Topic), Newsroom › release card, Release template › related card.
+
+**Collection lists:** never delete a list's Empty State (Webflow removes the whole list with it); hide its text block instead.

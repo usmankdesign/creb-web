@@ -23,7 +23,7 @@ JS = r'''() => {
   const main = document.querySelector('main') || document.body;
   const kids = [...main.children].filter(e => e.getBoundingClientRect().height > 0);
   const footer = document.querySelector('footer, .c-footer');
-  const bg = e => { const c = getComputedStyle(e).backgroundColor; return (c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)') ? 'page' : c; };
+  const bg = e => { if (/\bc-subnav\b/.test(e.className)) return 'bar'; const c = getComputedStyle(e).backgroundColor; return (c === 'rgba(0, 0, 0, 0)' || c === 'rgb(255, 255, 255)') ? 'page' : c; };
   const probe = document.createElement('div'); probe.style.height = 'var(--_co-spacing---section--y-sm)'; document.body.appendChild(probe);
   const ysm = probe.getBoundingClientRect().height; probe.style.height = 'var(--_co-spacing---section--y-md)'; document.body.appendChild(probe);
   const ymd = probe.getBoundingClientRect().height; probe.remove();
