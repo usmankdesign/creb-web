@@ -105,6 +105,7 @@
    ghost cards only peek out above it instead of showing through. */
 .c-photo-frame .c-notice { top: auto; right: var(--_co-spacing---space--24); bottom: var(--_co-spacing---space--24); left: auto; max-width: calc(100% - 2 * var(--_co-spacing---space--24)); }
 .c-photo-frame .c-notice__card { background-color: var(--_co-theme---surface--page); }
+@media screen and (min-width: 768px) { .c-photo-frame { align-self: center; } } /* frame hugs the photo, so the inset is measured from the photo's edge */
 .creb-js .c-photo-frame .c-notice { transform: translateY(var(--_co-spacing---space--12)); }
 .creb-js .c-photo-frame .c-notice.is-in { transform: none; }
 @media screen and (max-width: 767px) {
