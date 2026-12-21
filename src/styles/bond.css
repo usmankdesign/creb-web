@@ -61,7 +61,8 @@
    The rule head spans both columns. .is-stack puts the term above the value,
    left-aligned, for long values with a note. */
 .c-spec.is-grid > .c-rule-head { grid-column: 1 / -1; }
-.c-spec.is-stack > .c-spec__row { flex-direction: column; align-items: flex-start; row-gap: var(--_co-spacing---space--4); }
+.c-spec.is-grid > .c-spec__row { align-items: flex-start; }
+.c-spec.is-stack > .c-spec__row { flex-direction: column; justify-content: flex-start; align-items: flex-start; row-gap: var(--_co-spacing---space--4); }
 .c-spec.is-stack .c-spec__value { text-align: left; }
 
 /* Trend chart (modules/ui/trend-chart.js draws the SVG from the data table) */

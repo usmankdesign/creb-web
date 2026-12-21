@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.30.1 — 2026-12-21
+
+- Spec grid rows align to the top (Yes/No sits on the question line; stacked values no longer drop to the bottom of taller neighbours).
+- Webflow (dev): Offers panel uses new combo `c-header__panel.is-single`, width (panel + feature + gutter) / 2, so its one column is exactly as wide as a column in the two-column panels.
+
 ## 0.30.0 — 2026-12-21
 
 - Spec table variants: `c-spec is-grid` (two columns, one on phones, rule head across both) and `is-grid is-stack` (term above a left-aligned value). Used on /is-creb-legit for "CREB at a glance" and Key terms, as in the v2 artifact.
