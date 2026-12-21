@@ -5,6 +5,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 ## 0.29.0 — 2026-12-21
 
 - Section nav / table of contents: scroll-spy rewritten. The active link follows the last section whose top has passed 30% of the viewport, the final sections light up at the bottom of the page, a clicked link is marked at once, and every section nav on a page works (before, only the first one did, and the active section was lost when the 5% detection band fell between sections).
+- Webflow (dev): the copy-link share icon is now the standard two-link chain (24px grid, 2px stroke) on the Help article template and /is-creb-legit, the only places it appears.
 - Help TOC active link is now clearly visible: accent colour, medium weight and a 2px accent bar on the divider (it was ink on a 1px line, barely different from the rest).
 
 ## 0.28.1 — 2026-12-21
