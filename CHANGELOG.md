@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.35.0 — 2026-12-21
+
+- Removed token `nav/panel-min-h` (added in 0.34.1, never on production): dropdowns size to their own content again. Removal of a token, so a minor bump while the project is pre-1.0.
+- Webflow: Company Newsroom back in the first column; new combo `c-header__panel-col is-single` gives the Offers column right padding `space/28`.
+- Webflow still points at d619a0a (its only difference is the unused variable), so no new code lines are needed.
+
 ## 0.34.2 — 2026-12-21
 
 - Dropdown bottom padding 1.25x the top (35 / 28); `nav/panel-min-h` 336 → 329 to match. Nav promo pills enlarged (Webflow images).
