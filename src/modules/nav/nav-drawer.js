@@ -16,8 +16,19 @@
 
 var FOCUSABLE = 'a[href], button:not([disabled]), [role="button"], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-function activate(el, fn) {
-  el.addEventListener('click', fn);
+// Focus without letting the browser scroll a translated/overflowing panel to
+// reveal the element: iOS Safari otherwise shifts the drawer sideways while a
+// sub-screen slides in, leaving it blank or half off-screen.
+function focusQuietly(el) {
+  if (!el) return;
+  try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+}
+
+function activate(el, fn, keepDefault) {
+  el.addEventListener('click', function (e) {
+    if (!keepDefault && el.tagName === 'A' && (el.getAttribute('href') || '#') === '#') e.preventDefault();
+    fn(e);
+  });
   el.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); }
   });
@@ -44,6 +55,11 @@ export function initNavDrawer() {
         });
     }
 
+    // Undo any sideways scroll the browser applied to the panel or screens.
+    function resetScroll() {
+      [panel, drawer].concat(screens).forEach(function (el) { if (el && el.scrollLeft) el.scrollLeft = 0; });
+    }
+
     function showScreen(id, from) {
       var target = null;
       screens.forEach(function (sc) {
@@ -57,10 +73,11 @@ export function initNavDrawer() {
       if (target) {
         lastSub = from || null;
         var f = target.querySelector(FOCUSABLE);
-        if (f) setTimeout(function () { f.focus(); }, 50);
+        if (f) setTimeout(function () { focusQuietly(f); resetScroll(); }, 50);
       } else if (from) {
-        from.focus();
+        focusQuietly(from);
       }
+      resetScroll();
     }
 
     function set(open, opener) {
@@ -73,9 +90,9 @@ export function initNavDrawer() {
       if (open) {
         lastOpener = opener || openers[0];
         var f = focusables();
-        if (f.length) setTimeout(function () { f[0].focus(); }, 50);
+        if (f.length) setTimeout(function () { focusQuietly(f[0]); }, 50);
       } else if (lastOpener) {
-        lastOpener.focus();
+        focusQuietly(lastOpener);
       }
     }
 

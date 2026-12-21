@@ -70,6 +70,11 @@
 
 /* Mega panel: caret at the trigger (--cx set by nav-menu.js), hover bridge,
    fade, hover open on pointer devices, click/keyboard open via .is-open. */
+/* Nav promo card (one per dropdown, desktop panel + drawer screen) */
+.c-nav-promo__arrow { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-nav-promo:hover .c-nav-promo__arrow, .c-nav-promo:focus-visible .c-nav-promo__arrow { transform: translateX(var(--_co-spacing---space--3)); }
+.c-nav-promo__img { transition: transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+@media (prefers-reduced-motion: reduce) { .c-nav-promo__arrow, .c-nav-promo__img { transition: none; } }
 /* Header over dark photo heroes (variant Overlay, white nav): black top bar
    with light utility links, the same as the Dark variant. */
 .c-header[data-wf--header--variant="overlay"] .c-header__top { background-color: var(--_co-primitives---neutral--1000); }

@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.32.0 — 2026-12-21
+
+- Nav: each dropdown's right column is now a single promo card (image, title, one line, accent link with arrow) instead of two small cards, and the same card appears at the bottom of each mobile drawer screen. Bond Overview → How CREB pays 8.50% APY; Company → investor stories; Offers → IRA new customer offer. New classes `c-nav-promo*`, `c-drawer__promo`.
+
 ## 0.31.0 — 2026-12-21
 
 - Webflow (dev): `c-join__text` now carries the section-head title gap below the CTA heading (18px at 1440), so every join CTA (Referral, Press, Is CREB legit, dark and light) spaces heading and subheading the same.
