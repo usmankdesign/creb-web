@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.30.2 — 2026-12-21
+
+- Webflow (dev), Help Center hub: topic rows 32 apart (was 48) and topic groups (CREB 101, The Bond, …) now 32 apart too (was 80); outer edges unchanged.
+
 ## 0.30.1 — 2026-12-21
 
 - Static article: the 16px gap under a panel's rule head applies only to a rule head directly in the card, so the first cell of a two-column spec no longer sits lower than its neighbour.
