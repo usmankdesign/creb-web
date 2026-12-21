@@ -34,7 +34,8 @@
 .c-help-search__input:focus,
 .c-help-search__input:focus-visible { outline: none; border-color: var(--_co-theme---border--strong); box-shadow: 0 0 0 3px var(--_co-theme---focus--ring); }
 .c-help-search__results { box-shadow: var(--_co-effects---shadow--card); }
-.c-help-search__results[hidden] { display: none; }
+.c-help-search__results[hidden],
+.c-help-search__results:empty { display: none; }
 .c-help-search__result {
   display: flex;
   flex-direction: column;
@@ -66,7 +67,7 @@
 /* Anchor targets clear the sticky tabs */
 .c-help-group,
 .c-help-section { scroll-margin-top: var(--_co-spacing---space--80); }
-.c-help-section:last-child { padding-bottom: 0; }
+.w-dyn-item:last-child > .c-help-section { padding-bottom: 0; }
 
 /* Topic cards and "Read more" links: title turns accent, arrow nudges right */
 .c-help-topic h3 { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
@@ -153,6 +154,10 @@
 .c-help-article__body .c-table tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 767px) {
+  /* Popular cards swipe sideways on phones */
+  .c-help-popular { scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .c-help-popular::-webkit-scrollbar { display: none; }
+  .c-help-popular > * { scroll-snap-align: start; }
   .c-help-article__body .c-table { padding: var(--_co-spacing---space--4) var(--_co-spacing---space--16); border-radius: var(--_co-shape---radius--lg); }
 }
 

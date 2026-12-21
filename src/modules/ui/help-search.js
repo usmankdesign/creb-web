@@ -65,6 +65,7 @@ export function initHelpSearch() {
     var input = root.querySelector('[data-creb-search-input]');
     var list = root.querySelector('[data-creb-search-results]');
     if (!input || !list) return;
+    list.hidden = true;
     var index = readIndex();
     if (!index.length) return;
     var max = parseInt(root.getAttribute('data-creb-max'), 10) || 6;
