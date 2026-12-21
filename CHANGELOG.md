@@ -4,6 +4,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 
 ## 0.30.1 — 2026-12-21
 
+- Static article: the 16px gap under a panel's rule head applies only to a rule head directly in the card, so the first cell of a two-column spec no longer sits lower than its neighbour.
 - Spec grid rows align to the top (Yes/No sits on the question line; stacked values no longer drop to the bottom of taller neighbours).
 - Webflow (dev): Offers panel uses new combo `c-header__panel.is-single`, width (panel + feature + gutter) / 2, so its one column is exactly as wide as a column in the two-column panels.
 

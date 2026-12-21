@@ -177,7 +177,7 @@
 [data-creb-article] > [data-creb-toc-target] { margin-top: var(--_co-spacing---space--56); scroll-margin-top: var(--_co-spacing---space--96); }
 [data-creb-article] [data-creb-toc-target] > .u-prose:first-child > h2:first-child { margin-top: 0; }
 [data-creb-article] .u-prose > h3:first-child { margin-top: 0; }
-[data-creb-article] .c-card .c-rule-head + * { margin-top: var(--_co-spacing---space--16); }
+[data-creb-article] .c-card > .c-rule-head + * { margin-top: var(--_co-spacing---space--16); }
 [data-creb-article] .c-figure-source { margin-top: var(--_co-spacing---space--12); }
 .c-help-share .c-help-toc__nav { margin-top: var(--_co-spacing---space--40); }
 @media (max-width: 991px) { .c-help-share .c-help-toc__box { display: none; } }
