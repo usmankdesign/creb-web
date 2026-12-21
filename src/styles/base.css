@@ -79,13 +79,69 @@
 :where(.w-richtext, .u-prose) > * + * { margin-top: 1em; }
 :where(.w-richtext, .u-prose) :is(h2, h3, h4) { color: var(--_co-theme---text--primary); margin-top: 1.6em; }
 :where(.w-richtext, .u-prose) :is(h2, h3, h4) + * { margin-top: 0.6em; }
-:where(.w-richtext, .u-prose) a {
-  color: var(--_co-theme---text--accent);
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--_co-effects---duration--fast) ease;
+/* Inline text links (links inside running copy, anywhere on the site).
+   Resting: 1px underline in the link colour. Hover: text turns accent green and the
+   line runs out to the right, then redraws from the left. Works across line wraps
+   because the line is a background, not a pseudo-element. Rich-text links without a
+   class also get the ink colour; classed inline links keep their own resting colour. */
+:where(.w-richtext, .u-prose, .c-inline-link-scope) a:not([class]),
+.c-inline-link,
+html .c-link,
+html .c-hero__note-link,
+html .c-guide__link,
+html .c-signup__terms-link,
+html .c-ratings__link,
+html .c-footer__legal-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 0.08em;
+  transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
 }
-:where(.w-richtext, .u-prose) a:hover { text-decoration-color: currentColor; }
+:where(.w-richtext, .u-prose, .c-inline-link-scope) a:not([class]), .c-inline-link { color: var(--_co-theme---text--primary); }
+:where(.w-richtext, .u-prose, .c-inline-link-scope) a:not([class]):hover,
+.c-inline-link:hover,
+html .c-link:hover,
+html .c-hero__note-link:hover,
+html .c-guide__link:hover,
+html .c-signup__terms-link:hover,
+html .c-ratings__link:hover,
+html .c-footer__legal-link:hover {
+  color: var(--_co-theme---text--accent);
+  animation: creb-inline-line var(--_co-effects---duration--story) var(--_co-effects---ease--standard);
+}
+:where(.w-richtext, .u-prose, .c-inline-link-scope) a:not([class]):focus-visible,
+.c-inline-link:focus-visible,
+html .c-link:focus-visible,
+html .c-hero__note-link:focus-visible,
+html .c-guide__link:focus-visible,
+html .c-signup__terms-link:focus-visible,
+html .c-ratings__link:focus-visible,
+html .c-footer__legal-link:focus-visible { color: var(--_co-theme---text--accent); }
+@keyframes creb-inline-line {
+  0%   { background-size: 100% 1px; background-position: 100% 100%; }
+  45%  { background-size: 0% 1px;   background-position: 100% 100%; }
+  46%  { background-size: 0% 1px;   background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+:where(.w-richtext, .u-prose, .c-inline-link-scope) a:not([class]):hover,
+.c-inline-link:hover,
+html .c-link:hover,
+html .c-hero__note-link:hover,
+html .c-guide__link:hover,
+html .c-signup__terms-link:hover,
+html .c-ratings__link:hover,
+html .c-footer__legal-link:hover { animation: none; }
+}
 :where(.w-richtext, .u-prose) :is(ul, ol) { padding-left: 1.25em; }
+/* u-prose is a plain wrapper (legal documents) built from Webflow paragraphs, so
+   Webflow's own p/ul margins must be beaten with real specificity */
+.u-prose > * + * { margin-top: 1em; }
+.u-prose :is(p, ul, ol) { margin-bottom: 0; }
+.u-prose li + li { margin-top: 0.4em; }
 :where(.w-richtext, .u-prose) li + li { margin-top: 0.4em; }
 :where(.w-richtext, .u-prose) blockquote {
   margin-left: 0;

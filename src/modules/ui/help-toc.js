@@ -25,7 +25,7 @@ export function initHelpToc() {
       a.className = 'c-help-toc__link';
       a.href = '#' + t.id;
       a.setAttribute('data-creb-section-link', '');
-      a.setAttribute('data-loc', 'help_toc');
+      a.setAttribute('data-loc', nav.getAttribute('data-creb-toc-loc') || 'help_toc');
       a.textContent = (label ? label.textContent : t.id).trim();
       frag.appendChild(a);
     });

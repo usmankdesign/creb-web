@@ -150,7 +150,9 @@ html.is-nav-locked .c-header { z-index: 2001; }
 .c-footer__link:focus-visible { text-decoration: underline; text-underline-offset: 0.22em; }
 .c-footer__social-link svg { display: block; width: 100%; height: 100%; }
 .c-footer__legal-p b { font-weight: var(--_co-typography---weight--medium); }
-.c-footer__legal-p a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.c-footer__legal-p a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-footer__legal-p a:hover { color: var(--_co-theme---text--accent); animation: creb-inline-line var(--_co-effects---duration--story) var(--_co-effects---ease--standard); }
+@media (prefers-reduced-motion: reduce) { .c-footer__legal-p a:hover { animation: none; } }
 .c-footer__legal-p:last-child,
 .c-footer__bottom > :last-child { margin-bottom: 0; }
 .c-footer__band { pointer-events: none; }
@@ -197,4 +199,14 @@ html.is-nav-locked .c-header { z-index: 2001; }
 .c-release:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--4)); }
 @media (prefers-reduced-motion: reduce) {
   .c-release:hover .c-arrow-link__icon { transform: none; }
+}
+
+/* Timeline (referral qualification): a rule across the steps with an accent dot
+   on each; vertical rule on phones. Layout lives in Webflow (c-timeline). */
+.c-timeline__step::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background-color: var(--_co-theme---border--divider); }
+.c-timeline__step::after { content: ""; position: absolute; left: 0; top: calc(var(--_co-spacing---space--4) * -1); width: var(--_co-spacing---space--8); height: var(--_co-spacing---space--8); border-radius: 50%; background-color: var(--_co-theme---text--accent); }
+.c-timeline__step > * + * { margin-top: var(--_co-spacing---space--4); }
+@media screen and (max-width: 767px) {
+  .c-timeline__step::before { right: auto; bottom: 0; width: 1px; height: auto; }
+  .c-timeline__step::after { top: var(--_co-spacing---space--6); left: calc(var(--_co-spacing---space--4) * -1 + 0.5px); }
 }

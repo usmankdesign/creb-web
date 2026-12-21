@@ -67,7 +67,13 @@
 /* Anchor targets clear the sticky tabs */
 .c-help-group,
 .c-help-section { scroll-margin-top: var(--_co-spacing---space--80); }
-.w-dyn-item:last-child > .c-help-section { padding-bottom: 0; }
+.w-dyn-item:last-child > .c-help-section,
+.c-help-layout__main > .c-help-section:last-child { padding-bottom: 0; }
+
+/* Legal documents (Privacy, Terms) reuse the help topic layout: long tables of
+   contents scroll inside the sticky rail instead of running off the screen */
+.c-help-toc__nav { max-height: calc(100vh - var(--_co-spacing---space--160)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.c-help-section .u-prose { margin-top: var(--_co-spacing---space--16); }
 
 /* Hover on help cards (topic cards, popular cards) and "Read more": title turns accent green,
    the 16px card arrow nudges right like every other arrow CTA */
@@ -132,7 +138,6 @@
   border-radius: 50%;
   background-color: var(--_co-theme---text--accent);
 }
-.c-help-article__body a { color: var(--_co-theme---text--primary); text-decoration: underline; text-underline-offset: 0.18em; }
 .c-help-article__body .c-table {
   margin: var(--_co-spacing---space--28) 0;
   padding: var(--_co-spacing---space--8) var(--_co-spacing---space--28);

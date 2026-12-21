@@ -2,6 +2,14 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.24.0 — 2026-12-21
+
+- New pages on staging, all on the CO system: Referral program (/referral-program), Legal directory (/legal-filings), Privacy policy, Terms of service. Legal pages share one layout (help topic layout + sticky table of contents); production URLs, SEO and JSON-LD carried over.
+- Inline text links site-wide: green text and a moving underline on hover (rich text, u-prose, c-link, footer legal links, c-inline-link).
+- New component: c-timeline (referral qualification steps).
+- u-prose gets real specificity for paragraph spacing; help-toc reads `data-creb-toc-loc` for analytics and long tables of contents scroll inside the rail.
+- Webflow: nav bar links (c-header__link, c-drawer__link) set to medium weight.
+
 ## 0.23.1 — 2026-12-21
 
 - Help hub topic cards: "View topic" now uses the shared 16px card CTA (`c-video-card__cta` + `c-video-card__arrow`, new combo `is-topic` for spacing), same as the Popular cards.
