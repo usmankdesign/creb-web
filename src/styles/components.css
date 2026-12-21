@@ -70,6 +70,13 @@
 
 /* Mega panel: caret at the trigger (--cx set by nav-menu.js), hover bridge,
    fade, hover open on pointer devices, click/keyboard open via .is-open. */
+/* Header over dark photo heroes (variant Overlay, white nav): black top bar
+   with light utility links, the same as the Dark variant. */
+.c-header[data-wf--header--variant="overlay"] .c-header__top { background-color: var(--_co-primitives---neutral--1000); }
+.c-header[data-wf--header--variant="overlay"] .c-header__top .c-header__utility-link { color: var(--_co-primitives---white-alpha--72); }
+.c-header[data-wf--header--variant="overlay"] .c-header__top .c-header__lang-btn { color: var(--_co-primitives---white-alpha--72); border-bottom-color: var(--_co-primitives---white-alpha--72); }
+.c-header[data-wf--header--variant="overlay"] .c-header__top :is(.c-header__utility-link:hover, .c-header__utility-link:focus-visible, .c-header__lang-btn:hover),
+.c-header[data-wf--header--variant="overlay"] .c-header__lang.is-open .c-header__lang-btn { color: var(--_co-primitives---neutral--0); border-bottom-color: var(--_co-primitives---neutral--0); }
 /* Header over stone heroes (variant Overlay Light): solid stone bar, so the
    hero's stripe artwork starts below the header instead of showing through it. */
 .c-header[data-wf--header--variant="overlay-light"] { background-color: var(--_co-theme---surface--subtle); }
