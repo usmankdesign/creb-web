@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.30.0 — 2026-12-21
+
+- Spec table variants: `c-spec is-grid` (two columns, one on phones, rule head across both) and `is-grid is-stack` (term above a left-aligned value). Used on /is-creb-legit for "CREB at a glance" and Key terms, as in the v2 artifact.
+- Webflow (dev): the Offers menu lists both offers in one column (new combo `c-header__group.is-next`, `space/32` above the second group).
+
 ## 0.29.0 — 2026-12-21
 
 - Section nav / table of contents: scroll-spy rewritten. The active link follows the last section whose top has passed 30% of the viewport, the final sections light up at the bottom of the page, a clicked link is marked at once, and every section nav on a page works (before, only the first one did, and the active section was lost when the 5% detection band fell between sections).
