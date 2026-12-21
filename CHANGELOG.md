@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.28.1 — 2026-12-21
+
+- Trend chart: round axis steps (0, 10, 20, 30), first and last date labels no longer clipped, the event label flips left when it would overflow, hover dots now show, every date label shown above 420px wide.
+
 ## 0.28.0 — 2026-12-21
 
 - New module `ui/trend-chart` (`data-creb="trend"`): an interactive line chart drawn from the data table inside it, so the chart and the "View the data behind this chart" table can never disagree. Hover, tap or arrow keys move a live readout between dates; Escape or leaving the chart restores the summary. It redraws at its real width (labels stay legible on phones), shows every other date label on narrow screens, and supports a dashed event marker. Styles in bond.css; smoke-tested.

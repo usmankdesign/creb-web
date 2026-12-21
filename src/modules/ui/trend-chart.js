@@ -22,7 +22,7 @@
    ========================================================================== */
 
 var NS = 'http://www.w3.org/2000/svg';
-var PAD_L = 36, PAD_R = 12, PAD_T = 16, PAD_B = 32;
+var PAD_L = 36, PAD_R = 20, PAD_T = 16, PAD_B = 32;
 var MONTHS = { jan: 'Jan', feb: 'Feb', mar: 'Mar', apr: 'Apr', may: 'May', jun: 'Jun', jul: 'Jul', aug: 'Aug', sep: 'Sep', oct: 'Oct', nov: 'Nov', dec: 'Dec' };
 
 function el(name, attrs, parent) {
@@ -45,11 +45,13 @@ function shortDate(label) {
   return m ? (MONTHS[m[1].toLowerCase()] || m[1]) + ' ' + m[2].slice(2) : label;
 }
 
-function niceMax(v) {
+/* Round tick step (1, 2 or 5 × 10^n) giving about four intervals */
+function niceStep(v) {
   if (v <= 0) return 1;
-  var p = Math.pow(10, Math.floor(Math.log10(v)));
-  var steps = [1, 2, 2.5, 5, 10];
-  for (var i = 0; i < steps.length; i++) if (steps[i] * p >= v) return steps[i] * p;
+  var raw = v / 4;
+  var p = Math.pow(10, Math.floor(Math.log10(raw)));
+  var steps = [1, 2, 5, 10];
+  for (var i = 0; i < steps.length; i++) if (steps[i] * p >= raw) return steps[i] * p;
   return 10 * p;
 }
 
@@ -91,33 +93,37 @@ function build(fig) {
     W = Math.max(280, Math.round(plot.clientWidth || 640));
     H = W < 520 ? 240 : 300;
     iw = W - PAD_L - PAD_R; ih = H - PAD_T - PAD_B;
-    var compact = W < 520;
+    var compact = W < 420;
     var max = 0;
     d.series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null && v > max) max = v; }); });
-    top = niceMax(max / scale * 1.05);
-    var tickStep = top / 4;
+    var tickStep = niceStep(max / scale);
+    var ticks = Math.max(1, Math.ceil((max / scale) / tickStep));
+    top = tickStep * ticks;
 
     svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'c-trend__svg', 'aria-hidden': 'true', focusable: 'false' });
 
     var grid = el('g', { class: 'c-trend__grid' }, svg);
-    for (var t = 0; t <= 4; t++) {
-      var gy = PAD_T + ih - (ih * t) / 4;
+    for (var t = 0; t <= ticks; t++) {
+      var gy = PAD_T + ih - (ih * t) / ticks;
       el('line', { x1: PAD_L, x2: W - PAD_R, y1: gy, y2: gy }, grid);
       var lab = el('text', { x: PAD_L - 8, y: gy + 4, 'text-anchor': 'end', class: 'c-trend__tick' }, grid);
       lab.textContent = String(Math.round(tickStep * t * 100) / 100);
     }
     d.labels.forEach(function (l, i) {
       if (compact && i % 2) return;
-      var tx = el('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', class: 'c-trend__tick' }, grid);
+      var anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+      var tx = el('text', { x: i === 0 ? x(i) - 4 : (i === n - 1 ? x(i) + 4 : x(i)), y: H - 10, 'text-anchor': anchor, class: 'c-trend__tick' }, grid);
       tx.textContent = compact ? shortDate(l).replace(' ', '\u2019') : shortDate(l);
     });
 
+    var mt = null, mx = 0;
     var markAt = parseFloat(fig.getAttribute('data-creb-trend-mark-at'));
     if (!isNaN(markAt)) {
-      var mx = PAD_L + (iw * markAt) / (n - 1);
+      mx = PAD_L + (iw * markAt) / (n - 1);
       el('line', { x1: mx, x2: mx, y1: PAD_T, y2: PAD_T + ih, class: 'c-trend__mark' }, svg);
-      var mt = el('text', { x: mx + 6, y: PAD_T + 10, class: 'c-trend__mark-label' }, svg);
+      mt = el('text', { x: mx + 6, y: PAD_T + 10, class: 'c-trend__mark-label' }, svg);
       mt.textContent = fig.getAttribute('data-creb-trend-mark') || '';
+
     }
 
     guide = el('line', { x1: 0, x2: 0, y1: PAD_T, y2: PAD_T + ih, class: 'c-trend__guide' }, svg);
@@ -134,6 +140,9 @@ function build(fig) {
 
     plot.innerHTML = '';
     plot.appendChild(svg);
+    if (mt && mt.getComputedTextLength && mx + 6 + mt.getComputedTextLength() > W - 2) {
+      mt.setAttribute('x', mx - 6); mt.setAttribute('text-anchor', 'end');
+    }
     if (!plot.hasAttribute('tabindex')) plot.setAttribute('tabindex', '0');
 
     if (current >= 0) show(current);
@@ -146,8 +155,8 @@ function build(fig) {
     fig.classList.add('is-active');
     d.series.forEach(function (s, si) {
       var v = s.values[i];
-      if (v === null) { dots[si].setAttribute('opacity', '0'); return; }
-      dots[si].setAttribute('opacity', '1');
+      if (v === null) { dots[si].style.opacity = '0'; return; }
+      dots[si].style.opacity = '1';
       dots[si].setAttribute('cx', x(i)); dots[si].setAttribute('cy', y(v));
     });
     if (readout) {
@@ -165,7 +174,7 @@ function build(fig) {
   var initial = readout ? readout.textContent : '';
   function reset() {
     fig.classList.remove('is-active');
-    dots.forEach(function (dt) { dt.setAttribute('opacity', '0'); });
+    dots.forEach(function (dt) { dt.style.opacity = '0'; });
     current = -1;
     if (readout) readout.textContent = initial;
   }
