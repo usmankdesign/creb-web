@@ -347,6 +347,44 @@ const FULL_PAGE = `
   await new Promise((r) => setTimeout(r, 450));
   assert.deepStrictEqual(perr, [], 'Page bundle errors: ' + perr.join(' | '));
 
+  // Help Center page: search suggestions, table of contents, link override, share
+  {
+    const HELP = `
+      <div data-creb="help-search" role="search"><input id="hq" data-creb-search-input><ul id="hr" data-creb-search-results hidden></ul></div>
+      <div data-creb="help-index"><a data-creb-item href="/help/withdrawal-timeline"><div data-creb-title>How long do withdrawals take?</div><div data-creb-text>Most arrive in 5 to 6 business days.</div><div data-creb-topic>Withdrawals</div></a><a data-creb-item href="/help/lock-up"><div data-creb-title>Is there a lock-up period?</div><div data-creb-text>No.</div><div data-creb-topic>Withdrawals</div></a></div>
+      <aside data-creb-toc-box><nav id="toc" data-creb="section-nav" data-creb-toc></nav></aside>
+      <section id="liquidity" data-creb-toc-target><h2 data-creb-toc-label>Liquidity</h2></section>
+      <section id="how-to-withdraw" data-creb-toc-target><h2 data-creb-toc-label>How to withdraw</h2></section>
+      <a id="ov" href="/help/sec-qualified" data-creb-href="/is-creb-legit">Card</a>
+      <a id="ovb" href="/help" data-creb-href-base="/help-topic/" data-creb-href="withdrawals">Topic</a>
+      <a id="ovx" href="/help/x" data-creb-href="">Card</a>
+      <aside data-creb="share"><a id="fb" data-share="facebook" href="#">f</a><a id="cp" data-share="copy" href="#">c</a><span id="st" data-share-status></span></aside>`;
+    const h = load(HELP, 'https://crebonds.webflow.io/help/withdrawal-timeline?utm_source=x#top');
+    const hd = h.d;
+    const toc = hd.querySelectorAll('#toc a');
+    assert.strictEqual(toc.length, 2, 'Help: TOC built from targets');
+    assert.strictEqual(toc[1].getAttribute('href'), '#how-to-withdraw', 'Help: TOC link target');
+    assert.strictEqual(toc[0].textContent, 'Liquidity', 'Help: TOC label');
+    assert.strictEqual(hd.getElementById('ov').getAttribute('href'), '/is-creb-legit', 'Help: card link override');
+    assert.strictEqual(hd.getElementById('ovb').getAttribute('href'), '/help-topic/withdrawals', 'Help: base + slug override');
+    assert.strictEqual(hd.getElementById('ovx').getAttribute('href'), '/help/x', 'Help: empty override ignored');
+    assert.strictEqual(hd.getElementById('fb').getAttribute('href'), 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://crebonds.webflow.io/help/withdrawal-timeline'), 'Help: share URL has no query or hash');
+    const q = hd.getElementById('hq');
+    q.value = 'withdraw';
+    q.dispatchEvent(new h.w.Event('input', { bubbles: true }));
+    const res = hd.querySelectorAll('#hr .c-help-search__result');
+    assert.strictEqual(res.length, 2, 'Help: two suggestions');
+    assert.strictEqual(hd.getElementById('hr').hidden, false, 'Help: results shown');
+    assert.strictEqual(q.getAttribute('aria-expanded'), 'true', 'Help: combobox expanded');
+    q.value = 'zzz';
+    q.dispatchEvent(new h.w.Event('input', { bubbles: true }));
+    assert.ok(hd.querySelector('#hr .c-help-search__empty'), 'Help: empty state offers contact');
+    q.dispatchEvent(new h.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.strictEqual(hd.getElementById('hr').hidden, true, 'Help: Escape closes');
+    await new Promise((r) => setTimeout(r, 50));
+    assert.deepStrictEqual(h.errors, [], 'Help page errors: ' + h.errors.join(' | '));
+  }
+
   console.log('✓ Smoke test passed — empty page clean, all modules initialise and respond');
   process.exit(0);
 })().catch((err) => {

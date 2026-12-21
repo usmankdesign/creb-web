@@ -59,3 +59,29 @@ console.log('✓ Unit tests passed — calculator maths, token generation');
   assert.strictEqual(b('a@b.co', 'https://app.compoundbanc.com/signup', ''), 'https://app.compoundbanc.com/signup', 'signup url without email param');
   assert.strictEqual(b('a+b@c.co', 'https://app.compoundbanc.com/signup', 'email'), 'https://app.compoundbanc.com/signup?email=a%2Bb%40c.co', 'signup url with encoded email');
 }
+
+// Help Center: search ranking, link override, share URL
+{
+  const bundle = (f) => { const o = esbuild.buildSync({ entryPoints: [path.join(root, f)], bundle: true, format: 'cjs', platform: 'node', write: false }); const mm = { exports: {} }; new Function('module', 'exports', 'require', o.outputFiles[0].text)(mm, mm.exports, require); return mm.exports; };
+  const { search } = bundle('src/modules/ui/help-search.js');
+  const idx = [
+    { href: '/help/a', title: 'How long do withdrawals take?', topic: 'Withdrawals', t: 'how long do withdrawals take?', p: 'withdrawals', x: 'most arrive in 5 to 6 business days' },
+    { href: '/help/b', title: 'Can I withdraw at any time?', topic: 'Withdrawals', t: 'can i withdraw at any time?', p: 'withdrawals', x: 'yes no lock-up' },
+    { href: '/help/c', title: 'What tax forms will I get?', topic: 'Tax Forms', t: 'what tax forms will i get?', p: 'tax forms', x: '1099-int for interest' }
+  ];
+  assert.deepStrictEqual(search(idx, 'withdrawal').map((r) => r.href), ['/help/a', '/help/b'], 'search: title matches, shorter title breaks ties');
+  assert.deepStrictEqual(search(idx, '1099').map((r) => r.href), ['/help/c'], 'search: excerpt match');
+  assert.deepStrictEqual(search(idx, 'withdraw tax'), [], 'search: every word must match');
+  assert.deepStrictEqual(search(idx, '  '), [], 'search: blank query');
+  const { resolveHref, safeHref } = bundle('src/modules/ui/href-override.js');
+  assert.strictEqual(safeHref('/is-creb-legit'), '/is-creb-legit', 'href: root-relative path');
+  assert.strictEqual(safeHref('//evil.com'), '', 'href: protocol-relative rejected');
+  assert.strictEqual(safeHref('javascript:alert(1)'), '', 'href: javascript rejected');
+  assert.strictEqual(resolveHref('withdrawals', '/help-topic/'), '/help-topic/withdrawals', 'href: base + slug');
+  assert.strictEqual(resolveHref('../x', '/help-topic/'), '', 'href: unsafe slug rejected');
+  const { pageUrl } = bundle('src/modules/ui/share.js');
+  const fakeDoc = (href) => ({ querySelector: () => (href ? { getAttribute: () => href } : null) });
+  assert.strictEqual(pageUrl(fakeDoc('https://compoundrealestatebonds.com/help/a'), {}), 'https://compoundrealestatebonds.com/help/a', 'share: canonical wins');
+  assert.strictEqual(pageUrl(fakeDoc(null), { origin: 'https://x.com', pathname: '/help/a' }), 'https://x.com/help/a', 'share: no query string or hash');
+  console.log('✓ Unit tests passed — Help Center search, links, share');
+}

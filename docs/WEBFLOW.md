@@ -129,3 +129,24 @@ From the IRA v1.0 artifact. Production slug and title kept (Group A). Duplicated
 - Sections: stone hero `#top`; Main offices `#locations` (two `c-office` cards, HQ and Boca Raton photos as managed assets); Investor inquiries `#inquiries` on stone (three `c-card`s); Media inquiries `#media` (one `c-card is-subtle`). Edge rule: every section is `is-edge-t is-edge-b` because the backgrounds alternate stone / white / stone / white / footer.
 - Tracking: phone links `data-cta="phone"`, Calendly links `data-cta="book_meeting" data-dest="calendly"`, press email `data-cta="email"`, each with `data-loc`.
 - ⚑ The HQ phone shows 561-600-0707, flagged in the artifact as "confirm". Confirm before launch.
+
+## Help Center (`/help`, `/help-topic/{slug}`, `/help/{slug}`)
+
+Built 21 Dec 2026 (v0.23.0) from the three Help artifacts. Header **Overlay Light** on all three; stone hero with the artifact stripes (asset `contact-hero-stripes.webp`).
+
+**CMS (dev mirrors production slugs and field slugs):**
+- Help Topics (`help-topic`, 18): name, subtitle, group (option: CREB 101, The Bond, Accounts, Moving Money, Security & Safety, Regulation & Documents, Taxes, Support), sort-order, seo-title, meta-description, **sections** (multi-ref to Help Sections, new on dev; ⚑ add to production in the migration). Keep `sections` in the same order as each section's sort-order.
+- Help Articles (`help`, 83): excerpt, body, primary-topic, topics, published, updated, image, read-time, popular, popular-order, card-title, card-text, card-link (path that overrides the card link, e.g. `/is-creb-legit`), seo-title, meta-description.
+- Help Sections (`help-sections`, 31): topic, sort-order, articles. Template is `noindex` (head code); never link to it.
+
+**Hub `/help`:** hero (centred copy + search), tabs (`c-subnav is-page`, anchors = group ids), Popular (articles with `popular` on, sort `popular-order`, limit 3), eight `c-help-group` blocks each with a Help Topics list filtered by group and sorted by sort-order, hidden search index (all articles). To add a topic: create it with the right group and sort-order; it appears automatically. To change Popular: toggle `popular` and set `popular-order`.
+
+**Topic template:** breadcrumb (Help Center › name), title, subtitle; sections list from the topic's `sections`; inside each, the section's `articles` as FAQ items (question = article name, answer = excerpt, "Read more" = article page). Table of contents is built by JS from the section headings.
+
+**Article template:** breadcrumb (Help Center › primary topic › name; the topic link is set by `ui/href-override` from the bound primary-topic slug, falls back to /help), title, published date, share rail, rich text body. Tables in bodies are embeds: `<div class="c-table"><table>…</table></div>`.
+
+**SEO:** hub title/description/schema copied from production; templates use `{{seo-title}} | CREB Help Center` and the meta-description field; JSON-LD (CollectionPage / Article + BreadcrumbList) in each template's head code.
+
+**Tracking:** `data-section` help_hero, help_popular, help_topics, help_topic_hero, help_topic_body, help_article_hero, help_article_body; `data-loc` help_tabs, help_popular, help_topics, help_search, help_toc, help_topic_answer, help_breadcrumb, help_share.
+
+⚑ Content flags carried over from production: several articles still contain `[CONFIRM]` placeholders; `what-is-a-bond` mentions a "$10 face value"; read times are 1 min in the CMS (the artifact showed 4); the artifact's "Is CREB legit?" popular card uses the `sec-qualified` article with card-link `/is-creb-legit`.

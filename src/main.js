@@ -41,6 +41,10 @@ import { initStarRating } from './modules/ui/star-rating.js';
 import { initGuidePopup } from './modules/ui/guide-popup.js';
 import { initMeters } from './modules/ui/meter.js';
 import { initSectionNav } from './modules/ui/section-nav.js';
+import { initHelpSearch } from './modules/ui/help-search.js';
+import { initHelpToc } from './modules/ui/help-toc.js';
+import { initShare } from './modules/ui/share.js';
+import { initHrefOverride } from './modules/ui/href-override.js';
 
 // Calculators
 import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
@@ -74,7 +78,11 @@ export var MODULES = [
   ['star-rating',     initStarRating],
   ['guide-popup',     initGuidePopup],
   ['meters',          initMeters],
+  ['href-override',   initHrefOverride],
+  ['help-toc',        initHelpToc],
   ['section-nav',     initSectionNav],
+  ['help-search',     initHelpSearch],
+  ['share',           initShare],
   ['hero-calculator', initHeroCalculator]
 ];
 

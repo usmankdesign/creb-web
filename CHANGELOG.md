@@ -2,6 +2,14 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.23.0 — 2026-12-21
+
+- Help Center. New modules: `ui/help-search` (instant suggestions from the hidden article index, ARIA combobox, keyboard, empty state to Contact), `ui/help-toc` (topic page table of contents from section headings, then `ui/section-nav` marks the active one), `ui/share` (Facebook / X / LinkedIn share links from the canonical URL without query or hash; copy link with a live status), `ui/href-override` (`data-creb-href` path override for CMS cards; `data-creb-href-base` + slug for referenced items).
+- `styles/help.css`: search input and suggestions, card text clamp, topic card and "Read more" hovers, TOC links, share buttons, article rich text (serif h2, accent bullets, stone tables). Reduced motion respected.
+- Tests: unit (search ranking, safe hrefs, share URL) and a Help page smoke test.
+- Webflow (no build): `/help` hub, Help Topic and Help Article templates, Help Sections noindex, new Help Topics `sections` field; all text CTAs (`c-link`, `c-text-link`) medium weight; Contact card text `t-body`.
+- Spec 3.21.0.
+
 ## 0.22.0 — 2026-12-21
 
 - New module `ui/related`: on a CMS template, the related collection list (`data-creb="related"`, `data-creb-max`) drops the item whose link is the current page and hides anything past `max`. Webflow's API can't filter "not the current item", so the list fetches one extra.

@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Help Center (/help, /help-topic/*, /help/*) — what Webflow classes can't express
+   Layout, colour and type live on the Webflow classes (docs/WEBFLOW.md):
+   c-help-search, c-help-group, c-help-topic(s), c-help-layout, c-help-toc,
+   c-help-section, c-help-article, c-help-share, c-breadcrumb.
+   This file adds: the search input (a plain DOM input, no Webflow class),
+   suggestion rows, line clamps, hover and active states, anchor offsets,
+   the table of contents links (written by ui/help-toc) and the article
+   rich text (headings, bullets, tables).
+   ========================================================================== */
+
+/* Search — input is a DOM element so it needs no Webflow form wrapper */
+.c-help-search__input {
+  display: block;
+  width: 100%;
+  height: var(--_co-spacing---space--56);
+  margin: 0;
+  padding: 0 var(--_co-spacing---space--16) 0 var(--_co-spacing---space--48);
+  border: 1px solid var(--_co-theme---border--control);
+  border-radius: var(--_co-shape---radius--sm);
+  background-color: var(--_co-theme---surface--page);
+  box-shadow: var(--_co-effects---shadow--ring);
+  font-family: var(--_co-typography---family--text);
+  font-size: var(--_co-typography---size--body);
+  line-height: var(--_co-typography---leading--ui);
+  color: var(--_co-theme---text--primary);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
+}
+.c-help-search__input::placeholder { color: var(--_co-theme---text--tertiary); opacity: 1; }
+.c-help-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.c-help-search__input:hover { border-color: var(--_co-theme---border--strong); }
+.c-help-search__input:focus,
+.c-help-search__input:focus-visible { outline: none; border-color: var(--_co-theme---border--strong); box-shadow: 0 0 0 3px var(--_co-theme---focus--ring); }
+.c-help-search__results { box-shadow: var(--_co-effects---shadow--card); }
+.c-help-search__results[hidden] { display: none; }
+.c-help-search__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_co-spacing---space--2);
+  padding: var(--_co-spacing---space--10) var(--_co-spacing---space--12);
+  border-radius: var(--_co-shape---radius--xs);
+  color: var(--_co-theme---text--primary);
+  text-decoration: none;
+}
+.c-help-search__result:hover,
+.c-help-search__result.is-active { background-color: var(--_co-theme---surface--subtle); }
+.c-help-search__result-title { font-size: var(--_co-typography---size--body); line-height: var(--_co-typography---leading--ui); }
+.c-help-search__result-topic { font-size: var(--_co-typography---size--body-sm); color: var(--_co-theme---text--tertiary); }
+.c-help-search__empty {
+  padding: var(--_co-spacing---space--10) var(--_co-spacing---space--12);
+  font-size: var(--_co-typography---size--body-sm);
+  color: var(--_co-theme---text--secondary);
+}
+
+/* Popular cards: two-line clamp on the card text */
+.c-video-card__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: var(--_co-spacing---space--8) 0 0;
+}
+
+/* Anchor targets clear the sticky tabs */
+.c-help-group,
+.c-help-section { scroll-margin-top: var(--_co-spacing---space--80); }
+.c-help-section:last-child { padding-bottom: 0; }
+
+/* Topic cards and "Read more" links: title turns accent, arrow nudges right */
+.c-help-topic h3 { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-help-topic .c-arrow-link__icon,
+.c-help-more .c-arrow-link__icon { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-help-topic:hover h3,
+.c-help-topic:focus-visible h3 { color: var(--_co-theme---text--accent); }
+.c-help-topic:hover .c-arrow-link__icon,
+.c-help-more:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--4)); }
+
+/* Table of contents links (written by ui/help-toc, marked by ui/section-nav) */
+.c-help-toc__link {
+  display: block;
+  margin-left: -1px;
+  padding: var(--_co-spacing---space--8) 0 var(--_co-spacing---space--8) var(--_co-spacing---space--16);
+  border-left: 1px solid transparent;
+  font-size: var(--_co-typography---size--ui);
+  line-height: var(--_co-typography---leading--ui);
+  color: var(--_co-theme---text--secondary);
+  text-decoration: none;
+  transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
+}
+.c-help-toc__link:hover { color: var(--_co-theme---text--primary); }
+.c-help-toc__link.is-active { color: var(--_co-theme---text--primary); border-left-color: var(--_co-theme---text--primary); }
+
+/* Share buttons */
+.c-help-share__list .c-iconbtn { display: inline-flex; align-items: center; justify-content: center; }
+.c-help-share__list svg { display: block; width: var(--_co-spacing---space--14); height: var(--_co-spacing---space--14); }
+
+/* Article rich text */
+.c-help-article__body { color: var(--_co-theme---text--secondary); }
+.c-help-article__body > :first-child { margin-top: 0; }
+.c-help-article__body h2 {
+  margin-top: var(--_co-spacing---space--48);
+  margin-bottom: 0;
+  font-family: var(--_co-typography---family--display);
+  font-size: var(--_co-typography---size--h4);
+  font-weight: 400;
+  line-height: var(--_co-typography---leading--h4);
+  color: var(--_co-theme---text--primary);
+}
+.c-help-article__body h3 {
+  margin-top: var(--_co-spacing---space--32);
+  font-family: var(--_co-typography---family--display);
+  font-size: var(--_co-typography---size--h5);
+  font-weight: 400;
+  line-height: var(--_co-typography---leading--h5);
+}
+.c-help-article__body ul { list-style: none; padding-left: var(--_co-spacing---space--20); }
+.c-help-article__body ul > li { position: relative; }
+.c-help-article__body ul > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--_co-spacing---space--16));
+  top: 0.68em;
+  width: var(--_co-spacing---space--5);
+  height: var(--_co-spacing---space--5);
+  border-radius: 50%;
+  background-color: var(--_co-theme---text--accent);
+}
+.c-help-article__body a { color: var(--_co-theme---text--primary); text-decoration: underline; text-underline-offset: 0.18em; }
+.c-help-article__body .c-table {
+  margin: var(--_co-spacing---space--28) 0;
+  padding: var(--_co-spacing---space--8) var(--_co-spacing---space--28);
+  border-radius: var(--_co-shape---radius--tile);
+  background-color: var(--_co-theme---surface--subtle);
+  overflow-x: auto;
+}
+.c-help-article__body .c-table table { font-size: var(--_co-typography---size--body); }
+.c-help-article__body .c-table th {
+  padding: var(--_co-spacing---space--20) var(--_co-spacing---space--16) var(--_co-spacing---space--12) 0;
+  border-bottom: 1px solid var(--_co-theme---border--rule);
+  font-size: var(--_co-typography---size--label);
+  font-weight: var(--_co-typography---weight--medium);
+  text-transform: uppercase;
+  letter-spacing: var(--_co-typography---tracking--caps);
+  color: var(--_co-theme---text--accent);
+}
+.c-help-article__body .c-table td {
+  padding: var(--_co-spacing---space--20) var(--_co-spacing---space--16) var(--_co-spacing---space--20) 0;
+  font-weight: var(--_co-typography---weight--medium);
+  color: var(--_co-theme---text--primary);
+}
+.c-help-article__body .c-table tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 767px) {
+  .c-help-article__body .c-table { padding: var(--_co-spacing---space--4) var(--_co-spacing---space--16); border-radius: var(--_co-shape---radius--lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-help-search__input,
+  .c-help-topic h3,
+  .c-help-topic .c-arrow-link__icon,
+  .c-help-more .c-arrow-link__icon,
+  .c-help-toc__link { transition: none; }
+  .c-help-topic:hover .c-arrow-link__icon,
+  .c-help-more:hover .c-arrow-link__icon { transform: none; }
+}
