@@ -72,11 +72,12 @@ export const CONFIG = {
 
   // See a demo pages (/see-a-demo, /see-a-demo/library, /explore-product).
   // assets: tour data, app screens and voice-over clips, served from this repo
-  // by jsDelivr at a pinned tag (images and short audio only, never video).
+  // by jsDelivr at the pinned commit that added them (images and short audio
+  // only, never video). New assets = new commit, then update this line.
   // videos: Wistia media IDs (Ramp hosts its demo videos on Wistia). Empty =
   // the player shows its poster and a "coming soon" note instead of playing.
   demo: {
-    assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@v0.36.0/assets/demo/',
+    assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@1cc0d0647ead1e2198ab05a4a26b8a05ae6a86b7/assets/demo/',
     wistiaScript: 'https://fast.wistia.com/assets/external/E-v1.js',
     videos: {
       lib_full: '', lib_onboarding: '', lib_invest: '', lib_withdraw: '',
