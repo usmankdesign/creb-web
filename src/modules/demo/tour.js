@@ -37,7 +37,7 @@ function start(root, T) {
   root.classList.add('c-tour');
   document.documentElement.classList.add('is-tour-page');
   var brand = $('.c-tour-bar__brand a');
-  if (logo) { logo.classList.add('c-tour-bar__logo'); brand.appendChild(logo); } else brand.textContent = 'CREB';
+  if (logo) { logo.classList.add('c-tour-bar__logo'); brand.textContent = ''; brand.appendChild(logo); } else brand.textContent = 'CREB';
   var els = {
     bar: $('.c-tour-bar'), main: $('.c-tour-main'), frame: $('.c-tour-frame'), screen: $('.c-tour-screen'),
     spot: $('.c-tour-spot'), hit: $('.c-tour-hit'), tip: $('.c-tip'), modal: $('.c-tour-modal'), card: $('.c-tour-card'),

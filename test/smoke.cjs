@@ -439,6 +439,7 @@ const FULL_PAGE = `
     const td = tp.d;
     assert.ok(td.querySelector('.c-tour-bar') && td.querySelector('.c-tour-frame'), 'Tour: shell built');
     assert.ok(td.querySelector('.c-tour-bar__brand img[data-tour-logo]'), 'Tour: Webflow logo moved into the bar');
+    assert.ok(!/__LOGO__/.test(td.querySelector('.c-tour-bar__brand').textContent), 'Tour: no logo placeholder text');
     assert.strictEqual(td.querySelectorAll('[data-set-tour]').length, 3, 'Tour: three parts');
     await new Promise((r) => setTimeout(r, 30));
     td.querySelector('.c-tour-screen').dispatchEvent(new tp.w.Event('load'));
