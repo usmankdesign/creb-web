@@ -77,7 +77,7 @@ export const CONFIG = {
   // videos: Wistia media IDs (Ramp hosts its demo videos on Wistia). Empty =
   // the player shows its poster and a "coming soon" note instead of playing.
   demo: {
-    assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@a9bf2e9fd5a075bc1871ed66fd914f28b305e047/assets/demo/',
+    assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@be57b8a55a90d572eadfc0b4096f05a2729e6dda/assets/demo/',
     wistiaScript: 'https://fast.wistia.com/assets/external/E-v1.js',
     videos: { lib_full:'pg6nzhp7hd', lib_onboarding:'frpirvapef', lib_invest:'3d6i5tys88', lib_withdraw:'519vyfnq5y', tour_onboarding_web:'frpirvapef', tour_invest_web:'3d6i5tys88', tour_withdraw_web:'519vyfnq5y', tour_onboarding_mobile:'2vxkddpxca', tour_invest_mobile:'usw7w3qabx', tour_withdraw_mobile:'4eth3oom5v' },
     // Tour email screen: the email goes to Webflow Forms (the form on the
