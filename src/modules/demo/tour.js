@@ -110,6 +110,12 @@ function start(root, T) {
     var dock = narrow() || state.docked;
     root.classList.toggle('is-docked', !!(dock && state.mode === 'interactive'));
     if (narrow() && state.mode === 'interactive' && !(step() && step().type)) h -= (els.tip.offsetHeight || 200) + 8;
+    // Phones, phone view: keep the frame (and its 11px bezel) clear of the
+    // round progress launcher pinned in the right-hand gutter.
+    if (mob && window.innerWidth < 768) {
+      var lb = els.launch && els.launch.offsetWidth;
+      if (lb) w = Math.min(w, window.innerWidth - 2 * (lb + (parseFloat(getComputedStyle(els.launch).right) || 0) + 6));
+    }
     var fw = Math.min(w - (mob ? 22 : 0), h * ratio, 1480), fh = fw / ratio;
     els.frame.style.width = Math.round(fw) + 'px';
     els.frame.style.height = Math.round(fh) + 'px';
@@ -339,7 +345,9 @@ function start(root, T) {
     var pct = progress(), C = 2 * Math.PI * 13;
     $('.c-launch__val').style.strokeDasharray = C;
     $('.c-launch__val').style.strokeDashoffset = C * (1 - pct / 100);
-    $('.c-launch__pct').textContent = pct + '%';
+    var pctEl = $('.c-launch__pct');
+    pctEl.textContent = pct + '%';
+    pctEl.classList.toggle('is-full', pct >= 100); // three digits: smaller so it stays inside the ring
     $('.c-panel-tour__fill').style.width = pct + '%';
     $('[data-pct]').textContent = pct + '% complete';
     var html = Object.keys(T.tours).map(function (t, k) {

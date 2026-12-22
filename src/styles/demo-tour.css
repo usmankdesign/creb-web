@@ -131,11 +131,13 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
 
 /* ---------- Checklist launcher ---------- */
 .c-launch { position: fixed; right: var(--_co-spacing---space--20); bottom: var(--_co-spacing---space--20); z-index: 28; display: inline-flex; align-items: center; gap: var(--_co-spacing---space--12); height: var(--_co-spacing---space--56); padding: 0 var(--_co-spacing---space--9) 0 var(--_co-spacing---space--24); border: 0; border-radius: var(--_co-shape---radius--pill); background: var(--_co-primitives---ink--950); color: var(--_co-primitives---neutral--0); cursor: pointer; box-shadow: var(--_co-effects---shadow--sheet); font-size: var(--_co-typography---size--body); font-weight: var(--_co-typography---weight--medium); }
-.c-launch__ring { width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); }
+.c-launch__ring { flex: none; width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); }
+.c-launch:focus-visible { outline: 2px solid var(--_co-theme---action--bright); outline-offset: 2px; }
 .c-launch__ring circle { fill: none; stroke-width: 3; }
 .c-launch__track { stroke: color-mix(in srgb, var(--_co-primitives---neutral--0) 22%, transparent); }
 .c-launch__val { stroke: var(--_co-theme---action--bright); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset var(--_co-effects---duration--slow) var(--_co-effects---ease--standard); }
 .c-launch__pct { font-size: var(--_co-typography---size--tag); fill: currentColor; font-weight: var(--_co-typography---weight--medium); }
+.c-launch__pct.is-full { font-size: var(--_co-typography---size--micro); }
 
 .c-panel-tour { position: fixed; right: var(--_co-spacing---space--20); bottom: calc(var(--_co-spacing---space--80) + var(--_co-spacing---space--8)); z-index: 29; width: calc(var(--_co-spacing---space--160) * 2 + var(--_co-spacing---space--40)); max-width: calc(100vw - var(--_co-spacing---space--40)); max-height: calc(100vh - var(--_co-spacing---space--160) - var(--_co-spacing---space--10)); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--_co-shape---radius--lg); background: var(--_co-theme---surface--page); box-shadow: var(--_co-effects---shadow--sheet), 0 0 0 1px var(--_co-theme---border--subtle); opacity: 0; transform: translateY(var(--_co-spacing---space--8)); pointer-events: none; transition: opacity var(--_co-effects---duration--base) var(--_co-effects---ease--standard), transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
 .c-panel-tour.is-open { opacity: 1; transform: none; pointer-events: auto; }
@@ -182,7 +184,11 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
   .c-tour-main { justify-content: flex-start; padding-top: var(--_co-spacing---space--16); }
   .c-tip { left: var(--_co-spacing---space--12) !important; right: var(--_co-spacing---space--12); top: auto !important; bottom: var(--_co-spacing---space--12); width: auto; max-width: none; }
   .c-tip__caret { display: none; }
-  .c-launch { right: var(--_co-spacing---space--12); bottom: auto; top: calc(var(--tour-bar-h, calc(var(--_co-spacing---space--56) + var(--_co-spacing---space--48))) + var(--_co-spacing---space--12)); height: var(--_co-spacing---space--40); padding-left: var(--_co-spacing---space--14); }
+  /* Phones: the launcher is a round 44px progress ring (touch-target size),
+     pinned top-right in the gutter beside the phone frame (tour.js keeps the
+     frame clear of it). */
+  .c-launch { right: var(--_co-spacing---space--10); bottom: auto; top: calc(var(--tour-bar-h, calc(var(--_co-spacing---space--56) + var(--_co-spacing---space--48))) + var(--_co-spacing---space--12)); width: calc(var(--_co-spacing---space--40) + var(--_co-spacing---space--4)); height: calc(var(--_co-spacing---space--40) + var(--_co-spacing---space--4)); padding: 0; gap: 0; justify-content: center; border-radius: 50%; }
+  .c-launch__ring { width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); }
   .c-launch__label { display: none; }
   .c-panel-tour { right: var(--_co-spacing---space--12); left: var(--_co-spacing---space--12); width: auto; max-width: none; bottom: auto; top: calc(var(--tour-bar-h, calc(var(--_co-spacing---space--56) + var(--_co-spacing---space--48))) + var(--_co-spacing---space--56)); max-height: calc(100dvh - var(--tour-bar-h, calc(var(--_co-spacing---space--56) + var(--_co-spacing---space--48))) - var(--_co-spacing---space--72)); }
   .c-tour-card { padding: var(--_co-spacing---space--28) var(--_co-spacing---space--24); }

@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.1 — 2026-12-23
+
+- Tour on phones: the progress launcher is a round 44px ring in the right-hand gutter (was a lopsided pill clipping the phone frame); the phone frame now always leaves room for it. "100%" uses a smaller label so it stays inside the ring.
+- See a Demo card titles use `size/title-sm` (combo `c-demo-card__title`, all three cards); Video library heading is larger on phones (midway between `size/h2` and `size/h3`). Both set in Webflow.
+
 ## 0.38.0 — 2026-12-23
 
 - Header: Log in is a plain text link, new See a demo outline button (`c-header__demo`) sits between it and Open account. Drawer gets the same (`c-drawer__demo`, Log in as text). Resources dropdown and drawer list See a demo.
