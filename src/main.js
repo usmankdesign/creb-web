@@ -40,6 +40,8 @@ import { initReadMore } from './modules/ui/read-more.js';
 import { initStarRating } from './modules/ui/star-rating.js';
 import { initGuidePopup } from './modules/ui/guide-popup.js';
 import { initMeters } from './modules/ui/meter.js';
+import { initVideoLibrary } from './modules/demo/video-library.js';
+import { initTour } from './modules/demo/tour.js';
 import { initTrendCharts } from './modules/ui/trend-chart.js';
 import { initSectionNav } from './modules/ui/section-nav.js';
 import { initHelpSearch } from './modules/ui/help-search.js';
@@ -80,6 +82,8 @@ export var MODULES = [
   ['star-rating',     initStarRating],
   ['guide-popup',     initGuidePopup],
   ['meters',          initMeters],
+  ['video-library',   initVideoLibrary],
+  ['tour',            initTour],
   ['trend-charts',    initTrendCharts],
   ['help-toc',        initHelpToc],
   ['section-nav',     initSectionNav],

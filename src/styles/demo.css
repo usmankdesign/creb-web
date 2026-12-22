@@ -1,0 +1,82 @@
+/* ==========================================================================
+   See a demo (/see-a-demo) and Platform videos (/see-a-demo/library)
+   What Webflow classes can't express: hover and focus states, transforms,
+   the 1280px laptop step, press-logo sizing overrides, reduced motion, and
+   the video pop-up that modules/demo/video-library.js builds at runtime.
+   Layout, colour and type live on the Webflow classes (docs/WEBFLOW.md).
+   ========================================================================== */
+
+/* Back link */
+.c-demo__back svg { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-demo__back:hover { color: var(--_co-theme---text--accent); }
+.c-demo__back:hover svg { transform: translateX(calc(-1 * var(--_co-spacing---space--3))); }
+
+/* Cards */
+.c-demo-card.is-row { transition: background-color var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+.c-demo-card.is-row:hover { background-color: var(--_co-theme---surface--muted); }
+.c-demo-card.is-row:focus-visible,
+.c-vitem:focus-visible,
+.c-vthumb:focus-visible { outline: 2px solid var(--_co-theme---text--primary); outline-offset: 3px; }
+.c-demo-thumb__img,
+.c-vthumb__img { transition: transform var(--_co-effects---duration--slow) var(--_co-effects---ease--standard); }
+.c-demo-card:hover .c-demo-thumb__img,
+.c-vthumb:hover .c-vthumb__img,
+.c-vitem:hover .c-vthumb__img { transform: scale(1.03); }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .c-demo__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--_co-spacing---space--20); }
+  .c-demo-thumb { flex-basis: 42%; }
+  .c-demo-card.is-row .c-demo-card__copy { padding: var(--_co-spacing---space--20); }
+}
+
+/* Clock icon before a duration (also used by the tour) */
+.c-timemeta { display: inline-flex; align-items: center; gap: var(--_co-spacing---space--6); }
+.c-timemeta .c-clock { flex: none; }
+
+/* Arrow link beside a button */
+.c-vfeature__actions .c-arrow-link .c-arrow-link__icon { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-vfeature__actions .c-arrow-link:hover .c-arrow-link__icon { transform: translateX(var(--_co-spacing---space--3)); }
+
+/* Support rows on the dark team card: translucent panels, white-on-green icons */
+.c-vcta .c-support__link { background-color: var(--_co-theme---surface--glass); border-color: var(--_co-primitives---white-alpha--12); transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-vcta .c-support__link:hover { background-color: var(--_co-primitives---white-alpha--12); border-color: var(--_co-primitives---white-alpha--20); }
+.c-vcta .c-support__icon { background-color: var(--_co-primitives---green--600); color: var(--_co-primitives---neutral--0); }
+
+/* Press logos at the foot of the demo pages: smaller, as Ramp */
+.c-demo-logos { --_co-spacing---press--logo-h: var(--_co-spacing---space--24); --_co-spacing---press--h: var(--_co-spacing---space--40); --_co-spacing---press--logo-px: var(--_co-spacing---space--32); --_co-spacing---press--mq-mt: var(--_co-spacing---space--20); }
+@media (max-width: 767px) { .c-demo-logos { --_co-spacing---press--logo-h: var(--_co-spacing---space--22); --_co-spacing---press--logo-px: var(--_co-spacing---space--20); } }
+
+/* ---------- Video player (utils/video.js) ---------- */
+.c-video-player { position: relative; overflow: hidden; background: var(--_co-primitives---ink--950); }
+.c-video-player__embed { position: absolute; inset: 0; }
+.c-video-player__empty { position: absolute; inset: 0; display: grid; place-items: center; }
+.c-video-player__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.c-video-player__soon { position: relative; margin: 0; padding: var(--_co-spacing---space--8) var(--_co-spacing---space--16); border-radius: var(--_co-shape---radius--pill); background: var(--_co-theme---surface--page); color: var(--_co-theme---text--primary); }
+
+/* ---------- Video pop-up (modules/demo/video-library.js) ---------- */
+.c-vmodal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--_co-spacing---space--24); background: color-mix(in srgb, var(--_co-primitives---ink--950) 55%, transparent); -webkit-backdrop-filter: var(--_co-effects---filter--backdrop); backdrop-filter: var(--_co-effects---filter--backdrop); opacity: 0; transition: opacity var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+.c-vmodal[hidden] { display: none; }
+.c-vmodal.is-shown { opacity: 1; }
+.c-vmodal__card { width: min(calc(var(--_co-spacing---space--160) * 6 + var(--_co-spacing---space--112)), 100%); max-height: calc(100vh - var(--_co-spacing---space--48)); overflow: auto; padding: var(--_co-spacing---space--24); border-radius: var(--_co-shape---radius--xl); background: var(--_co-theme---surface--page); box-shadow: var(--_co-effects---shadow--sheet); transform: translateY(var(--_co-spacing---space--12)) scale(.98); transition: transform var(--_co-effects---duration--slow) var(--_co-effects---ease--standard); }
+.c-vmodal.is-shown .c-vmodal__card { transform: none; }
+.c-vmodal__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--_co-spacing---space--16); }
+.c-vm__meta { margin: 0; }
+.c-vmodal__close { appearance: none; flex: none; border: 0; cursor: pointer; width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); border-radius: 50%; display: grid; place-items: center; background: var(--_co-theme---surface--subtle); color: var(--_co-theme---text--primary); }
+.c-vmodal__close:hover { background: var(--_co-theme---surface--muted); }
+.c-vmodal__close:focus-visible, .c-vmodal__chapter:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 2px; }
+.c-vmodal__stage { aspect-ratio: 16 / 9; margin-top: var(--_co-spacing---space--16); border-radius: var(--_co-shape---radius--md); }
+.c-vmodal__chapters { display: flex; flex-wrap: wrap; gap: var(--_co-spacing---space--8); margin-top: var(--_co-spacing---space--16); }
+.c-vmodal__chapters[hidden] { display: none; }
+.c-vmodal__chapter { appearance: none; cursor: pointer; height: var(--_co-spacing---space--36); padding: 0 var(--_co-spacing---space--14); border-radius: var(--_co-shape---radius--pill); border: 1px solid var(--_co-theme---border--default); background: var(--_co-theme---surface--page); font: inherit; font-size: var(--_co-typography---size--body-sm); color: var(--_co-theme---text--secondary); }
+.c-vmodal__chapter time { margin-right: var(--_co-spacing---space--6); color: var(--_co-theme---text--tertiary); font-variant-numeric: tabular-nums; }
+.c-vmodal__chapter:hover, .c-vmodal__chapter.is-active { border-color: var(--_co-theme---text--primary); color: var(--_co-theme---text--primary); }
+.c-vmodal__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--_co-spacing---space--16); flex-wrap: wrap; margin-top: var(--_co-spacing---space--20); padding-top: var(--_co-spacing---space--20); border-top: 1px solid var(--_co-theme---border--hairline); }
+.c-vmodal__foot p { margin: 0; font-size: var(--_co-typography---size--fine); color: var(--_co-theme---text--fine); }
+@media (max-width: 767px) {
+  .c-vmodal { padding: 0; align-items: end; }
+  .c-vmodal__card { border-radius: var(--_co-shape---radius--xl) var(--_co-shape---radius--xl) 0 0; padding: var(--_co-spacing---space--16); }
+  .c-vmodal__foot { flex-direction: column; align-items: stretch; }
+  .c-vmodal__foot .c-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-demo *, .c-vlib *, .c-vmodal, .c-vmodal * { transition: none !important; }
+}

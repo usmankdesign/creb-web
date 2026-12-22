@@ -2,6 +2,14 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.36.0 — 2026-12-23
+
+- See a demo, Platform videos and Interactive platform tour, built from the artifacts in the Ramp pattern. Slugs match Ramp: `/see-a-demo`, `/see-a-demo/library`, `/explore-product`.
+- New module `demo/video-library`: any `[data-creb-video="full|onboarding|invest|withdraw"]` opens a pop-up player with chapters and "Up next".
+- New module `demo/tour`: the interactive tour mounts on `[data-creb="tour"]`, loads `assets/demo/tour/tour.json`, app screens and voice-over clips from this repo, and moves the Webflow email screen (`[data-tour-gate]`) into its pop-up. The email goes to Webflow Forms, and to Klaviyo on live hosts once `CONFIG.demo.leadListId` is set.
+- New util `video`: one interface over Wistia (Ramp's host for its demo videos). IDs live in `CONFIG.demo.videos`; empty IDs show the poster and "Video coming soon".
+- Styles `demo.css`, `demo-tour.css`. Assets `assets/demo/` (images and short audio only; videos are never served from jsDelivr).
+
 ## 0.35.2 — 2026-12-21
 
 - Spec tables: a legend directly under a rule head gets 14px top/bottom padding and 14px between items (fixes the cramped Assets list on /is-creb-legit).

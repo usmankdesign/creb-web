@@ -417,6 +417,35 @@ const FULL_PAGE = `
     assert.deepStrictEqual(h.errors, [], 'Help page errors: ' + h.errors.join(' | '));
   }
 
+
+  // 3. Demo pages: video pop-up and interactive tour (modules/demo)
+  {
+    const lib = load('<button id="vb" data-creb-video="invest"><img src="x.webp" alt=""></button>', 'https://crebonds.webflow.io/see-a-demo/library');
+    lib.d.getElementById('vb').click();
+    const vm = lib.d.querySelector('.c-vmodal');
+    assert.ok(vm && !vm.hidden, 'Demo: video pop-up opens');
+    assert.strictEqual(lib.d.getElementById('vm-title').textContent, 'Invest', 'Demo: video title');
+    assert.strictEqual(vm.querySelectorAll('.c-vmodal__chapter').length, 3, 'Demo: chapters listed');
+    assert.strictEqual(vm.querySelector('.c-vm__next').textContent, 'Next: Withdraw', 'Demo: up next');
+    assert.ok(vm.querySelector('.c-video-player__soon'), 'Demo: no Wistia ID shows coming soon');
+    lib.d.dispatchEvent(new lib.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.ok(vm.hidden, 'Demo: Escape closes the pop-up');
+    assert.ok(lib.w.dataLayer.some((e) => e.event === 'video_open'), 'Demo: video_open event');
+
+    const tourData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'demo', 'tour', 'tour.json'), 'utf8'));
+    const tp = load('<div data-creb="tour"><img data-tour-logo src="logo.svg" alt="CREB"><div data-tour-gate class="w-form"><form><input type="email" name="email"><p data-tour-gate-error hidden>Enter a valid email address.</p><button type="submit">Go</button></form></div></div>',
+      'https://crebonds.webflow.io/explore-product', (w) => { w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(tourData) }); });
+    await new Promise((r) => setTimeout(r, 30));
+    const td = tp.d;
+    assert.ok(td.querySelector('.c-tour-bar') && td.querySelector('.c-tour-frame'), 'Tour: shell built');
+    assert.ok(td.querySelector('.c-tour-bar__brand img[data-tour-logo]'), 'Tour: Webflow logo moved into the bar');
+    assert.strictEqual(td.querySelectorAll('[data-set-tour]').length, 3, 'Tour: three parts');
+    await new Promise((r) => setTimeout(r, 30));
+    td.querySelector('.c-tour-screen').dispatchEvent(new tp.w.Event('load'));
+    await new Promise((r) => setTimeout(r, 30));
+    assert.deepStrictEqual(tp.errors, [], 'Tour errors: ' + tp.errors.join(' | '));
+  }
+
   console.log('✓ Smoke test passed — empty page clean, all modules initialise and respond');
   process.exit(0);
 })().catch((err) => {

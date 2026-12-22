@@ -70,6 +70,26 @@ export const CONFIG = {
     emailParam: ''
   },
 
+  // See a demo pages (/see-a-demo, /see-a-demo/library, /explore-product).
+  // assets: tour data, app screens and voice-over clips, served from this repo
+  // by jsDelivr at a pinned tag (images and short audio only, never video).
+  // videos: Wistia media IDs (Ramp hosts its demo videos on Wistia). Empty =
+  // the player shows its poster and a "coming soon" note instead of playing.
+  demo: {
+    assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@v0.36.0/assets/demo/',
+    wistiaScript: 'https://fast.wistia.com/assets/external/E-v1.js',
+    videos: {
+      lib_full: '', lib_onboarding: '', lib_invest: '', lib_withdraw: '',
+      tour_onboarding_web: '', tour_invest_web: '',
+      tour_onboarding_mobile: '', tour_invest_mobile: ''
+    },
+    // Tour email screen: the email goes to Webflow Forms (the form on the
+    // page) and, on liveHosts only, to this Klaviyo list. Empty = Webflow only.
+    leadListId: '',
+    leadSource: 'Platform tour',
+    liveHosts: ['compoundrealestatebonds.com', 'www.compoundrealestatebonds.com']
+  },
+
   // Calculator rates (nominal annual rates)
   rates: {
     creb: 0.085,     // CREB headline rate — used by both calculators
