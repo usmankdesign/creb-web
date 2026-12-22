@@ -80,13 +80,14 @@ export const CONFIG = {
     assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@1cc0d0647ead1e2198ab05a4a26b8a05ae6a86b7/assets/demo/',
     wistiaScript: 'https://fast.wistia.com/assets/external/E-v1.js',
     videos: {
-      lib_full: '', lib_onboarding: '', lib_invest: '', lib_withdraw: '',
-      tour_onboarding_web: '', tour_invest_web: '',
-      tour_onboarding_mobile: '', tour_invest_mobile: ''
+      // Wistia account usmankdesign, folder "CREB See a Demo" (v4as44gtu1)
+      lib_full: 'hxuhrlxxfq', lib_onboarding: 'aq1nm29tju', lib_invest: '93kfxjsgai', lib_withdraw: 'rt2qezyzsv',
+      tour_onboarding_web: '1cmunzdtpl', tour_invest_web: '0zoywgrtnw',
+      tour_onboarding_mobile: 'o5if3l6v6b', tour_invest_mobile: 'hyhrloj3gi'
     },
     // Tour email screen: the email goes to Webflow Forms (the form on the
     // page) and, on liveHosts only, to this Klaviyo list. Empty = Webflow only.
-    leadListId: '',
+    leadListId: 'WQjH3H', // Klaviyo list "CREB_Webflow_Platform Tour Leads" (created 23 Dec 2026)
     leadSource: 'Platform tour',
     liveHosts: ['compoundrealestatebonds.com', 'www.compoundrealestatebonds.com']
   },

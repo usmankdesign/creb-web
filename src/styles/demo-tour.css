@@ -111,6 +111,9 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
 
 /* ---------- Email gate ---------- */
 .c-tour.is-gated .c-launch, .c-tour.is-gated .c-panel-tour { display: none; }
+/* Trustpilot chip on the gate: larger, as the homepage hero pill (sizes via the chip's own tokens) */
+.c-gate__trust { --_co-spacing---trust--h: var(--_co-spacing---space--32); --_co-spacing---trust--logo-h: var(--_co-spacing---space--18); --_co-typography---size--trust: var(--_co-typography---size--body-sm); box-shadow: none; }
+.c-gate[hidden] { display: none; }
 .c-gate__input::placeholder { color: var(--_co-theme---text--tertiary); }
 .c-gate__input:focus { outline: none; border-color: var(--_co-theme---text--primary); }
 .c-gate__input[aria-invalid="true"] { border-color: var(--_co-theme---text--error); }

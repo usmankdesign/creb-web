@@ -7,7 +7,9 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 - See a demo, Platform videos and Interactive platform tour, built from the artifacts in the Ramp pattern. Slugs match Ramp: `/see-a-demo`, `/see-a-demo/library`, `/explore-product`.
 - New module `demo/video-library`: any `[data-creb-video="full|onboarding|invest|withdraw"]` opens a pop-up player with chapters and "Up next".
 - New module `demo/tour`: the interactive tour mounts on `[data-creb="tour"]`, loads `assets/demo/tour/tour.json`, app screens and voice-over clips from this repo (jsDelivr, pinned to commit 1cc0d06), and moves the Webflow email screen (`[data-tour-gate]`) into its pop-up. The email goes to Webflow Forms, and to Klaviyo on live hosts once `CONFIG.demo.leadListId` is set.
-- New util `video`: one interface over Wistia (Ramp's host for its demo videos). IDs live in `CONFIG.demo.videos`; empty IDs show the poster and "Video coming soon".
+- New util `video`: one interface over Wistia (Ramp's host for its demo videos). The eight videos are uploaded to Wistia (folder "CREB See a Demo") and their IDs are in `CONFIG.demo.videos`; an empty ID shows the poster and "Video coming soon".
+- Tour emails: Webflow Forms (form "Platform tour") plus Klaviyo list `CREB_Webflow_Platform Tour Leads` (`CONFIG.demo.leadListId`), Klaviyo only on the live domain.
+- Webflow (dev site): the three pages are built on design-system classes with every spacing, colour, radius and type value bound to CO variables; new asset `compound-reb-wordmark-dark.svg`.
 - Styles `demo.css`, `demo-tour.css`. Assets `assets/demo/` (images and short audio only; videos are never served from jsDelivr).
 
 ## 0.35.2 — 2026-12-21
