@@ -1,7 +1,7 @@
 /* ==========================================================================
    Logo marquee ("As featured in")
    Markup:
-     <div data-creb="marquee" data-creb-speed="40">   (seconds per loop, optional)
+     <div data-creb="marquee" data-creb-speed="40">   (seconds per logo set, optional; default 40)
        <div class="c-marquee__track" data-marquee-track> …logos… </div>
      </div>
    The logo set is first repeated until it is at least as wide as the bar, then
@@ -15,8 +15,7 @@ export function initMarquee() {
     var track = root.querySelector('[data-marquee-track]');
     if (!track || track.getAttribute('data-creb-cloned') === 'true') return;
 
-    var speed = parseFloat(root.getAttribute('data-creb-speed'));
-    if (speed > 0) root.style.setProperty('--creb-marquee-speed', speed + 's');
+    var speed = parseFloat(root.getAttribute('data-creb-speed')) || 40; // seconds per logo set
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
@@ -35,6 +34,8 @@ export function initMarquee() {
     var reps = setW > 0 ? Math.min(Math.ceil(need / setW), 8) : 1;
     for (var r = 1; r < reps; r++) copy(items);
     copy(Array.prototype.slice.call(track.children));
+    // Keep the same pace however many repeats were added: the loop time grows with the run length.
+    root.style.setProperty('--creb-marquee-speed', (speed * reps) + 's');
     track.setAttribute('data-creb-cloned', 'true');
   });
 }

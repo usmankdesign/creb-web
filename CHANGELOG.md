@@ -4,6 +4,8 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 
 ## 0.37.0 — 2026-12-23
 
+- Marquee pace: `data-creb-speed` is now seconds per logo set, so repeating a short set no longer speeds the strip up (demo pages move at the homepage pace again, about 5x slower than the last build).
+- See a Demo: below desktop, the Investor Relations card moves after the tour and videos cards (`order` on `c-demo-card.is-call`, medium and down).
 - New token `mask/fade-x`. The demo pages' press strip fades out at the left and right edges.
 - Marquee fix: with few logos (demo pages), one copy of the set was narrower than the bar, so the strip ran empty after each loop. The module now repeats the set until it covers the bar before duplicating it.
 
