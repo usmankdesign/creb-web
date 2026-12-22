@@ -8,7 +8,7 @@ CSS='''*{margin:0;box-sizing:border-box}body{width:1600px;height:900px;overflow:
 .web img,.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ph{position:absolute;left:1180px;top:140px;width:320px;height:672px;border-radius:52px;background:#0d1714;padding:11px;box-shadow:0 30px 70px rgba(0,20,16,.28)}
 .ph img{border-radius:42px}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,36,30,0) 40%,rgba(18,36,30,.42) 72%,rgba(18,36,30,.78) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 72%,rgba(0,0,0,.78) 100%)}
 .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%)}.halo{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-88px 0 0 -88px;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .btn{position:relative;width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,20,16,.25)}.btn svg{margin-left:6px}'''
 with sync_playwright() as p:
@@ -17,7 +17,7 @@ with sync_playwright() as p:
         open('th/p.html','w').write(f'<style>{CSS}</style><div class="web"><img src="{S}web/{w}.webp"></div><div class="ph"><img src="{S}mobile/{m}.webp"></div><div class="shade"></div>'); pg.goto('file:///home/claude/vid/th/p.html')
         pg.wait_for_timeout(500); pg.screenshot(path=f'th/{k}.png')
     pg.set_viewport_size({'width':1280,'height':1160})
-    open('th/p.html','w').write(f'<style>{CSS} body{{width:1280px;height:1160px}} .z{{position:absolute;left:-60px;top:140px;width:1900px;height:1069px;border-radius:0;overflow:hidden}} .z img{{width:100%;height:100%;object-fit:cover;object-position:top}} .shade{{background:linear-gradient(180deg,rgba(18,36,30,0) 45%,rgba(18,36,30,.5) 78%,rgba(18,36,30,.85) 100%)}} .play{{top:44%}}</style><div class="z"><img src="{S}web/03_purchase_50.webp"></div><div class="shade"></div>'); pg.goto('file:///home/claude/vid/th/p.html')
+    open('th/p.html','w').write(f'<style>{CSS} body{{width:1280px;height:1160px}} .z{{position:absolute;left:-60px;top:140px;width:1900px;height:1069px;border-radius:0;overflow:hidden}} .z img{{width:100%;height:100%;object-fit:cover;object-position:top}} .shade{{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.85) 100%)}} .play{{top:44%}}</style><div class="z"><img src="{S}web/03_purchase_50.webp"></div><div class="shade"></div>'); pg.goto('file:///home/claude/vid/th/p.html')
     pg.wait_for_timeout(500); pg.screenshot(path='th/video.png'); b.close()
 import cv2
 for k in list(SETS)+['video']:

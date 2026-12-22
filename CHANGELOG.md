@@ -10,7 +10,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 ## 0.36.1 — 2026-12-23
 
 - Demo videos re-recorded from the current interactive tour (web and mobile, all three parts plus the full walkthrough): logo intro, title card in the site design language (no logo on the card), voice-over per step. New Wistia IDs in `CONFIG.demo.videos`; Withdraw now has its own tour video.
-- Chapters and lengths updated (`tour.json` videoMeta, video library). Thumbnails rebuilt in the original style (web screen card, phone mockup, dark overlay, play button) without titles, lengths or pills; new tour posters.
+- Chapters and lengths updated (`tour.json` videoMeta, video library). Thumbnails rebuilt in the original style (web screen card, phone mockup, black overlay) without titles, lengths or pills; new tour posters.
 - Build scripts in `tools/demo-video/`.
 
 ## 0.36.0 — 2026-12-23
