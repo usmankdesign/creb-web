@@ -14,10 +14,10 @@ CSS='''*{margin:0;box-sizing:border-box}body{width:1600px;height:900px;overflow:
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1600,'height':900})
     for k,(w,m) in SETS.items():
-        open('th/p.html','w').write(f'<style>{CSS}</style><div class="web"><img src="{S}web/{w}.webp"></div><div class="ph"><img src="{S}mobile/{m}.webp"></div><div class="shade"></div>{PLAY}'); pg.goto('file:///home/claude/vid/th/p.html')
+        open('th/p.html','w').write(f'<style>{CSS}</style><div class="web"><img src="{S}web/{w}.webp"></div><div class="ph"><img src="{S}mobile/{m}.webp"></div><div class="shade"></div>'); pg.goto('file:///home/claude/vid/th/p.html')
         pg.wait_for_timeout(500); pg.screenshot(path=f'th/{k}.png')
     pg.set_viewport_size({'width':1280,'height':1160})
-    open('th/p.html','w').write(f'<style>{CSS} body{{width:1280px;height:1160px}} .z{{position:absolute;left:-60px;top:140px;width:1900px;height:1069px;border-radius:0;overflow:hidden}} .z img{{width:100%;height:100%;object-fit:cover;object-position:top}} .shade{{background:linear-gradient(180deg,rgba(18,36,30,0) 45%,rgba(18,36,30,.5) 78%,rgba(18,36,30,.85) 100%)}} .play{{top:44%}}</style><div class="z"><img src="{S}web/03_purchase_50.webp"></div><div class="shade"></div>{PLAY}'); pg.goto('file:///home/claude/vid/th/p.html')
+    open('th/p.html','w').write(f'<style>{CSS} body{{width:1280px;height:1160px}} .z{{position:absolute;left:-60px;top:140px;width:1900px;height:1069px;border-radius:0;overflow:hidden}} .z img{{width:100%;height:100%;object-fit:cover;object-position:top}} .shade{{background:linear-gradient(180deg,rgba(18,36,30,0) 45%,rgba(18,36,30,.5) 78%,rgba(18,36,30,.85) 100%)}} .play{{top:44%}}</style><div class="z"><img src="{S}web/03_purchase_50.webp"></div><div class="shade"></div>'); pg.goto('file:///home/claude/vid/th/p.html')
     pg.wait_for_timeout(500); pg.screenshot(path='th/video.png'); b.close()
 import cv2
 for k in list(SETS)+['video']:

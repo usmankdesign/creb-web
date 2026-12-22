@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.36.2 — 2026-12-23
+
+- Videos re-recorded full-bleed: the app screen fills the whole web frame (no stone margin); title-card text balanced over two lines. New Wistia IDs.
+- Play button on thumbnails is now live markup (`c-play`, Webflow) with a Ramp-style hover in `demo.css`: frosted white disc, on hover an ink disc with a `action/bright` ring and icon. Thumbnails no longer bake in a play button.
+
 ## 0.36.1 — 2026-12-23
 
 - Demo videos re-recorded from the current interactive tour (web and mobile, all three parts plus the full walkthrough): logo intro, title card in the site design language (no logo on the card), voice-over per step. New Wistia IDs in `CONFIG.demo.videos`; Withdraw now has its own tour video.

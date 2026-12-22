@@ -80,5 +80,11 @@
   .c-vmodal__foot .c-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c-demo *, .c-vlib *, .c-vmodal, .c-vmodal * { transition: none !important; }
+  .c-demo *, .c-vlib *, .c-vmodal, .c-vmodal *, .c-play { transition: none !important; }
+  .c-vthumb:hover .c-play, .c-vitem:hover .c-play, .c-demo-card:hover .c-play { transform: none; }
 }
+
+/* Play button on video thumbnails (Ramp pattern): frosted white disc, on hover an ink disc with a bright ring and bright icon */
+.c-play { -webkit-backdrop-filter: var(--_co-effects---filter--backdrop); backdrop-filter: var(--_co-effects---filter--backdrop); box-shadow: 0 0 0 0 var(--_co-theme---action--bright); transition: background-color var(--_co-effects---duration--base) var(--_co-effects---ease--standard), color var(--_co-effects---duration--base) var(--_co-effects---ease--standard), box-shadow var(--_co-effects---duration--base) var(--_co-effects---ease--standard), transform var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
+.c-vthumb:hover .c-play, .c-vitem:hover .c-play, .c-demo-card:hover .c-play,
+.c-vthumb:focus-visible .c-play, .c-vitem:focus-visible .c-play, .c-demo-card:focus-visible .c-play { background-color: var(--_co-primitives---ink--950); color: var(--_co-theme---action--bright); box-shadow: 0 0 0 var(--_co-spacing---space--8) var(--_co-theme---action--bright); transform: scale(1.04); }

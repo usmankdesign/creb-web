@@ -427,7 +427,7 @@ const FULL_PAGE = `
     assert.strictEqual(lib.d.getElementById('vm-title').textContent, 'Invest', 'Demo: video title');
     assert.strictEqual(vm.querySelectorAll('.c-vmodal__chapter').length, 3, 'Demo: chapters listed');
     assert.strictEqual(vm.querySelector('.c-vm__next').textContent, 'Next: Withdraw', 'Demo: up next');
-    assert.ok(vm.querySelector('.wistia_embed.wistia_async_3d6i5tys88'), 'Demo: Invest plays from Wistia');
+    assert.ok(vm.querySelector('.wistia_embed.wistia_async_yjnv9fw8xn'), 'Demo: Invest plays from Wistia');
     lib.d.dispatchEvent(new lib.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     assert.ok(vm.hidden, 'Demo: Escape closes the pop-up');
     assert.ok(lib.w.dataLayer.some((e) => e.event === 'video_open'), 'Demo: video_open event');

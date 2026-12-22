@@ -79,7 +79,7 @@ export const CONFIG = {
   demo: {
     assets: 'https://cdn.jsdelivr.net/gh/usmankdesign/creb-web@be57b8a55a90d572eadfc0b4096f05a2729e6dda/assets/demo/',
     wistiaScript: 'https://fast.wistia.com/assets/external/E-v1.js',
-    videos: { lib_full:'pg6nzhp7hd', lib_onboarding:'frpirvapef', lib_invest:'3d6i5tys88', lib_withdraw:'519vyfnq5y', tour_onboarding_web:'frpirvapef', tour_invest_web:'3d6i5tys88', tour_withdraw_web:'519vyfnq5y', tour_onboarding_mobile:'2vxkddpxca', tour_invest_mobile:'usw7w3qabx', tour_withdraw_mobile:'4eth3oom5v' },
+    videos: { lib_full:'v83epchskb', lib_onboarding:'cf4ps170y9', lib_invest:'yjnv9fw8xn', lib_withdraw:'pe83vyxucu', tour_onboarding_web:'cf4ps170y9', tour_invest_web:'yjnv9fw8xn', tour_withdraw_web:'pe83vyxucu', tour_onboarding_mobile:'h0bd9yens7', tour_invest_mobile:'2mow0u1jjp', tour_withdraw_mobile:'29f366x6g5' },
     // Tour email screen: the email goes to Webflow Forms (the form on the
     // page) and, on liveHosts only, to this Klaviyo list. Empty = Webflow only.
     leadListId: 'WQjH3H', // Klaviyo list "CREB_Webflow_Platform Tour Leads" (created 23 Dec 2026)
