@@ -13,14 +13,12 @@ import { CONFIG } from '../../config.js';
 import { mountVideo } from '../../utils/video.js';
 
 var CLOCK = '<svg class="c-clock" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>';
-var OB = [['Intro', 0], ['Create your account', 15.67], ['Verify your identity', 47.77], ['Link your bank', 104.13]];
-var INV = [['Intro', 0], ['Your dashboard', 14.07], ['Buy bonds', 51.1]];
+// Chapter starts (seconds) from the video build (vid/compose.py meta.json).
 var VIDEOS = {
-  full: { title: 'The full walkthrough', part: 'Start here', len: '5:43', next: null,
-    chapters: OB.concat([['Invest', 178.18], ['Your dashboard', 192.25], ['Buy bonds', 229.28], ['Withdraw', 285.78]]) },
-  onboarding: { title: 'Onboarding', part: 'Part 1 of 3', len: '2:58', next: 'invest', chapters: OB },
-  invest: { title: 'Invest', part: 'Part 2 of 3', len: '1:48', next: 'withdraw', chapters: INV },
-  withdraw: { title: 'Withdraw', part: 'Part 3 of 3', len: '0:57', next: null, chapters: [] }
+  full: { title: 'The full walkthrough', part: 'Start here', len: '4:28', next: null, chapters: [["Intro", 0], ["Onboarding", 5.4], ["Create your account", 16.94], ["Verify your identity", 37.88], ["Link your bank", 80.7], ["Invest", 129.8], ["Your dashboard", 138.75], ["Buy bonds", 164.12], ["Withdraw", 216.05], ["Start a withdrawal", 226.44], ["Choose an amount", 237.7], ["Confirm and done", 249.65]] },
+  onboarding: { title: 'Onboarding', part: 'Part 1 of 3', len: '2:07', next: 'invest', chapters: [["Intro", 0], ["Create your account", 13.74], ["Verify your identity", 34.68], ["Link your bank", 77.5]] },
+  invest: { title: 'Invest', part: 'Part 2 of 3', len: '1:28', next: 'withdraw', chapters: [["Intro", 0], ["Your dashboard", 11.15], ["Buy bonds", 36.52]] },
+  withdraw: { title: 'Withdraw', part: 'Part 3 of 3', len: '0:54', next: null, chapters: [["Intro", 0], ["Start a withdrawal", 12.59], ["Choose an amount", 23.84], ["Confirm and done", 35.8]] }
 };
 
 function dl(d) { (window.dataLayer = window.dataLayer || []).push(d); }
