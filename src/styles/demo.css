@@ -84,7 +84,7 @@
 }
 
 /* Play button on video thumbnails, as Ramp's: a frosted translucent disc with a lighter outer ring and a white play icon;
-   on hover the ring and icon turn action/bright and the disc goes ink. Colour change only (duration/base, linear), no scaling. */
+   on hover the ring and icon turn action/primary (brand green) and the disc goes ink. Colour change only (duration/base, linear), no scaling. */
 .c-play { -webkit-backdrop-filter: var(--_co-effects---filter--backdrop); backdrop-filter: var(--_co-effects---filter--backdrop); }
 .c-play__ring, .c-play__disc, .c-play__icon { transition: fill var(--_co-effects---duration--base) linear; }
 .c-play__ring { fill: var(--_co-primitives---white-alpha--40); }
@@ -93,6 +93,6 @@
 .c-vthumb:hover .c-play__ring, .c-vitem:hover .c-play__ring, .c-demo-card:hover .c-play__ring,
 .c-vthumb:hover .c-play__icon, .c-vitem:hover .c-play__icon, .c-demo-card:hover .c-play__icon,
 .c-vthumb:focus-visible .c-play__ring, .c-vitem:focus-visible .c-play__ring, .c-demo-card:focus-visible .c-play__ring,
-.c-vthumb:focus-visible .c-play__icon, .c-vitem:focus-visible .c-play__icon, .c-demo-card:focus-visible .c-play__icon { fill: var(--_co-theme---action--bright); }
+.c-vthumb:focus-visible .c-play__icon, .c-vitem:focus-visible .c-play__icon, .c-demo-card:focus-visible .c-play__icon { fill: var(--_co-theme---action--primary); }
 .c-vthumb:hover .c-play__disc, .c-vitem:hover .c-play__disc, .c-demo-card:hover .c-play__disc,
 .c-vthumb:focus-visible .c-play__disc, .c-vitem:focus-visible .c-play__disc, .c-demo-card:focus-visible .c-play__disc { fill: var(--_co-primitives---ink--950); }
