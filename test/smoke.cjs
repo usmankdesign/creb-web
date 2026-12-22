@@ -434,7 +434,7 @@ const FULL_PAGE = `
 
     const tourData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'demo', 'tour', 'tour.json'), 'utf8'));
     const tp = load('<div data-creb="tour"><img data-tour-logo src="logo.svg" alt="CREB"><div data-tour-gate class="w-form"><form><input type="email" name="email"><p data-tour-gate-error hidden>Enter a valid email address.</p><button type="submit">Go</button></form></div></div>',
-      'https://crebonds.webflow.io/explore-product', (w) => { w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(tourData) }); });
+      'https://crebonds.webflow.io/explore-platform', (w) => { w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(tourData) }); });
     await new Promise((r) => setTimeout(r, 30));
     const td = tp.d;
     assert.ok(td.querySelector('.c-tour-bar') && td.querySelector('.c-tour-frame'), 'Tour: shell built');

@@ -4,6 +4,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 
 ## 0.37.0 — 2026-12-23
 
+- Tour slug renamed `/explore-product` → `/explore-platform` (product → platform naming). The page was never on production, so no redirect is needed.
 - Marquee pace: `data-creb-speed` is now seconds per logo set, so repeating a short set no longer speeds the strip up (demo pages move at the homepage pace again, about 5x slower than the last build).
 - See a Demo: below desktop, the Investor Relations card moves after the tour and videos cards (`order` on `c-demo-card.is-call`, medium and down).
 - New token `mask/fade-x`. The demo pages' press strip fades out at the left and right edges.

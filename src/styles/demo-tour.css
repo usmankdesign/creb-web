@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Interactive platform tour (/explore-product) — modules/demo/tour.js
+   Interactive platform tour (/explore-platform) — modules/demo/tour.js
    Everything here styles markup the module builds at runtime (bar, frame,
    hotspot, step card, checklist, launcher, pop-up). The email screen is a
    Webflow block (c-gate, styled in Webflow); only its form states live here.

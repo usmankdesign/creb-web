@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DEMO — Interactive platform tour (/explore-product, Ramp pattern)
+   DEMO — Interactive platform tour (/explore-platform, Ramp pattern)
    Mount: [data-creb="tour"] (Webflow). The module builds the tour shell inside
    it; the only Webflow children it uses are:
      [data-tour-gate]  the email screen (Webflow form, Webflow Forms keeps the
