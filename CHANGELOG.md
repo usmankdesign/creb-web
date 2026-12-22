@@ -5,7 +5,7 @@ All notable changes to creb-web. Semver: major = renamed/removed tokens, minor =
 ## 0.36.2 — 2026-12-23
 
 - Videos re-recorded full-bleed: the app screen fills the whole web frame (no stone margin); title-card text balanced over two lines. New Wistia IDs.
-- Play button on thumbnails is now live markup (`c-play` > `__svg` with `__ring`, `__disc`, `__icon`), identical to Ramp: frosted disc with a lighter ring and white icon; on hover ring and icon turn `action/bright`, disc ink, 0.3s linear, no scaling. Thumbnails no longer bake in a play button.
+- Play button on thumbnails is now live markup (`c-play` > `__svg` with `__ring`, `__disc`, `__icon`), identical to Ramp: frosted disc with a lighter ring and white icon; on hover ring and icon turn `action/bright`, disc ink, duration/base linear, no scaling. Thumbnails no longer bake in a play button.
 
 ## 0.36.1 — 2026-12-23
 

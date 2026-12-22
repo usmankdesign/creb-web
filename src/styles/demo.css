@@ -84,9 +84,9 @@
 }
 
 /* Play button on video thumbnails, as Ramp's: a frosted translucent disc with a lighter outer ring and a white play icon;
-   on hover the ring and icon turn action/bright and the disc goes ink. Colour change only (0.3s linear), no scaling. */
+   on hover the ring and icon turn action/bright and the disc goes ink. Colour change only (duration/base, linear), no scaling. */
 .c-play { -webkit-backdrop-filter: var(--_co-effects---filter--backdrop); backdrop-filter: var(--_co-effects---filter--backdrop); }
-.c-play__ring, .c-play__disc, .c-play__icon { transition: fill .3s linear; }
+.c-play__ring, .c-play__disc, .c-play__icon { transition: fill var(--_co-effects---duration--base) linear; }
 .c-play__ring { fill: var(--_co-primitives---white-alpha--40); }
 .c-play__disc { fill: color-mix(in srgb, var(--_co-primitives---ink--950) 32%, transparent); }
 .c-play__icon { fill: var(--_co-primitives---neutral--0); }
