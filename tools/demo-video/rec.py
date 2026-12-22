@@ -8,9 +8,11 @@ with sync_playwright() as p:
     VIEWS=[v for v in (('web',(1920,1080),2),('mobile',(360,640),3)) if v[0] in sys.argv[1:]]
     for view,vp,dsf in VIEWS:
         ctx=b.new_context(viewport={'width':vp[0],'height':vp[1]},device_scale_factor=dsf)
-        ctx.add_init_script("localStorage.setItem('creb_tour_lead','true');localStorage.setItem('creb_tour_voice','false');localStorage.setItem('creb_tour_view','\"%s\"');" % view)
+        ctx.add_init_script("localStorage.setItem('creb_tour_voice','false');localStorage.setItem('creb_tour_view','\"%s\"');" % view)
         pg=ctx.new_page()
         pg.goto('https://crebonds.webflow.io/explore-product',wait_until='load',timeout=90000)
+        pg.wait_for_selector('.c-gate__input',timeout=30000)
+        pg.fill('.c-gate__input','tour-recording@example.com'); pg.evaluate("document.querySelector('.c-gate__form').requestSubmit()")
         pg.wait_for_selector('.c-tour-card [data-act="next"]',timeout=30000)
         pg.add_style_tag(content=HIDE); pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(800)
         for part in ('onboarding','invest','withdraw'):

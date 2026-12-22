@@ -55,7 +55,7 @@ function start(root, T) {
     tour: 'onboarding', i: 0, mode: 'interactive',
     view: narrow() ? 'mobile' : store.get('view', 'web'),
     seen: store.get('seen', {}),
-    lead: store.get('lead', false),
+    lead: false, // the email screen shows on every visit, like Ramp's
     voice: store.get('voice', true)
   };
   var q = new URLSearchParams(location.search);
@@ -247,7 +247,7 @@ function start(root, T) {
     });
   }
 
-  // Email gate before the first tour, like Ramp's. Remembered in this browser.
+  // Email gate before the tour on every visit, like Ramp's.
   // The gate is the Webflow block [data-tour-gate]: its form posts to Webflow
   // Forms as usual; this handler validates first and also sends the email to
   // Klaviyo (live hosts only, when CONFIG.demo.leadListId is set).
@@ -268,7 +268,7 @@ function start(root, T) {
     if (C.leadListId && C.liveHosts.indexOf(location.hostname) !== -1) {
       subscribeToList(C.leadListId, { email: v, properties: { lead_source: C.leadSource } }).catch(function () {});
     }
-    state.lead = true; store.set('lead', true);
+    state.lead = true;
     track('demo_lead', { demo_lead_source: 'tour_gate' });
     state.i = 0; speak(step()); // start the first clip inside the click so browsers allow sound
     setTimeout(render, 0);      // after Webflow's own submit handler has run
