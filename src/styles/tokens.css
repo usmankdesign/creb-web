@@ -475,6 +475,7 @@
   --_co-effects---filter--glass: blur(22px) saturate(1.2);
   --_co-effects---filter--backdrop: blur(6px);
   --_co-effects---mask--vignette: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 35%, #000 100%);
+  --_co-effects---mask--fade-x: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   /* CO Nav */
   --_co-nav---pad-x: max(var(--_co-spacing---chrome--gutter), calc((100% - var(--_co-spacing---chrome--max)) / 2 + var(--_co-spacing---chrome--gutter)));
   --_co-nav---gap: 20px;

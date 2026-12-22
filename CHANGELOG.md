@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.37.0 — 2026-12-23
+
+- New token `mask/fade-x`. The demo pages' press strip fades out at the left and right edges.
+- Marquee fix: with few logos (demo pages), one copy of the set was narrower than the bar, so the strip ran empty after each loop. The module now repeats the set until it covers the bar before duplicating it.
+
 ## 0.36.2 — 2026-12-23
 
 - Tour: the email screen now shows on every visit, like Ramp's (no longer remembered in the browser).

@@ -43,7 +43,8 @@
 .c-vcta .c-support__link:hover { background-color: var(--_co-primitives---white-alpha--12); border-color: var(--_co-primitives---white-alpha--20); }
 .c-vcta .c-support__icon { background-color: var(--_co-primitives---green--600); color: var(--_co-primitives---neutral--0); }
 
-/* Press logos at the foot of the demo pages: smaller, as Ramp */
+/* Press logos at the foot of the demo pages: smaller, as Ramp, faded at both ends */
+.c-press.is-demo .c-press__marquee { -webkit-mask-image: var(--_co-effects---mask--fade-x); mask-image: var(--_co-effects---mask--fade-x); }
 .c-press.is-demo { --_co-spacing---press--logo-h: var(--_co-spacing---space--24); --_co-spacing---press--h: var(--_co-spacing---space--40); --_co-spacing---press--logo-px: var(--_co-spacing---space--32); --_co-spacing---press--mq-mt: var(--_co-spacing---space--20); }
 @media (max-width: 767px) { .c-press.is-demo { --_co-spacing---press--logo-h: var(--_co-spacing---space--22); --_co-spacing---press--logo-px: var(--_co-spacing---space--20); } }
 
