@@ -71,7 +71,7 @@ export const CONFIG = {
   },
 
   // See a demo pages (/see-a-demo, /see-a-demo/library, /explore-platform).
-  // assets: tour data, app screens and voice-over clips, served from this repo
+  // assets: tour data, platform screens and voice-over clips, served from this repo
   // by jsDelivr at the pinned commit that added them (images and short audio
   // only, never video). New assets = new commit, then update this line.
   // videos: Wistia media IDs (Ramp hosts its demo videos on Wistia). Empty =

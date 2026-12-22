@@ -58,14 +58,16 @@
 .c-header__lang-btn:hover,
 .c-header__lang.is-open .c-header__lang-btn { color: var(--_co-theme---text--primary); border-bottom-color: var(--_co-theme---text--primary); }
 
+/* Header actions: Log in is a text link, See a demo the outline button,
+   Open account the filled one. Same order in the drawer (stacked). */
 .c-header__login,
-.c-header__cta { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
-@media screen and (min-width: 992px) {
-  .c-header__login:hover { background-color: var(--_co-theme---text--primary); border-color: var(--_co-theme---text--primary); color: var(--_co-theme---surface--page); }
-}
-@media screen and (max-width: 991px) {
-  .c-header__login:hover { text-decoration: underline; }
-}
+.c-header__demo,
+.c-header__cta,
+.c-drawer__demo { transition: background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-header__login:hover, .c-header__login:focus-visible,
+.c-drawer__login:hover, .c-drawer__login:focus-visible { text-decoration: underline; }
+.c-header__demo:hover, .c-header__demo:focus-visible,
+.c-drawer__demo:hover, .c-drawer__demo:focus-visible { background-color: var(--_co-theme---text--primary); border-color: var(--_co-theme---text--primary); color: var(--_co-theme---surface--page); }
 .c-header__cta:hover { background-color: var(--_co-theme---action--primary-hover); border-color: var(--_co-theme---action--primary-hover); }
 
 /* Mega panel: caret at the trigger (--cx set by nav-menu.js), hover bridge,

@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.0 — 2026-12-23
+
+- Header: Log in is a plain text link, new See a demo outline button (`c-header__demo`) sits between it and Open account. Drawer gets the same (`c-drawer__demo`, Log in as text). Resources dropdown and drawer list See a demo.
+- See a Demo: when the tour and videos cards stack (tablet and mobile), the text sits above the image.
+- Demo pages: "app" wording replaced with "platform" (tour card text, tour email screen, tour meta description, tour toolbar labels and screen alt text).
+
 ## 0.37.0 — 2026-12-23
 
 - Tour slug renamed `/explore-product` → `/explore-platform` (product → platform naming). The page was never on production, so no redirect is needed.

@@ -192,7 +192,7 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
   .c-tour *, .c-tour *::before, .c-tour *::after { animation: none !important; transition: none !important; }
 }
 
-/* Voice-over toggle: round button pinned to the bottom-left of the app screen. */
+/* Voice-over toggle: round button pinned to the bottom-left of the platform screen. */
 .c-voice-btn { position: absolute; left: var(--_co-spacing---space--16); bottom: var(--_co-spacing---space--16); z-index: 4; display: inline-flex; align-items: center; justify-content: center; width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); padding: 0; border: 0; border-radius: 50%; background: var(--_co-theme---surface--page); color: var(--_co-theme---text--primary); box-shadow: var(--_co-effects---shadow--ring-sm), 0 4px 14px var(--_co-primitives---ink-alpha--14); cursor: pointer; transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 .c-voice-btn:hover { background: var(--_co-primitives---stone--100); transform: scale(1.05); }
 .c-voice-btn:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 2px; }
