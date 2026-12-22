@@ -31,7 +31,7 @@ function start(root, T) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var gate = root.querySelector('[data-tour-gate]');
   var logo = root.querySelector('[data-tour-logo]');
-  if (gate) gate.remove();
+  if (gate) { gate.remove(); var gErr = gate.querySelector('[data-tour-gate-error]'); if (gErr) gErr.hidden = true; }
   if (logo) logo.remove();
   root.innerHTML = SHELL;
   root.classList.add('c-tour');
