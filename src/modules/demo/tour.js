@@ -107,6 +107,20 @@ function start(root, T) {
     var w = els.main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var extra = (els.note.offsetHeight ? els.note.offsetHeight + 14 : 0) + (state.mode === 'video' ? els.chapters.offsetHeight + 14 : 0);
     var h = els.main.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - extra - (mob ? 22 : 0);
+    // Phones, interactive phone view: the phone fills the width and the stage
+    // scrolls under a fixed bar and a fixed step card (scrollToSpot keeps the
+    // highlight in view). Elsewhere the frame is fitted to the stage.
+    var scroll = phoneScroll();
+    root.classList.toggle('is-scroll', scroll);
+    if (scroll) {
+      document.documentElement.style.setProperty('--tour-tip-h', (els.tip.hidden ? 0 : els.tip.offsetHeight) + 'px');
+      var sw = Math.round(w - 22);
+      els.frame.style.width = sw + 'px';
+      els.frame.style.height = Math.round(sw / ratio) + 'px';
+      document.documentElement.style.setProperty('--tour-bar-h', els.bar.offsetHeight + 'px');
+      root.classList.toggle('is-docked', state.mode === 'interactive');
+      return;
+    }
     var dock = narrow() || state.docked;
     root.classList.toggle('is-docked', !!(dock && state.mode === 'interactive'));
     if (narrow() && state.mode === 'interactive' && !(step() && step().type)) h -= (els.tip.offsetHeight || 200) + 8;
@@ -122,6 +136,20 @@ function start(root, T) {
     document.documentElement.style.setProperty('--tour-bar-h', els.bar.offsetHeight + 'px');
   }
 
+  function phoneScroll() { return window.innerWidth < 768 && state.view === 'mobile' && state.mode === 'interactive'; }
+  // Scroll the stage so the highlight sits in the middle of the area left
+  // between the bar and the step card (or near the top if it is taller).
+  function scrollToSpot(s) {
+    if (!phoneScroll() || !s || s.type) return;
+    var h = s.hotspot[state.view], main = els.main;
+    var reserve = parseFloat(getComputedStyle(main, '::after').height) || 0;
+    var view = main.clientHeight - reserve;
+    var top = els.frame.offsetTop + h.y / 100 * els.frame.offsetHeight;
+    var hh = h.h / 100 * els.frame.offsetHeight;
+    var y = hh + 32 > view ? top - 16 : top + hh / 2 - view / 2;
+    y = Math.max(0, Math.min(y, main.scrollHeight - main.clientHeight));
+    try { main.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { main.scrollTop = y; }
+  }
   function placeTip() {
     var s = step();
     if (!s || s.type || state.mode !== 'interactive') return;
@@ -248,7 +276,7 @@ function start(root, T) {
     els.tip.setAttribute('aria-labelledby', 'tip-title');
     els.tip.classList.remove('is-shown');
     requestAnimationFrame(function () {
-      size(); placeTip(); els.tip.classList.add('is-shown');
+      size(); placeTip(); els.tip.classList.add('is-shown'); scrollToSpot(s);
       setTimeout(placeTip, reduce ? 0 : 420);
     });
   }
@@ -274,6 +302,7 @@ function start(root, T) {
     if (C.leadListId && C.liveHosts.indexOf(location.hostname) !== -1) {
       subscribeToList(C.leadListId, { email: v, properties: { lead_source: C.leadSource } }).catch(function () {});
     }
+    if (i) i.blur(); // drop the keyboard (and any browser zoom) before the tour starts
     state.lead = true;
     track('demo_lead', { demo_lead_source: 'tour_gate' });
     state.i = 0; speak(step()); // start the first clip inside the click so browsers allow sound
@@ -448,7 +477,7 @@ function start(root, T) {
     clearTimeout(rt);
     rt = setTimeout(function () {
       if (narrow() && state.view !== 'mobile') { state.view = 'mobile'; render(); return; }
-      state.docked = false; size(); placeTip();
+      state.docked = false; size(); placeTip(); scrollToSpot(step());
     }, 80);
   });
 

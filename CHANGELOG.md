@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.2 — 2026-12-23
+
+- Tour on phones: the email field is 16px, so iOS no longer zooms the page in when it is tapped (and the field is blurred on submit).
+- Tour on phones, interactive phone view: the phone fills the width and the stage scrolls between the fixed bar and the fixed step card; each step scrolls its highlight into view. Voice-over (left) and the progress ring (right) sit just above the step card.
+
 ## 0.38.1 — 2026-12-23
 
 - Tour on phones: the progress launcher is a round 44px ring in the right-hand gutter (was a lopsided pill clipping the phone frame); the phone frame now always leaves room for it. "100%" uses a smaller label so it stays inside the ring.

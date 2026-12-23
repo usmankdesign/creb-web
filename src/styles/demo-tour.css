@@ -116,6 +116,8 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
 .c-gate[hidden], .c-gate__error[hidden] { display: none; }
 /* Before the module runs, the Webflow children (logo, gate) stay out of sight: Webflow drops the hidden attribute on publish. */
 [data-creb="tour"]:not(.c-tour) > * { display: none; }
+/* 16px on touch screens: iOS zooms the page into any field set smaller and stays zoomed. */
+@media (max-width: 991px) { .c-gate__input { font-size: var(--_co-typography---size--ui-md); } }
 .c-gate__input::placeholder { color: var(--_co-theme---text--tertiary); }
 .c-gate__input:focus { outline: none; border-color: var(--_co-theme---text--primary); }
 .c-gate__input[aria-invalid="true"] { border-color: var(--_co-theme---text--error); }
@@ -213,3 +215,18 @@ html.is-tour-page body { margin: 0; background: var(--_co-theme---surface--subtl
 /* Email screen (Webflow form): Webflow's own status blocks are not used */
 .c-gate .w-form-done, .c-gate .w-form-fail { display: none !important; }
 .c-tour-card .c-gate { margin: 0; }
+
+/* ---------- Phones, interactive phone view (tour.js adds .is-scroll) ----------
+   The bar and the step card stay fixed; the phone fills the width and the
+   stage scrolls between them, tour.js scrolling the highlight into view.
+   Voice-over (left) and the progress ring (right) sit just above the card. */
+@media (max-width: 767px) {
+  .c-tour.is-scroll .c-tour-main { justify-content: flex-start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: var(--_co-spacing---space--20); padding-bottom: 0; }
+  /* Room under the phone for the fixed card and controls (a spacer, since Safari drops end padding in flex scrollers) */
+  .c-tour.is-scroll .c-tour-main::after { content: ""; flex: none; width: 1px; height: calc(var(--tour-tip-h, 0px) + var(--_co-spacing---space--12) + var(--_co-spacing---space--40) + var(--_co-spacing---space--4) + var(--_co-spacing---space--24)); }
+  .c-tour.is-scroll .c-tour-frame { flex: none; }
+  .c-tour.is-scroll .c-voice-btn,
+  .c-tour.is-scroll .c-launch { position: fixed; top: auto; bottom: calc(var(--tour-tip-h, 0px) + var(--_co-spacing---space--12) + var(--_co-spacing---space--10)); z-index: 21; }
+  .c-tour.is-scroll .c-voice-btn { left: var(--_co-spacing---space--12); width: calc(var(--_co-spacing---space--40) + var(--_co-spacing---space--4)); height: calc(var(--_co-spacing---space--40) + var(--_co-spacing---space--4)); }
+  .c-tour.is-scroll .c-launch { right: var(--_co-spacing---space--12); }
+}
