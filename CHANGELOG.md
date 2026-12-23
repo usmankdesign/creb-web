@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.3 — 2026-12-23
+
+- Help Center search: the suggestions list is no longer clipped by the hero or hidden under the sticky topics bar (while open, the hero stops clipping and sits above the next section; the topics bar steps beneath it; the site header stays on top).
+- Help Center search: a "Results for “…”" line tops the list ("No results for “…”" plus a contact link when nothing matches).
+
 ## 0.38.2 — 2026-12-23
 
 - Tour on phones: the email field is 16px, so iOS no longer zooms the page in when it is tapped (and the field is blurred on submit).

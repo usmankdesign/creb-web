@@ -17,7 +17,11 @@
    articles whose title, topic or excerpt contain every word typed; title
    matches rank first. Arrow keys move through the list, Enter opens the
    highlighted (or first) result, Escape closes. With no match it offers
-   the Contact page. ARIA combobox pattern. Exits quietly when absent.
+   the Contact page. A heading line ("Results for “q”") tops the list.
+   While open, the enclosing <section> and <html> get data-creb-search-open
+   so a clipping hero (overflow: hidden) lets the list overlap the next
+   section and the sticky section nav drops beneath it.
+   ARIA combobox pattern. Exits quietly when absent.
    CSS: styles/help.css (.c-help-search__result)
    ========================================================================== */
 
@@ -80,12 +84,15 @@ export function initHelpSearch() {
 
     var active = -1;
     var links = [];
+    var host = root.closest('section');
+    function opened(on) { [host, document.documentElement].forEach(function (el) { if (!el) return; if (on) el.setAttribute('data-creb-search-open', ''); else el.removeAttribute('data-creb-search-open'); }); }
 
     function close() {
       list.hidden = true;
       list.innerHTML = '';
       links = [];
       active = -1;
+      opened(false);
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
     }
@@ -103,11 +110,16 @@ export function initHelpSearch() {
       var hits = search(index, q, max);
       list.innerHTML = '';
       links = [];
+      var head = document.createElement('li');
+      head.className = 'c-help-search__head';
+      head.setAttribute('role', 'presentation');
+      head.textContent = (hits.length ? 'Results for ' : 'No results for ') + '\u201C' + q.trim() + '\u201D';
+      list.appendChild(head);
       if (!hits.length) {
         var li = document.createElement('li');
         li.className = 'c-help-search__empty';
         li.setAttribute('role', 'presentation');
-        li.innerHTML = 'No articles match your search. <a href="/contact-us" class="c-link">Contact our team</a>';
+        li.innerHTML = 'Try another word, or <a href="/contact-us" class="c-link">contact our team</a>.';
         list.appendChild(li);
       }
       hits.forEach(function (it, k) {
@@ -135,6 +147,7 @@ export function initHelpSearch() {
         links.push(a);
       });
       list.hidden = false;
+      opened(true);
       input.setAttribute('aria-expanded', 'true');
       setActive(-1);
     }

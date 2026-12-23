@@ -49,6 +49,19 @@
 .c-help-search__result.is-active { background-color: var(--_co-theme---surface--subtle); }
 .c-help-search__result-title { font-size: var(--_co-typography---size--body); line-height: var(--_co-typography---leading--ui); }
 .c-help-search__result-topic { font-size: var(--_co-typography---size--body-sm); color: var(--_co-theme---text--tertiary); }
+/* "Results for “q”" line at the top of the list */
+.c-help-search__head {
+  padding: var(--_co-spacing---space--10) var(--_co-spacing---space--12) var(--_co-spacing---space--6);
+  font-size: var(--_co-typography---size--body-sm);
+  font-weight: var(--_co-typography---weight--medium);
+  color: var(--_co-theme---text--tertiary);
+  overflow-wrap: anywhere;
+}
+/* While the list is open its section stops clipping and sits above the next one */
+section[data-creb-search-open][data-creb-search-open] { overflow: visible; z-index: 5; } /* doubled attribute outranks the hero's combo-class overflow */
+section[data-creb-search-open] > img { border-radius: inherit; }
+/* the sticky topics bar (z 50) steps down under the open list; the site header (z 20) stays on top */
+html[data-creb-search-open] [data-creb="section-nav"] { z-index: 1; }
 .c-help-search__empty {
   padding: var(--_co-spacing---space--10) var(--_co-spacing---space--12);
   font-size: var(--_co-typography---size--body-sm);
