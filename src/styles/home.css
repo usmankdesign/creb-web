@@ -85,9 +85,15 @@
 /* stacks of up to six cards (How it works uses five) */
 .c-benefits__stack > .c-benefit:nth-child(5) { transform: translateY(calc(4 * var(--_co-spacing---benefits--tab))); }
 .c-benefits__stack > .c-benefit:nth-child(6) { transform: translateY(calc(5 * var(--_co-spacing---benefits--tab))); }
+/* Run-out under the stack. A sticky card's box ends at the stack's bottom, but
+   each card past the 4th is drawn one tab lower (transform), so its visible
+   bottom passes the stack by that much more. Matching bottom padding on the grid (padding, so it adds to the legal line's margin instead of collapsing into it) keeps the
+   last card clear of what follows (the 4-card homepage needs none). */
 .c-benefits__stack::after { content: ""; display: block; height: calc(var(--_co-spacing---benefit--h) * 0.4); }
 @media screen and (max-width: 991px) { .c-benefits__stack::after { height: calc(var(--_co-spacing---benefit--h-tab) * 0.4); } }
 @media screen and (max-width: 767px) { .c-benefits__stack::after { height: calc(var(--_co-spacing---benefit--h-m) * 0.4); } }
+.c-benefits__grid:has(> .c-benefits__stack > .c-benefit:nth-child(5)) { padding-bottom: var(--_co-spacing---benefits--tab); }
+.c-benefits__grid:has(> .c-benefits__stack > .c-benefit:nth-child(6)) { padding-bottom: calc(2 * var(--_co-spacing---benefits--tab)); }
 .c-benefit::before, .c-benefit::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 1px solid currentColor; aspect-ratio: 1; }
 .c-benefit::before { right: -8%; top: -30%; width: 46%; opacity: 0.09; }
 .c-benefit::after { right: -22%; top: -58%; width: 78%; opacity: 0.12; }

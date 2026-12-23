@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.6 — 2026-12-24
+
+- Stacked benefit cards: with 5 or 6 cards the grid gets one (or two) tabs of bottom padding, so the last card clears the legal line below it (same 28–32px gap as the 4-card homepage). Previously the 5th card ran over the line on How it works.
+
 ## 0.38.5 — 2026-12-23
 
 - Stacked benefit cards: offsets for a 5th and 6th card, so How it works' five-card stack tabs correctly (the 5th card no longer slides up to the first card's top).
