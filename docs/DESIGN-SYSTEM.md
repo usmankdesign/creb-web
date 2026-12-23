@@ -427,6 +427,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.20.6 (23 Dec 2026, Webflow only): How it works: "How your bonds earn 8.50%" rebuilt on the homepage stacked-cards pattern (`c-benefits` + four `c-benefit` cards: photo, stone + `c-notice`, photo split cols, light + `c-notice`); partner logo bar uses `c-press is-demo` (eyebrow title, faded marquee inside the container) like See a Demo.
 - 3.20.5 (23 Dec 2026, v0.38.4 + Webflow): Help search result hover = title `action/primary` + underline, no fill. `c-subnav__link` desktop size `size/ui-md` (16px). Resources menu: col 1 Education, Support, See a demo, Reviews; col 2 Press, Careers as titles only. Drawer order matches.
 - 3.20.4 (23 Dec 2026, v0.38.3): `c-help-search__head` (results heading line: `size/body-sm`, `weight/medium`, `text/tertiary`). Open state: `data-creb-search-open` on the hero section and `<html>` unclips the hero and lowers the sticky section nav under the list.
 - 3.20.3 (23 Dec 2026, Webflow only): Drawer sub-screens: `c-drawer__subtitle` `size/menu` + `weight/medium`, `c-drawer__subdesc` `size/ui-sm`, `c-drawer__group`, `c-drawer__label` and `c-drawer__title` `weight/medium`.
