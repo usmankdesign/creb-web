@@ -14,7 +14,8 @@
      side).
    - Scroll guard: when scrolling settles outside the range, or between snap
      points, the rail is put back on the nearest card.
-   - Buttons get disabled (and aria-disabled) at either end, and the whole
+   - Buttons get disabled (and aria-disabled) at either end; clicks never
+     follow the link Webflow gives buttons (href="#"). The whole
      control is hidden from assistive tech when the rail does not scroll.
    - Arrow keys move the rail when it has focus.
    CSS: rail snapping / overscroll in styles/home.css and hiw.css,
@@ -110,8 +111,8 @@ export function initRails() {
       if (Math.abs(target - x) > 2) scrollTo(target, !reduce);
     };
 
-    prevs.forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) go(-1); }); });
-    nexts.forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) go(1); }); });
+    prevs.forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); if (b.getAttribute('aria-disabled') !== 'true') go(-1); }); });
+    nexts.forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); if (b.getAttribute('aria-disabled') !== 'true') go(1); }); });
     rail.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }

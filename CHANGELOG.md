@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.39.2 — 2026-12-24
+- `ui/blog-filter` and `ui/rail`: clicks on chips, Load more and rail arrows no longer follow the `href="#"` Webflow gives its Button elements (the page used to jump to the top). Rail arrows read `aria-disabled` at the ends.
+
 ## 0.39.1 — 2026-12-24
 - Docs only (no build change): spec 3.21.1 records the Education CMS wiring (Blog Topics *Posts* reference, full reading-time label, current-item card links). `webflow/dev-site-code.html` points at the 0.39.0 build.
 

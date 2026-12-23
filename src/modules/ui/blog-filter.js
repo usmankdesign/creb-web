@@ -45,7 +45,8 @@ export function initBlogFilter() {
 
     chips.forEach(function (chip) {
       chip.setAttribute('aria-pressed', chip.classList.contains('is-active') ? 'true' : 'false');
-      chip.addEventListener('click', function () {
+      chip.addEventListener('click', function (e) {
+        e.preventDefault();
         topic = chip.getAttribute('data-creb-topic');
         limit = pageSize;
         chips.forEach(function (c) {
@@ -58,7 +59,7 @@ export function initBlogFilter() {
     });
 
     if (search) search.addEventListener('input', function () { limit = pageSize; render(); });
-    if (more) more.addEventListener('click', function () { limit += pageSize; render(); });
+    if (more) more.addEventListener('click', function (e) { e.preventDefault(); limit += pageSize; render(); });
 
     render();
   });
