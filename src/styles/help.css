@@ -45,8 +45,10 @@
   color: var(--_co-theme---text--primary);
   text-decoration: none;
 }
-.c-help-search__result:hover,
-.c-help-search__result.is-active { background-color: var(--_co-theme---surface--subtle); }
+/* Hover / keyboard highlight: title turns brand green and underlines; no fill */
+.c-help-search__result:hover .c-help-search__result-title,
+.c-help-search__result.is-active .c-help-search__result-title { color: var(--_co-theme---action--primary); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.c-help-search__result-title { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 .c-help-search__result-title { font-size: var(--_co-typography---size--body); line-height: var(--_co-typography---leading--ui); }
 .c-help-search__result-topic { font-size: var(--_co-typography---size--body-sm); color: var(--_co-theme---text--tertiary); }
 /* "Results for “q”" line at the top of the list */

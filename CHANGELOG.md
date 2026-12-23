@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.4 — 2026-12-23
+
+- Help Center search results: on hover (and arrow-key highlight) the title turns brand green (`action/primary`) with an underline; the grey background fill is gone.
+
 ## 0.38.3 — 2026-12-23
 
 - Help Center search: the suggestions list is no longer clipped by the hero or hidden under the sticky topics bar (while open, the hero stops clipping and sits above the next section; the topics bar steps beneath it; the site header stays on top).
