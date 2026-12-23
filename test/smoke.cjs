@@ -70,6 +70,10 @@ const FULL_PAGE = `
       <p data-creb-empty hidden>None</p>
       <button data-creb-more>More</button>
     </div>
+    <div id="bf-wf" data-creb="blog-filter" data-creb-page-size="2">
+      <a href="#" data-creb-topic="Start" class="is-active">Start</a><a href="#" data-creb-topic="Grow">Grow</a>
+      <div data-creb-grid><div class="w-dyn-list"><div class="w-dyn-items"><div data-creb-topic="Start"><a href="/a">A</a></div><div data-creb-topic="Start"><a href="/b">B</a></div></div></div><div class="w-dyn-list"><div class="w-dyn-items"><div data-creb-topic="Grow"><a href="/c">C</a></div></div></div></div>
+    </div>
     <div data-creb="load-more" data-creb-step="2" id="lm">
       <ul><li data-creb-item><a href="#a">A</a></li><li data-creb-item><a href="#b">B</a></li><li data-creb-item><a href="#c">C</a></li></ul>
       <button data-creb-more hidden>Load more</button>
@@ -184,6 +188,14 @@ const FULL_PAGE = `
   assert.ok($('#nt').classList.contains('is-in'), 'Notice shown without IntersectionObserver');
   assert.ok($('[data-creb-in="amount"]').style.getPropertyValue('--creb-pv'), 'Calculator sets --creb-pv');
   assert.strictEqual($$('[data-marquee-track] > [aria-hidden="true"]').length, 2, 'Marquee clones aria-hidden');
+
+  // Blog filter on Webflow markup: <a> chips, active chip sets the start, items inside list wrappers
+  const wfVis = () => $$('#bf-wf [data-creb-grid] [data-creb-topic]').filter((e) => !e.hidden).map((e) => e.getAttribute('data-creb-topic'));
+  assert.deepStrictEqual(wfVis(), ['Start', 'Start'], 'Active chip sets starting filter');
+  const ev = new w.MouseEvent('click', { bubbles: true, cancelable: true });
+  $('#bf-wf a[data-creb-topic="Grow"]').dispatchEvent(ev);
+  assert.ok(ev.defaultPrevented, 'Anchor chip does not follow #');
+  assert.deepStrictEqual(wfVis(), ['Grow'], 'Anchor chip filters');
 
   // Blog filter: page size 2, topic filter, search, show more
   const visible = () => $$('[data-creb-grid] > a').filter((a) => !a.hidden).length;

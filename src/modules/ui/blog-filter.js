@@ -3,6 +3,7 @@
    Markup:
      <div data-creb="blog-filter" data-creb-page-size="12">
        <div class="creb-chips"><button data-creb-topic="All" class="is-active">All</button>…</div>
+                                   (chips may be <a>; the is-active chip sets the starting filter)
        <input type="search" data-creb-search>
        <div data-creb-grid> <a class="creb-blog-card" data-creb-topic="Bonds & yield">…</a> … </div>
        <p data-creb-empty hidden>No articles match.</p>
@@ -19,7 +20,9 @@ export function initBlogFilter() {
     if (!grid) return;
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-creb-topic]'));
-    var chips = Array.prototype.slice.call(root.querySelectorAll('button[data-creb-topic]'));
+    // Chips are any [data-creb-topic] outside the grid: Webflow renders its
+    // Button element as <a>, so the tag cannot be relied on.
+    var chips = Array.prototype.slice.call(root.querySelectorAll('[data-creb-topic]')).filter(function (el) { return !grid.contains(el); });
     var search = root.querySelector('[data-creb-search]');
     var empty = root.querySelector('[data-creb-empty]');
     var more = root.querySelector('[data-creb-more]');
@@ -27,7 +30,8 @@ export function initBlogFilter() {
     var count = root.querySelector('[data-creb-count]');
     if (count) count.textContent = String(cards.length);
 
-    var topic = 'All';
+    var activeChip = chips.filter(function (c) { return c.classList.contains('is-active'); })[0];
+    var topic = activeChip ? activeChip.getAttribute('data-creb-topic') : 'All';
     var limit = pageSize;
     var haystack = cards.map(function (c) { return (c.textContent || '').replace(/\s+/g, ' ').toLowerCase(); });
 
