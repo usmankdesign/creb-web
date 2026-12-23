@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.39.1 — 2026-12-24
+- Docs only (no build change): spec 3.21.1 records the Education CMS wiring (Blog Topics *Posts* reference, full reading-time label, current-item card links). `webflow/dev-site-code.html` points at the 0.39.0 build.
+
 ## 0.39.0 — 2026-12-24
 - Education pages: `styles/education.css` (menu, card, chip, slider and article states, reduced motion).
 - New `ui/article-toc`: h2 headings in a CMS article body become "In this article" targets.
