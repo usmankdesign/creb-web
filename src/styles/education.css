@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Education (blog hub /blog, topic pages /blog-topic/*, articles /blog/*)
+   Structure lives in Webflow classes (DESIGN-SYSTEM.md §4 Education).
+   This file adds only what classes cannot express: states (hover, open,
+   current, pressed, hidden), descendant rules, shadows, transitions and
+   reduced motion. Tokens only.
+   ========================================================================== */
+
+/* ---- Menu: native <details> dropdown (Topics, Search, Filters) ---- */
+.c-menu__summary { list-style: none; }
+.c-menu__summary::-webkit-details-marker { display: none; }
+.c-menu__summary.c-iconbtn { width: var(--_co-spacing---space--40); height: var(--_co-spacing---space--40); justify-content: center; }
+.c-menu__panel { box-shadow: var(--_co-effects---shadow--card); }
+.c-menu__caret { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-menu[open] .c-menu__caret { transform: rotate(180deg); }
+.c-menu__panel.is-search .c-help-search { margin-top: var(--_co-spacing---space--0); max-width: none; }
+.c-menu__panel.is-chips .c-chips { margin-top: var(--_co-spacing---space--0); }
+.c-menu__link:hover { background-color: var(--_co-theme---surface--subtle); }
+.c-menu__link[aria-current="page"], .c-menu__link.w--current { color: var(--_co-theme---text--accent); }
+@media (max-width: 767px) {
+  .c-menu.is-end .c-menu__panel { left: 0; right: auto; }
+}
+
+/* ---- Blog card and featured post ---- */
+.c-blog-card__img, .c-post-feature__img { transition: transform var(--_co-effects---duration--zoom) var(--_co-effects---ease--standard); }
+.c-blog-card__title, .c-post-feature__title { transition: color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
+.c-blog-card:hover .c-blog-card__img, .c-post-feature:hover .c-post-feature__img { transform: scale(1.04); }
+.c-blog-card:hover .c-blog-card__title, .c-post-feature:hover .c-post-feature__title { color: var(--_co-theme---text--accent); }
+.c-blog-card:focus-visible, .c-post-feature:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: var(--_co-spacing---space--4); border-radius: var(--_co-shape---radius--tile); }
+
+/* ---- Chips: is-tag (topic label), is-link (topic link), is-filter (tab/filter) ---- */
+a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
+.c-chip.is-filter { -webkit-appearance: none; appearance: none; }
+.c-chip.is-link, .c-chip.is-filter {
+  transition: border-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), background-color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard), color var(--_co-effects---duration--fast) var(--_co-effects---ease--standard);
+}
+.c-chip.is-link:hover, .c-chip.is-filter:hover { border-color: var(--_co-theme---text--primary); }
+.c-chip.is-link[aria-current="page"], .c-chip.is-link.w--current, .c-chip.is-filter[aria-pressed="true"] {
+  background-color: var(--_co-theme---text--primary); border-color: var(--_co-theme---text--primary); color: var(--_co-theme---text--inverse);
+}
+.c-chip.is-link:focus-visible, .c-chip.is-filter:focus-visible { outline: 2px solid var(--_co-theme---focus--ring); outline-offset: 2px; }
+[data-creb="blog-filter"] [data-creb-topic][hidden], [data-creb="blog-filter"] [data-creb-more][hidden] { display: none !important; }
+/* A CMS list whose items are all filtered out takes no space in the grid */
+[data-creb="blog-filter"] [data-creb-grid] > .w-dyn-list { display: contents; }
+[data-creb="blog-filter"] [data-creb-grid] > .w-dyn-list > .w-dyn-items { display: contents; }
+
+/* ---- Topic page slider: hide the scrollbar ---- */
+.c-post-slider { scrollbar-width: none; }
+.c-post-slider::-webkit-scrollbar { display: none; }
+
+/* ---- Article ---- */
+.c-post-aside .c-help-toc__nav { margin-top: var(--_co-spacing---space--16); }
+.c-post-cta .c-way__icon { margin: 0 0 var(--_co-spacing---space--4); border-radius: var(--_co-shape---radius--pill); display: inline-grid; place-items: center; }
+.c-post-share .c-help-share__status { flex-basis: 100%; text-align: center; }
+[data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-blog-card__img, .c-post-feature__img, .c-menu__caret, .c-chip.is-link, .c-chip.is-filter { transition: none; }
+  .c-blog-card:hover .c-blog-card__img, .c-post-feature:hover .c-post-feature__img { transform: none; }
+  .c-post-slider { scroll-behavior: auto; }
+}

@@ -12,6 +12,16 @@
    CSS: styles/help.css (.c-help-toc__link)
    ========================================================================== */
 
+// A heading used as its own target (CMS rich text, see article-toc) is labelled
+// by its text, cut at the first colon, question mark or bracket, max 44 chars.
+function shortLabel(text) {
+  var t = (text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= 44) return t;
+  var cut = t.split(/[:?(]/)[0].trim();
+  if (cut.length > 44) cut = cut.slice(0, 43).replace(/\s+\S*$/, '') + '…';
+  return cut;
+}
+
 export function initHelpToc() {
   document.querySelectorAll('[data-creb-toc]').forEach(function (nav) {
     if (nav.getAttribute('data-creb-ready')) return;
@@ -26,7 +36,7 @@ export function initHelpToc() {
       a.href = '#' + t.id;
       a.setAttribute('data-creb-section-link', '');
       a.setAttribute('data-loc', nav.getAttribute('data-creb-toc-loc') || 'help_toc');
-      a.textContent = (label ? label.textContent : t.id).trim();
+      a.textContent = label ? label.textContent.trim() : (/^H[2-4]$/.test(t.tagName) ? shortLabel(t.textContent) : t.id);
       frag.appendChild(a);
     });
     nav.appendChild(frag);

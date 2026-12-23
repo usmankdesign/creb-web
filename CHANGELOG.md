@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.39.0 — 2026-12-24
+- Education pages: `styles/education.css` (menu, card, chip, slider and article states, reduced motion).
+- New `ui/article-toc`: h2 headings in a CMS article body become "In this article" targets.
+- `ui/help-toc`: heading targets are labelled by their own text (shortened).
+- `ui/blog-filter`: optional `[data-creb-count]` shows the number of cards.
+
 ## 0.38.7 — 2026-12-24
 
 - Docs only (no build change): spec 3.20.8 records the Help article disclaimer, the spaced logo bar and the two new Contact page sections, all built from existing CO classes in Webflow.

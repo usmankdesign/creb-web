@@ -33,6 +33,7 @@ import { initTour } from './modules/demo/tour.js';
 import { initTrendCharts } from './modules/ui/trend-chart.js';
 import { initSectionNav } from './modules/ui/section-nav.js';
 import { initHelpSearch } from './modules/ui/help-search.js';
+import { initArticleToc } from './modules/ui/article-toc.js';
 import { initHelpToc } from './modules/ui/help-toc.js';
 import { initShare } from './modules/ui/share.js';
 import { initHrefOverride } from './modules/ui/href-override.js';
@@ -63,6 +64,7 @@ var MODULES = [
   ['video-library',   initVideoLibrary],
   ['tour',            initTour],
   ['trend-charts',    initTrendCharts],
+  ['article-toc',     initArticleToc],
   ['help-toc',        initHelpToc],
   ['section-nav',     initSectionNav],
   ['help-search',     initHelpSearch],

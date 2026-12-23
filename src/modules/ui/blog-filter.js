@@ -7,6 +7,7 @@
        <div data-creb-grid> <a class="creb-blog-card" data-creb-topic="Bonds & yield">…</a> … </div>
        <p data-creb-empty hidden>No articles match.</p>
        <button data-creb-more>Show more articles</button>
+       <span data-creb-count></span>   (optional: total number of cards)
      </div>
    Card text for search = its own text content (title, excerpt, chip). Works on
    a Webflow CMS Collection List: put data-creb-topic on the item via a field.
@@ -23,6 +24,8 @@ export function initBlogFilter() {
     var empty = root.querySelector('[data-creb-empty]');
     var more = root.querySelector('[data-creb-more]');
     var pageSize = parseInt(root.getAttribute('data-creb-page-size'), 10) || 12;
+    var count = root.querySelector('[data-creb-count]');
+    if (count) count.textContent = String(cards.length);
 
     var topic = 'All';
     var limit = pageSize;
