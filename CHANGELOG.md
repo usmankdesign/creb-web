@@ -2,6 +2,12 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.40.0 — 2026-12-24
+- New `ui/menu-dismiss`: Education `details.c-menu` dropdowns close on an outside click, when another menu opens, and on Escape.
+- `styles/education.css`: clock icon before `[data-creb-read]` reading times; article body h2 spacing (`space/32` above, `space/16` to content) and `radius/md` images; hero title leading/tracking; uppercase aside labels; share widget matches the help share rail; View all centres on its heading.
+- `styles/demo.css`: `c-demo__back is-next` nudges right on hover.
+- `scripts/qa_layout.py`: Education list headings may be `t-h3`.
+
 ## 0.39.3 — 2026-12-24
 - `ui/blog-filter`: chips are found by `data-creb-topic` outside the grid (Webflow renders Buttons as `<a>`, so `button[...]` matched nothing and stage/length chips did nothing). The `is-active` chip sets the starting filter, so the hub's stage section opens on "Getting started" only. Smoke test covers Webflow markup.
 

@@ -430,6 +430,23 @@ const FULL_PAGE = `
   }
 
 
+  // Education menus: outside click, another menu, Escape (ui/menu-dismiss)
+  {
+    const m = load('<details id="m1" class="c-menu" open><summary id="s1">Topics</summary><div id="p1" class="c-menu__panel"><a href="#">a</a></div></details><details id="m2" class="c-menu"><summary id="s2">Search</summary><div class="c-menu__panel">x</div></details><p id="out">page</p>', 'https://crebonds.webflow.io/blog');
+    const md = m.d;
+    md.getElementById('p1').dispatchEvent(new m.w.MouseEvent('click', { bubbles: true }));
+    assert.strictEqual(md.getElementById('m1').open, true, 'Menu: click inside keeps it open');
+    md.getElementById('m2').open = true;
+    md.getElementById('s2').dispatchEvent(new m.w.MouseEvent('click', { bubbles: true }));
+    assert.strictEqual(md.getElementById('m1').open, false, 'Menu: opening another closes the first');
+    md.getElementById('out').dispatchEvent(new m.w.MouseEvent('click', { bubbles: true }));
+    assert.strictEqual(md.getElementById('m2').open, false, 'Menu: outside click closes');
+    md.getElementById('m1').open = true;
+    md.dispatchEvent(new m.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.strictEqual(md.getElementById('m1').open, false, 'Menu: Escape closes');
+    assert.deepStrictEqual(m.errors, [], 'Menu errors: ' + m.errors.join(' | '));
+  }
+
   // 3. Demo pages: video pop-up and interactive tour (modules/demo)
   {
     const lib = load('<button id="vb" data-creb-video="invest"><img src="x.webp" alt=""></button>', 'https://crebonds.webflow.io/see-a-demo/library');

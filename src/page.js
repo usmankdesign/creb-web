@@ -36,6 +36,7 @@ import { initHelpSearch } from './modules/ui/help-search.js';
 import { initArticleToc } from './modules/ui/article-toc.js';
 import { initHelpToc } from './modules/ui/help-toc.js';
 import { initShare } from './modules/ui/share.js';
+import { initMenuDismiss } from './modules/ui/menu-dismiss.js';
 import { initHrefOverride } from './modules/ui/href-override.js';
 import { initHeroCalculator } from './modules/calculators/hero-calculator.js';
 
@@ -69,6 +70,7 @@ var MODULES = [
   ['section-nav',     initSectionNav],
   ['help-search',     initHelpSearch],
   ['share',           initShare],
+  ['menu-dismiss',    initMenuDismiss],
   ['hero-calculator', initHeroCalculator]
 ];
 

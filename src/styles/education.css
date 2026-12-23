@@ -44,6 +44,18 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 [data-creb="blog-filter"] [data-creb-grid] > .w-dyn-list { display: contents; }
 [data-creb="blog-filter"] [data-creb-grid] > .w-dyn-list > .w-dyn-items { display: contents; }
 
+/* ---- Reading time: clock icon before every [data-creb-read] label ---- */
+[data-creb-read] { display: inline-flex; align-items: center; gap: var(--_co-spacing---space--4); }
+[data-creb-read]::before {
+  content: ""; flex: none; width: var(--_co-spacing---space--14); height: var(--_co-spacing---space--14);
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M8 4.6V8l2.3 1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M8 4.6V8l2.3 1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---- Section head action: View all (c-demo__back is-next) centres on the heading ---- */
+.c-section-head.is-action > .c-demo__back { align-self: center; flex: none; }
+
 /* ---- Topic page slider: hide the scrollbar ---- */
 .c-post-slider { scrollbar-width: none; }
 .c-post-slider::-webkit-scrollbar { display: none; }
@@ -51,7 +63,20 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 /* ---- Article ---- */
 .c-post-aside .c-help-toc__nav { margin-top: var(--_co-spacing---space--16); }
 .c-post-cta .c-way__icon { margin: 0 0 var(--_co-spacing---space--4); border-radius: var(--_co-shape---radius--pill); display: inline-grid; place-items: center; }
-.c-post-share .c-help-share__status { flex-basis: 100%; text-align: center; }
+.c-post-aside .c-help-toc__title { text-transform: uppercase; letter-spacing: var(--_co-typography---tracking--caps); }
+/* Share widget = the help-article share rail: label, icon row, status, left-aligned */
+.c-post-share .c-help-share__list { margin-top: var(--_co-spacing---space--16); }
+.c-post-share .c-help-share__status { text-align: left; }
+.c-post-share .c-help-share__status:empty { display: none; }
+/* Hero title: h2 size with the h4 leading and tracking (long titles stay compact) */
+.c-post-hero .c-page-hero__title { line-height: var(--_co-typography---leading--h4); letter-spacing: var(--_co-typography---tracking--h4); }
+/* Article body (scoped to Education; help articles keep their own rhythm):
+   tighter gap before each h2, more room between an h2 and its content, rounded images */
+.c-post-layout__main .c-help-article__body h2 { margin-top: var(--_co-spacing---space--32); }
+.c-post-layout__main .c-help-article__body > :first-child { margin-top: 0; }
+.c-post-layout__main .c-help-article__body h2 + * { margin-top: var(--_co-spacing---space--16); }
+.c-post-layout__main .c-help-article__body img { border-radius: var(--_co-shape---radius--md); }
+.c-post-layout__main .c-help-article__body figure { overflow: hidden; border-radius: var(--_co-shape---radius--md); }
 [data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }
 
 @media (prefers-reduced-motion: reduce) {

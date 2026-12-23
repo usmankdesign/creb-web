@@ -10,6 +10,7 @@
 .c-demo__back svg { transition: transform var(--_co-effects---duration--fast) var(--_co-effects---ease--standard); }
 .c-demo__back:hover { color: var(--_co-theme---text--accent); }
 .c-demo__back:hover svg { transform: translateX(calc(-1 * var(--_co-spacing---space--3))); }
+.c-demo__back.is-next:hover svg { transform: translateX(var(--_co-spacing---space--3)); }
 
 /* Cards */
 .c-demo-card.is-row { transition: background-color var(--_co-effects---duration--base) var(--_co-effects---ease--standard); }
@@ -82,6 +83,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .c-demo *, .c-vlib *, .c-vmodal, .c-vmodal *, .c-play * { transition: none !important; }
+  .c-demo__back svg { transition: none; }
+  .c-demo__back:hover svg, .c-demo__back.is-next:hover svg { transform: none; }
 }
 
 /* Play button on video thumbnails, as Ramp's: a frosted translucent disc with a lighter outer ring and a white play icon;

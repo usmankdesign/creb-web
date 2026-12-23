@@ -14,7 +14,10 @@ Checks, at 1440 and 390:
      padding (`is-edge-t` / `is-edge-b`, 96 desktop / 56 phone, as the artifacts measure); edges between same-background
      sections have 1 x section/y-sm. `is-overlap` sections start at 0 (they sit over the hero).
   4. Type system: no t-overline eyebrows (one eyebrow style: t-eyebrow
-     u-color-accent) and every section-level h2 uses t-h2.
+     u-color-accent) and every section-level h2 uses t-h2, except Education
+     list headings (hub topic rows, Now trending, topic Latest content),
+     which use t-h3 (sections with data-section edu_row_* / edu_trending /
+     edu_topic_list, or a c-section-head inside a blog-filter list section).
 Exits 1 on any failure.
 """
 import sys
@@ -48,6 +51,8 @@ JS = r'''() => {
   main.querySelectorAll('.t-eyebrow').forEach(e => { if (!e.classList.contains('u-color-accent')) out.push(`eyebrow without u-color-accent: "${e.textContent.trim().slice(0,30)}"`); });
   main.querySelectorAll('section > .l-container > h2, section .c-section-head h2, section > .l-container > .c-section-head h2').forEach(h => {
     if (h.classList.contains('u-visually-hidden')) return;
+    const sec = h.closest('section'); const ds = (sec && sec.getAttribute('data-section')) || '';
+    if (/^edu_(row_|trending|topic_list)/.test(ds) && h.classList.contains('t-h3')) return;
     if (!h.classList.contains('t-h2')) out.push(`section heading not t-h2: "${h.textContent.trim().slice(0,30)}" (${h.className})`);
   });
   return { sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, errs: out };
