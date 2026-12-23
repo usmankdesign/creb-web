@@ -427,6 +427,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.20.5 (23 Dec 2026, v0.38.4 + Webflow): Help search result hover = title `action/primary` + underline, no fill. `c-subnav__link` desktop size `size/ui-md` (16px). Resources menu: col 1 Education, Support, See a demo, Reviews; col 2 Press, Careers as titles only. Drawer order matches.
 - 3.20.4 (23 Dec 2026, v0.38.3): `c-help-search__head` (results heading line: `size/body-sm`, `weight/medium`, `text/tertiary`). Open state: `data-creb-search-open` on the hero section and `<html>` unclips the hero and lowers the sticky section nav under the list.
 - 3.20.3 (23 Dec 2026, Webflow only): Drawer sub-screens: `c-drawer__subtitle` `size/menu` + `weight/medium`, `c-drawer__subdesc` `size/ui-sm`, `c-drawer__group`, `c-drawer__label` and `c-drawer__title` `weight/medium`.
 - 3.20.2 (23 Dec 2026, v0.38.2): Tour phone layout (`.c-tour.is-scroll`, below 768px in interactive phone view): fixed bar and step card, phone at full width in a scrolling stage, highlight auto-scrolled into view; voice-over and progress ring fixed above the card. Text fields in the tour use `size/ui-md` (16px) below 992px to stop iOS zoom. No new tokens.
