@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.7 — 2026-12-24
+
+- Docs only (no build change): spec 3.20.8 records the Help article disclaimer, the spaced logo bar and the two new Contact page sections, all built from existing CO classes in Webflow.
+
 ## 0.38.6 — 2026-12-24
 
 - Stacked benefit cards: with 5 or 6 cards the grid gets one (or two) tabs of bottom padding, so the last card clears the legal line below it (same 28–32px gap as the 4-card homepage). Previously the 5th card ran over the line on How it works.
