@@ -427,6 +427,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
+- 3.20.3 (23 Dec 2026, Webflow only): Drawer sub-screens: `c-drawer__subtitle` `size/menu` + `weight/medium`, `c-drawer__subdesc` `size/ui-sm`, `c-drawer__group`, `c-drawer__label` and `c-drawer__title` `weight/medium`.
 - 3.20.2 (23 Dec 2026, v0.38.2): Tour phone layout (`.c-tour.is-scroll`, below 768px in interactive phone view): fixed bar and step card, phone at full width in a scrolling stage, highlight auto-scrolled into view; voice-over and progress ring fixed above the card. Text fields in the tour use `size/ui-md` (16px) below 992px to stop iOS zoom. No new tokens.
 - 3.20.1 (23 Dec 2026, v0.38.1): `c-demo-card__title` (combo on `t-h4 u-color-primary`, font-size `size/title-sm`) for the See a Demo card titles. `c-vlib__head` on phones: font-size midway between `size/h2` and `size/h3`. `c-launch` on phones: 44px round ring, no label. No new tokens.
 - 3.20.0 (23 Dec 2026, v0.38.0): Header actions are now Log in (text link, `c-header__login`), See a demo (outline button, new `c-header__demo`, hidden below desktop) and Open account (`c-header__cta`). Drawer mirrors it: Open an account (`c-drawer__cta`), See a demo (outline, new `c-drawer__demo`), Log in (text, `c-drawer__login`). Resources menu and drawer screen list See a demo. Stacked `c-demo-card is-row` (medium and down) shows its copy above the image. No new tokens.
