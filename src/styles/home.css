@@ -82,6 +82,9 @@
 .c-benefits__stack > .c-benefit:nth-child(2) { transform: translateY(var(--_co-spacing---benefits--tab)); }
 .c-benefits__stack > .c-benefit:nth-child(3) { transform: translateY(calc(2 * var(--_co-spacing---benefits--tab))); }
 .c-benefits__stack > .c-benefit:nth-child(4) { transform: translateY(calc(3 * var(--_co-spacing---benefits--tab))); }
+/* stacks of up to six cards (How it works uses five) */
+.c-benefits__stack > .c-benefit:nth-child(5) { transform: translateY(calc(4 * var(--_co-spacing---benefits--tab))); }
+.c-benefits__stack > .c-benefit:nth-child(6) { transform: translateY(calc(5 * var(--_co-spacing---benefits--tab))); }
 .c-benefits__stack::after { content: ""; display: block; height: calc(var(--_co-spacing---benefit--h) * 0.4); }
 @media screen and (max-width: 991px) { .c-benefits__stack::after { height: calc(var(--_co-spacing---benefit--h-tab) * 0.4); } }
 @media screen and (max-width: 767px) { .c-benefits__stack::after { height: calc(var(--_co-spacing---benefit--h-m) * 0.4); } }

@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.38.5 — 2026-12-23
+
+- Stacked benefit cards: offsets for a 5th and 6th card, so How it works' five-card stack tabs correctly (the 5th card no longer slides up to the first card's top).
+
 ## 0.38.4 — 2026-12-23
 
 - Help Center search results: on hover (and arrow-key highlight) the title turns brand green (`action/primary`) with an underline; the grey background fill is gone.
