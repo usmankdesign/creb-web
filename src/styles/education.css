@@ -59,6 +59,8 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 
 /* ---- Section head action: View all (c-demo__back is-next) sits on the heading's baseline ---- */
 .c-section-head.is-action > .c-demo__back { align-self: baseline; flex: none; }
+/* Touch: a 40px hit area without moving the link */
+@media (pointer: coarse) { .c-demo__back.is-next { padding-block: var(--_co-spacing---space--10); margin-block: calc(-1 * var(--_co-spacing---space--10)); } }
 .c-section-head.is-action:has(> .c-demo__back) > .c-section-head__title { align-self: baseline; }
 
 /* ---- Section rhythm: Education list sections sit closer together (3/4 of section/y-sm
@@ -66,6 +68,13 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
    (is-edge-t / is-edge-b) keep section/y-md. ---- */
 [data-section^="edu_"]:not([data-section="edu_head"]) + .l-section.is-sm[data-section^="edu_"]:not(.is-edge-t) { padding-top: calc(var(--_co-spacing---section--y-sm) * 0.75); }
 .l-section.is-sm[data-section^="edu_"]:not(.is-edge-b):has(+ [data-section^="edu_"]:not(.is-edge-t)) { padding-bottom: calc(var(--_co-spacing---section--y-sm) * 0.75); }
+
+/* ---- Card rails (three-card rows swipe on tablets and phones; layout on the Webflow class) ---- */
+@media (max-width: 991px) {
+  .c-blog-grid.c-help-popular { scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .c-blog-grid.c-help-popular::-webkit-scrollbar { display: none; }
+  .c-blog-grid.c-help-popular > * { scroll-snap-align: start; }
+}
 
 /* ---- Topic page slider: hide the scrollbar ---- */
 .c-post-slider { scrollbar-width: none; }
@@ -98,6 +107,17 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 .c-post-layout__main .c-help-article__body > :first-child { margin-top: 0; }
 .c-post-layout__main .c-help-article__body h2 + * { margin-top: var(--_co-spacing---space--24); }
 .c-post-layout__main .c-help-article__body img { border-radius: var(--_co-shape---radius--md); }
+.c-post-layout__main .c-help-article__body :is(h3, h4) + * { margin-top: var(--_co-spacing---space--12); }
+.c-post-layout__main .c-help-article__body :is(h2, h3, h4) :is(strong, b) { font-weight: inherit; }
+.c-post-layout__main .c-help-article__body h4 { font-family: var(--_co-typography---family--text); font-weight: var(--_co-typography---weight--medium); }
+.c-post-layout__main .c-help-article__body figure { margin-top: var(--_co-spacing---space--24); margin-bottom: var(--_co-spacing---space--24); }
+.c-post-layout__main .c-help-article__body :is(ul, ol) > li + li { margin-top: var(--_co-spacing---space--6); }
+.c-post-layout__main .c-help-article__body .c-table table { width: 100%; min-width: var(--_co-spacing---container--lead); border-collapse: collapse; }
+.c-post-layout__main .c-help-article__body .c-table th { text-align: left; vertical-align: top; }
+.c-post-layout__main .c-help-article__body .c-table td { vertical-align: top; border-bottom: 1px solid var(--_co-theme---border--rule); }
+.c-post-layout__main .c-help-article__body .c-table td:first-child { color: var(--_co-theme---text--primary); }
+.c-post-layout__main .c-help-article__body .c-table td + td { font-weight: var(--_co-typography---weight--regular); color: var(--_co-theme---text--secondary); }
+.c-post-layout__main .c-help-article__body ol > li::marker { color: var(--_co-theme---text--accent); font-weight: var(--_co-typography---weight--medium); }
 .c-post-layout__main .c-help-article__body figure { overflow: hidden; border-radius: var(--_co-shape---radius--md); }
 [data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }
 

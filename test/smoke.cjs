@@ -432,8 +432,10 @@ const FULL_PAGE = `
 
   // Education rich text: blank spacer paragraphs removed (ui/rich-text-clean)
   {
-    const r = load('<div id="rb" class="c-help-article__body w-richtext"><p>Intro</p><p>\u200d</p><p>&nbsp;</p><p><img src="x.png" alt=""></p><h2>Next</h2></div>', 'https://crebonds.webflow.io/blog/x');
+    const r = load('<div id="rb" class="c-help-article__body w-richtext"><p>Intro</p><p>\u200d</p><p>&nbsp;</p><p><img src="x.png" alt=""></p><h2>Next</h2><figure><a href="#"><img id="ri" src="y.png" alt=""></a></figure><div style="overflow-x:auto"><table style="width:100%"><tr><th style="background:#000">A</th></tr></table></div></div>', 'https://crebonds.webflow.io/blog/x');
     assert.strictEqual(r.d.querySelectorAll('#rb > p').length, 2, 'Rich text: blank paragraphs removed, text and image kept');
+    assert.strictEqual(r.d.getElementById('ri').parentElement.tagName, 'FIGURE', 'Rich text: dead image link unwrapped');
+    assert.ok(r.d.querySelector('#rb .c-table > table') && !r.d.querySelector('#rb [style]'), 'Rich text: table in .c-table, inline styles removed');
     assert.deepStrictEqual(r.errors, [], 'Rich text errors: ' + r.errors.join(' | '));
   }
 

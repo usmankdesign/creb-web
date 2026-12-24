@@ -57,7 +57,7 @@ JS = r'''() => {
   main.querySelectorAll('section > .l-container > h2, section .c-section-head h2, section > .l-container > .c-section-head h2').forEach(h => {
     if (h.classList.contains('u-visually-hidden')) return;
     const sec = h.closest('section'); const ds = (sec && sec.getAttribute('data-section')) || '';
-    if (/^edu_(row_|trending|topic_list)/.test(ds) && h.classList.contains('t-h3')) return;
+    if (/^edu_(row_|trending|topic_list|article_related)/.test(ds) && h.classList.contains('t-h3')) return;
     if (!h.classList.contains('t-h2')) out.push(`section heading not t-h2: "${h.textContent.trim().slice(0,30)}" (${h.className})`);
   });
   return { sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, errs: out };

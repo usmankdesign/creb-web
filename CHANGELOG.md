@@ -2,6 +2,11 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.43.0 — 2026-12-24
+- `ui/rich-text-clean`: unwraps dead `#` links; migrated tables move into the CO `.c-table` panel with inline styles removed (smoke test covers both).
+- `styles/education.css`: rich text h3/h4/list/figure rhythm, table rows, card rails snap on tablets, 40px touch area for View all.
+- `scripts/qa_layout.py`: Related content heading may be `t-h3`.
+
 ## 0.42.3 — 2026-12-24
 - Education list sections sit closer together (3/4 of `section/y-sm` per same-background edge); `qa_layout.py` checks it.
 
