@@ -428,7 +428,7 @@ Nothing is migrated *into* the new system. The new system is built alongside, an
 
 ## 12. Changelog
 
-- 3.25.1 (24 Dec 2026, Webflow only): `c-chip is-tag` padding `space/6` × `space/14` (was `space/4` × `space/10`); text size unchanged.
+- 3.25.1 (24 Dec 2026, Webflow only): new `c-chip is-tag is-lg` (grey tag, `space/8` × `space/16`, same text size) for the end-of-article topic links; card tags keep `c-chip is-tag`.
 - 3.25.0 (24 Dec 2026, v0.43.0 + Webflow): Education responsive pass. Three-card rows (hub rows, trending, stages, related) swipe as rails on tablets too (`c-blog-grid c-help-popular` medium: 44% columns) so no row ends with an orphan card; featured posts and the topic slider panel stay two-column on tablets and stack on phones. Article rich text: `ui/rich-text-clean` also unwraps dead `#` links and moves migrated tables into the CO `.c-table` panel (old inline colours removed); h3/h4 to content `space/12`, h4 in text font medium, ordered-list markers accent, figures `space/24` apart. End-of-article topics use `c-chip is-link` (tap size); Related content heading `t-h3`. View all gets a 40px touch area. All post bylines read "CREB".
 - 3.24.1 (24 Dec 2026, v0.42.3): Education list sections (hub rows, featured, trending, CTA; topic featured and list) sit `3/4 × section/y-sm` apart on same-background edges, so rows are `section/y-md` apart; colour-band edges unchanged. *View all* sits on the heading baseline. `qa_layout.py` knows this rhythm.
 - 3.24.0 (24 Dec 2026, v0.42.0): new module `ui/rich-text-clean` removes blank spacer paragraphs (`&zwj;`, `&nbsp;`) from article rich text; article h2 to content `space/24`.
