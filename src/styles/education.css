@@ -61,6 +61,12 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 .c-section-head.is-action > .c-demo__back { align-self: baseline; flex: none; }
 .c-section-head.is-action:has(> .c-demo__back) > .c-section-head__title { align-self: baseline; }
 
+/* ---- Section rhythm: Education list sections sit closer together (3/4 of section/y-sm
+   on each same-background edge, so two rows are section/y-md apart). Colour-band edges
+   (is-edge-t / is-edge-b) keep section/y-md. ---- */
+[data-section^="edu_"]:not([data-section="edu_head"]) + .l-section.is-sm[data-section^="edu_"]:not(.is-edge-t) { padding-top: calc(var(--_co-spacing---section--y-sm) * 0.75); }
+.l-section.is-sm[data-section^="edu_"]:not(.is-edge-b):has(+ [data-section^="edu_"]:not(.is-edge-t)) { padding-bottom: calc(var(--_co-spacing---section--y-sm) * 0.75); }
+
 /* ---- Topic page slider: hide the scrollbar ---- */
 .c-post-slider { scrollbar-width: none; }
 .c-post-slider::-webkit-scrollbar { display: none; }

@@ -12,7 +12,7 @@ Checks, at 1440 and 390:
      every `l-section is-sm` edge that touches a different background
      (another colour band, the hero, the footer) has section/y-md
      padding (`is-edge-t` / `is-edge-b`, 96 desktop / 56 phone, as the artifacts measure); edges between same-background
-     sections have 1 x section/y-sm. `is-overlap` sections start at 0 (they sit over the hero).
+     sections have 1 x section/y-sm (Education list sections: 3/4 y-sm, see education.css). `is-overlap` sections start at 0 (they sit over the hero).
   4. Type system: no t-overline eyebrows (one eyebrow style: t-eyebrow
      u-color-accent) and every section-level h2 uses t-h2, except Education
      list headings (hub topic rows, Now trending, topic Latest content),
@@ -32,7 +32,7 @@ JS = r'''() => {
   const probe = document.createElement('div'); probe.style.height = 'var(--_co-spacing---section--y-sm)'; document.body.appendChild(probe);
   const ysm = probe.getBoundingClientRect().height; probe.style.height = 'var(--_co-spacing---section--y-md)'; document.body.appendChild(probe);
   const ymd = probe.getBoundingClientRect().height; probe.remove();
-  const rows = kids.map(e => ({ cls: e.className, id: e.id, bg: bg(e), pt: parseFloat(getComputedStyle(e).paddingTop), pb: parseFloat(getComputedStyle(e).paddingBottom) }));
+  const rows = kids.map(e => ({ ds: e.getAttribute('data-section') || '', cls: e.className, id: e.id, bg: bg(e), pt: parseFloat(getComputedStyle(e).paddingTop), pb: parseFloat(getComputedStyle(e).paddingBottom) }));
   if (footer) rows.push({ cls: 'footer', id: '', bg: 'footer', pt: 0, pb: 0 });
   const out = [];
   rows.forEach((r, i) => {
@@ -42,8 +42,13 @@ JS = r'''() => {
     const nextDiff = !next || next.bg !== r.bg;
     // is-overlap pulls the section up over the hero (referral steps): the hero supplies the top space.
     const wantT = /\bis-overlap\b/.test(r.cls) ? 0 : (prev && /c-facts/.test(prev.cls)) ? ysm : (prevDiff ? ymd : ysm);
-    const wantB = nextDiff ? ymd : ysm;
-    if (Math.abs(r.pt - wantT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wantT}`);
+    let wantB = nextDiff ? ymd : ysm;
+    // Education list sections: same-background edges between two edu_ sections are 3/4 y-sm.
+    const edu = x => x && /^edu_/.test(x.ds) && x.ds !== 'edu_head';
+    let wT = wantT;
+    if (!prevDiff && edu(r) && edu(prev) && !/\bis-edge-t\b/.test(r.cls)) wT = ysm * 0.75;
+    if (!nextDiff && edu(r) && edu(next) && !/\bis-edge-b\b/.test(r.cls) && !/\bis-edge-t\b/.test(next.cls)) wantB = ysm * 0.75;
+    if (Math.abs(r.pt - wT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wT}`);
     if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
   });
   // 4. Type system: one eyebrow style, one section heading style.

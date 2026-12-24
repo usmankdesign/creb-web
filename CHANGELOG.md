@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.42.3 — 2026-12-24
+- Education list sections sit closer together (3/4 of `section/y-sm` per same-background edge); `qa_layout.py` checks it.
+
 ## 0.42.2 — 2026-12-24
 - Education *View all* sits on the section heading's baseline.
 
