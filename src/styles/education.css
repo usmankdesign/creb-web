@@ -112,7 +112,7 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 .c-post-layout__main .c-help-article__body h4 { font-family: var(--_co-typography---family--text); font-weight: var(--_co-typography---weight--medium); }
 .c-post-layout__main .c-help-article__body figure { margin-top: var(--_co-spacing---space--24); margin-bottom: var(--_co-spacing---space--24); }
 .c-post-layout__main .c-help-article__body :is(ul, ol) > li + li { margin-top: var(--_co-spacing---space--6); }
-.c-post-layout__main .c-help-article__body .c-table table { width: 100%; min-width: var(--_co-spacing---container--lead); border-collapse: collapse; }
+.c-post-layout__main .c-help-article__body .c-table table { width: 100%; border-collapse: collapse; }
 .c-post-layout__main .c-help-article__body .c-table th { text-align: left; vertical-align: top; }
 .c-post-layout__main .c-help-article__body .c-table td { vertical-align: top; border-bottom: 1px solid var(--_co-theme---border--rule); }
 .c-post-layout__main .c-help-article__body .c-table td:first-child { color: var(--_co-theme---text--primary); }

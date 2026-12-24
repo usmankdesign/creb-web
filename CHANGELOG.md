@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.43.1 — 2026-12-24
+- Article tables fit the column on phones (no forced minimum width); they still scroll when content is wider.
+
 ## 0.43.0 — 2026-12-24
 - `ui/rich-text-clean`: unwraps dead `#` links; migrated tables move into the CO `.c-table` panel with inline styles removed (smoke test covers both).
 - `styles/education.css`: rich text h3/h4/list/figure rhythm, table rows, card rails snap on tablets, 40px touch area for View all.
