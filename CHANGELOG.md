@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.42.2 — 2026-12-24
+- Education *View all* sits on the section heading's baseline.
+
 ## 0.42.1 — 2026-12-24
 - Article aside labels (In this article, Share this article) use `size/label`.
 

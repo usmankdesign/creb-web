@@ -57,8 +57,9 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.3'/%3E%3Cpath d='M8 4.6V8l2.3 1.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ---- Section head action: View all (c-demo__back is-next) centres on the heading ---- */
-.c-section-head.is-action > .c-demo__back { align-self: center; flex: none; }
+/* ---- Section head action: View all (c-demo__back is-next) sits on the heading's baseline ---- */
+.c-section-head.is-action > .c-demo__back { align-self: baseline; flex: none; }
+.c-section-head.is-action:has(> .c-demo__back) > .c-section-head__title { align-self: baseline; }
 
 /* ---- Topic page slider: hide the scrollbar ---- */
 .c-post-slider { scrollbar-width: none; }
