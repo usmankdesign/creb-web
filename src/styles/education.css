@@ -46,6 +46,8 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 
 /* ---- Reading time: clock icon before every [data-creb-read] label ---- */
 [data-creb-read] { display: inline-flex; align-items: center; gap: var(--_co-spacing---space--4); }
+/* After a date and its dot ("Dec 20, 2026 · 8 min read") the clock gets breathing room */
+[data-creb-read]:not(:first-child) { margin-left: var(--_co-spacing---space--6); }
 [data-creb-read]::before {
   content: ""; flex: none; width: var(--_co-spacing---space--14); height: var(--_co-spacing---space--14);
   background-color: currentColor;
@@ -68,6 +70,16 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 .c-post-share .c-help-share__list { margin-top: var(--_co-spacing---space--16); }
 .c-post-share .c-help-share__status { text-align: left; }
 .c-post-share .c-help-share__status:empty { display: none; }
+/* Hero: breadcrumb sits at the top of the copy column, level with the image top;
+   title, summary and date stay centred in the space below it */
+.c-post-hero > .c-page-hero__copy { align-self: stretch; display: flex; flex-direction: column; }
+.c-post-hero > .c-page-hero__copy > .c-breadcrumb { margin-bottom: var(--_co-spacing---space--24); }
+.c-post-hero > .c-page-hero__copy > .c-breadcrumb + * { margin-top: auto; }
+.c-post-hero > .c-page-hero__copy > :last-child { margin-bottom: auto; }
+@media (max-width: 991px) {
+  .c-post-hero > .c-page-hero__copy > .c-breadcrumb + * { margin-top: 0; }
+  .c-post-hero > .c-page-hero__copy > :last-child { margin-bottom: 0; }
+}
 /* Hero title: h2 size with the h4 leading and tracking (long titles stay compact) */
 .c-post-hero .c-page-hero__title { line-height: var(--_co-typography---leading--h4); letter-spacing: var(--_co-typography---tracking--h4); }
 /* Article body (scoped to Education; help articles keep their own rhythm):

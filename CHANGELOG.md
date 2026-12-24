@@ -2,6 +2,10 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.41.0 — 2026-12-24
+- New token `container/article` (760px) for the Education article column.
+- `styles/education.css`: article hero breadcrumb sits level with the image top; space between a date and the reading time.
+
 ## 0.40.0 — 2026-12-24
 - New `ui/menu-dismiss`: Education `details.c-menu` dropdowns close on an outside click, when another menu opens, and on Escape.
 - `styles/education.css`: clock icon before `[data-creb-read]` reading times; article body h2 spacing (`space/32` above, `space/16` to content) and `radius/md` images; hero title leading/tracking; uppercase aside labels; share widget matches the help share rail; View all centres on its heading.
