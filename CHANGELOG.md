@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.41.1 — 2026-12-24
+- Reading time sits on the same baseline as the date beside it, with equal space either side of the dot.
+
 ## 0.41.0 — 2026-12-24
 - New token `container/article` (760px) for the Education article column.
 - `styles/education.css`: article hero breadcrumb sits level with the image top; space between a date and the reading time.
