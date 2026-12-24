@@ -67,7 +67,7 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 /* ---- Article ---- */
 .c-post-aside .c-help-toc__nav { margin-top: var(--_co-spacing---space--16); }
 .c-post-cta .c-way__icon { margin: 0 0 var(--_co-spacing---space--4); border-radius: var(--_co-shape---radius--pill); display: inline-grid; place-items: center; }
-.c-post-aside .c-help-toc__title { text-transform: uppercase; letter-spacing: var(--_co-typography---tracking--caps); }
+.c-post-aside .c-help-toc__title { font-size: var(--_co-typography---size--label); text-transform: uppercase; letter-spacing: var(--_co-typography---tracking--caps); }
 /* Share widget = the help-article share rail: label, icon row, status, left-aligned */
 .c-post-share .c-help-share__list { margin-top: var(--_co-spacing---space--16); }
 .c-post-share .c-help-share__status { text-align: left; }

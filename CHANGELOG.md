@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.42.1 — 2026-12-24
+- Article aside labels (In this article, Share this article) use `size/label`.
+
 ## 0.42.0 — 2026-12-24
 - New `ui/rich-text-clean`: removes blank spacer paragraphs migrated from the old CMS, so the gap between article sections is the designed `space/32`.
 - Article h2 to its content: `space/24`.
