@@ -85,10 +85,11 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 /* Hero title: h2 size with the h4 leading and tracking (long titles stay compact) */
 .c-post-hero .c-page-hero__title { line-height: var(--_co-typography---leading--h4); letter-spacing: var(--_co-typography---tracking--h4); }
 /* Article body (scoped to Education; help articles keep their own rhythm):
-   tighter gap before each h2, more room between an h2 and its content, rounded images */
+   tighter gap before each h2 (blank spacer paragraphs are removed by ui/rich-text-clean),
+   more room between an h2 and its content, rounded images */
 .c-post-layout__main .c-help-article__body h2 { margin-top: var(--_co-spacing---space--32); }
 .c-post-layout__main .c-help-article__body > :first-child { margin-top: 0; }
-.c-post-layout__main .c-help-article__body h2 + * { margin-top: var(--_co-spacing---space--16); }
+.c-post-layout__main .c-help-article__body h2 + * { margin-top: var(--_co-spacing---space--24); }
 .c-post-layout__main .c-help-article__body img { border-radius: var(--_co-shape---radius--md); }
 .c-post-layout__main .c-help-article__body figure { overflow: hidden; border-radius: var(--_co-shape---radius--md); }
 [data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }

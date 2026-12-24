@@ -49,6 +49,7 @@ import { initArticleToc } from './modules/ui/article-toc.js';
 import { initHelpToc } from './modules/ui/help-toc.js';
 import { initShare } from './modules/ui/share.js';
 import { initMenuDismiss } from './modules/ui/menu-dismiss.js';
+import { initRichTextClean } from './modules/ui/rich-text-clean.js';
 import { initHrefOverride } from './modules/ui/href-override.js';
 
 // Calculators
@@ -93,6 +94,7 @@ export var MODULES = [
   ['help-search',     initHelpSearch],
   ['share',           initShare],
   ['menu-dismiss',    initMenuDismiss],
+  ['rich-text-clean', initRichTextClean],
   ['hero-calculator', initHeroCalculator]
 ];
 

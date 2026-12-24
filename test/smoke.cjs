@@ -430,6 +430,13 @@ const FULL_PAGE = `
   }
 
 
+  // Education rich text: blank spacer paragraphs removed (ui/rich-text-clean)
+  {
+    const r = load('<div id="rb" class="c-help-article__body w-richtext"><p>Intro</p><p>\u200d</p><p>&nbsp;</p><p><img src="x.png" alt=""></p><h2>Next</h2></div>', 'https://crebonds.webflow.io/blog/x');
+    assert.strictEqual(r.d.querySelectorAll('#rb > p').length, 2, 'Rich text: blank paragraphs removed, text and image kept');
+    assert.deepStrictEqual(r.errors, [], 'Rich text errors: ' + r.errors.join(' | '));
+  }
+
   // Education menus: outside click, another menu, Escape (ui/menu-dismiss)
   {
     const m = load('<details id="m1" class="c-menu" open><summary id="s1">Topics</summary><div id="p1" class="c-menu__panel"><a href="#">a</a></div></details><details id="m2" class="c-menu"><summary id="s2">Search</summary><div class="c-menu__panel">x</div></details><p id="out">page</p>', 'https://crebonds.webflow.io/blog');
