@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.45.1 — 2026-12-26
+- Removed the one-off `c-holdings__foot` CSS (fine print now uses `c-legal`). QA: fails section fine print without `c-legal` and any `c-arrow-link` that renders differently from the page's first one.
+
 ## 0.45.0 — 2026-12-26
 - Photo panel (`c-photo-frame__card`, spec 3.28.0): sheet shadow and 4:5 phone crop in `styles/bond.css`.
 

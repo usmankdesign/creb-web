@@ -51,6 +51,15 @@ JS = r'''() => {
     if (Math.abs(r.pt - wT) > 1) out.push(`#${r.id || r.cls}: top ${r.pt} want ${wT}`);
     if (Math.abs(r.pb - wantB) > 1) out.push(`#${r.id || r.cls}: bottom ${r.pb} want ${wantB}`);
   });
+  // 5. One fine-print pattern: section-level fine print must be c-legal (centred, capped measure).
+  main.querySelectorAll('section .l-container > p.t-fine, section .l-container > div > p.t-fine').forEach(e => {
+    if (e.closest('.c-card, .c-spec, .c-kpi, .c-join__card, .c-mock, .c-snapshot')) return;
+    if (!e.classList.contains('c-legal')) out.push(`fine print without c-legal: "${e.textContent.trim().slice(0,40)}"`);
+  });
+  // 6. One text-link style: every c-arrow-link renders like the first one on the page.
+  const al = [...main.querySelectorAll('.c-arrow-link')];
+  if (al.length) { const sig = a => { const c = getComputedStyle(a); return [c.fontSize, c.fontWeight, c.fontFamily, c.letterSpacing].join('|'); }; const ref = sig(al[0]);
+    al.forEach(a => { if (sig(a) !== ref) out.push(`c-arrow-link differs: "${a.textContent.trim().slice(0,30)}" ${sig(a)} vs ${ref}`); }); }
   // 4. Type system: one eyebrow style, one section heading style.
   main.querySelectorAll('.t-overline').forEach(e => { if (!e.classList.contains('c-signup__or')) out.push(`eyebrow uses t-overline: "${e.textContent.trim().slice(0,30)}" (use t-eyebrow u-color-accent)`); });
   main.querySelectorAll('.t-eyebrow').forEach(e => { if (!e.classList.contains('u-color-accent')) out.push(`eyebrow without u-color-accent: "${e.textContent.trim().slice(0,30)}"`); });
