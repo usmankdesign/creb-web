@@ -251,3 +251,7 @@ html.is-nav-locked .c-header { z-index: 2001; }
 @media screen and (max-width: 767px) {
   html .c-legal { width: 100%; max-width: none; margin-left: 0; margin-right: 0; text-align: center; text-wrap: pretty; }
 }
+
+/* Section head (spec 3.30.0): the title column owns its rhythm (row-gap). A utility margin on
+   the eyebrow or heading would push the heading below the lead beside it, so it is neutralised. */
+.c-section-head__title > :is(h1, h2, h3, p) { margin-top: 0; }

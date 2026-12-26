@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.46.0 — 2026-12-26
+- Section-head guard: no top margin inside `c-section-head__title` (heading/lead tops align). QA: section-head margin rule, pixel alignment of heading vs lead at 1440, off-system button colours (incl. guide popup and drawer). Spec 3.30.0.
+
 ## 0.45.1 — 2026-12-26
 - Removed the one-off `c-holdings__foot` CSS (fine print now uses `c-legal`). QA: fails section fine print without `c-legal` and any `c-arrow-link` that renders differently from the page's first one.
 

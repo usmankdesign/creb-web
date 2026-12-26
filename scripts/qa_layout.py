@@ -60,6 +60,13 @@ JS = r'''() => {
   const al = [...main.querySelectorAll('.c-arrow-link')];
   if (al.length) { const sig = a => { const c = getComputedStyle(a); return [c.fontSize, c.fontWeight, c.fontFamily, c.letterSpacing].join('|'); }; const ref = sig(al[0]);
     al.forEach(a => { if (sig(a) !== ref) out.push(`c-arrow-link differs: "${a.textContent.trim().slice(0,30)}" ${sig(a)} vs ${ref}`); }); }
+  // 7. Section heads: the title column owns its rhythm, so nothing inside it may add a top margin
+  //    (an extra margin pushes the heading below the right-hand lead).
+  main.querySelectorAll('.c-section-head__title > *').forEach(e => { if (parseFloat(getComputedStyle(e).marginTop) > 0.5) out.push(`margin inside section-head title: "${e.textContent.trim().slice(0,30)}"`); });
+  // 8. One green: buttons use the action tokens only (primary, its hover, ink secondary, white, or none).
+  const okBg = new Set(['rgba(0, 0, 0, 0)', 'rgb(55, 132, 94)', 'rgb(0, 20, 16)', 'rgb(255, 255, 255)']);
+  main.querySelectorAll('.c-button').forEach(e => { const bg = getComputedStyle(e).backgroundColor; if (!okBg.has(bg)) out.push(`button colour off-system: "${e.textContent.trim().slice(0,24)}" ${bg}`); });
+  document.querySelectorAll('.c-guide .c-button, .c-drawer .c-button').forEach(e => { const bg = getComputedStyle(e).backgroundColor; if (!okBg.has(bg)) out.push(`button colour off-system: "${e.textContent.trim().slice(0,24)}" ${bg}`); });
   // 4. Type system: one eyebrow style, one section heading style.
   main.querySelectorAll('.t-overline').forEach(e => { if (!e.classList.contains('c-signup__or')) out.push(`eyebrow uses t-overline: "${e.textContent.trim().slice(0,30)}" (use t-eyebrow u-color-accent)`); });
   main.querySelectorAll('.t-eyebrow').forEach(e => { if (!e.classList.contains('u-color-accent')) out.push(`eyebrow without u-color-accent: "${e.textContent.trim().slice(0,30)}"`); });
@@ -72,6 +79,15 @@ JS = r'''() => {
   return { sw: document.documentElement.scrollWidth, h1: document.querySelectorAll('h1').length, errs: out };
 }'''
 
+def inktop(png):
+    from PIL import Image
+    import io
+    im = Image.open(io.BytesIO(png)).convert('L'); w, h = im.size; px = im.load(); bg = px[w - 1, 0]
+    for y in range(h):
+        for x in range(w):
+            if abs(px[x, y] - bg) > 90: return y
+    return None
+
 fails = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -81,6 +97,18 @@ with sync_playwright() as p:
             pg.goto(BASE + path, wait_until='load'); pg.wait_for_timeout(800)
             r = pg.evaluate(JS)
             errs = list(r['errs'])
+            # 9. Pixel check: heading ink top and the side lead's ink top line up (within 4px) at desktop.
+            if w == 1440:
+                for h in pg.query_selector_all('.c-section-head'):
+                    t = h.query_selector('h1,h2'); l = h.query_selector('.c-section-head__lead')
+                    if not t or not l: continue
+                    tb, lb = t.bounding_box(), l.bounding_box()
+                    if not tb or not lb or abs(tb['x'] - lb['x']) < 5 or tb['height'] == 0: continue
+                    h.scroll_into_view_if_needed(); pg.wait_for_timeout(200); tb, lb = t.bounding_box(), l.bounding_box()
+                    ti = inktop(pg.screenshot(clip={'x': tb['x'], 'y': tb['y'], 'width': min(tb['width'], 300), 'height': tb['height']}))
+                    li = inktop(pg.screenshot(clip={'x': lb['x'], 'y': lb['y'], 'width': min(lb['width'], 300), 'height': lb['height']}))
+                    if ti is not None and li is not None and abs((lb['y'] + li) - (tb['y'] + ti)) > 4:
+                        errs.append(f'heading/lead tops misaligned by {round((lb["y"] + li) - (tb["y"] + ti))}px: "{t.text_content().strip()[:30]}"')
             if r['sw'] != w: errs.append(f'horizontal overflow: {r["sw"]}px')
             if r['h1'] != 1: errs.append(f'{r["h1"]} h1 elements')
             print(f"{'FAIL' if errs else 'ok  '} /{path} @{w}" + ''.join('\n      ' + e for e in errs))
