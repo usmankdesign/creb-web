@@ -113,3 +113,10 @@
   .c-holdings .c-card__media { width: 42%; flex-shrink: 0; }
   .c-holdings .c-card__img { height: 100%; aspect-ratio: auto; }
 }
+
+/* Photo panel (spec 3.28.0): a c-mock app panel over the bottom of a c-photo-frame.
+   Position comes from the Webflow class; repo CSS adds the effect token and the taller phone crop. */
+.c-photo-frame__card { box-shadow: var(--_co-effects---shadow--sheet); }
+@media (max-width: 767px) {
+  .c-photo-frame:has(> .c-photo-frame__card) > .c-photo { aspect-ratio: 4 / 5; }
+}
