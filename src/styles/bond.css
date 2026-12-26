@@ -102,3 +102,14 @@
   padding-top: var(--_co-spacing---space--14);
   padding-bottom: var(--_co-spacing---space--14);
 }
+
+/* Media card (spec 3.27.0). Layout, padding and the chip itself are Webflow classes;
+   repo CSS adds what Webflow can't express: the effect token and descendant layouts. */
+.c-card__stat { box-shadow: var(--_co-effects---shadow--card); }
+.c-holdings__foot > .t-fine { max-width: var(--_co-spacing---container--article); }
+.c-holdings__foot > .c-arrow-link { flex-shrink: 0; }
+@media (max-width: 991px) and (min-width: 768px) {
+  .c-holdings > .c-card.is-media { flex-direction: row; }
+  .c-holdings .c-card__media { width: 42%; flex-shrink: 0; }
+  .c-holdings .c-card__img { height: 100%; aspect-ratio: auto; }
+}

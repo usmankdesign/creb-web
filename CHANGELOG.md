@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.44.0 — 2026-12-26
+- Bond Overview v2: media card (`c-card is-media`, `__media`, `__img`, `__stat`, `__content`, `__meta`) and `c-holdings` grid for the "What we invest in" allocation (spec 3.27.0). Webflow classes carry layout and tokens; `styles/bond.css` adds the chip shadow, the fine-print measure and the horizontal tablet cards.
+
 ## 0.43.1 — 2026-12-24
 - Article tables fit the column on phones (no forced minimum width); they still scroll when content is wider.
 
