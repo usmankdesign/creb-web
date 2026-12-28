@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.47.0 — 2026-12-28
+- Guide panels (spec 3.32.0): timelines inside Education article bodies keep their own grid rhythm (no list margin). Webflow adds the `c-timeline is-3` combo.
+
 ## 0.46.1 — 2026-12-28
 - Education article body: system panels (`c-card`, `l-grid`, `c-spec`, `c-checklist`) get `space/24` before and after, for static guides such as /understanding-your-investment. Spec 3.31.0.
 

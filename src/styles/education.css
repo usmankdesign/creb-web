@@ -123,6 +123,9 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
    get the same space before and after them as figures, so text never touches a panel */
 .c-post-layout__main .c-help-article__body > :is(.c-card, .l-grid, .c-spec, .c-checklist) { margin-top: var(--_co-spacing---space--24); }
 .c-post-layout__main .c-help-article__body > :is(.c-card, .l-grid, .c-spec, .c-checklist) + :not(h2) { margin-top: var(--_co-spacing---space--24); }
+/* Timelines inside an article body: the body's list rhythm (li + li margin) must not
+   shift the timeline grid cells; the timeline's own gap spaces the steps */
+.c-post-layout__main .c-help-article__body .c-timeline > li + li { margin-top: 0; }
 [data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }
 
 @media (prefers-reduced-motion: reduce) {
