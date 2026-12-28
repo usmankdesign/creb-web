@@ -18,6 +18,9 @@ Checks, at 1440 and 390:
      list headings (hub topic rows, Now trending, topic Latest content),
      which use t-h3 (sections with data-section edu_row_* / edu_trending /
      edu_topic_list, or a c-section-head inside a blog-filter list section).
+  10. Education article parity: a page with the article hero has the read-time
+     clock, byline, disclaimer, topic chips, bio, aside CTA icon, template
+     aside labels, Education > topic breadcrumb and Related content.
 Exits 1 on any failure.
 """
 import sys
@@ -67,6 +70,24 @@ JS = r'''() => {
   const okBg = new Set(['rgba(0, 0, 0, 0)', 'rgb(55, 132, 94)', 'rgb(0, 20, 16)', 'rgb(255, 255, 255)']);
   main.querySelectorAll('.c-button').forEach(e => { const bg = getComputedStyle(e).backgroundColor; if (!okBg.has(bg)) out.push(`button colour off-system: "${e.textContent.trim().slice(0,24)}" ${bg}`); });
   document.querySelectorAll('.c-guide .c-button, .c-drawer .c-button').forEach(e => { const bg = getComputedStyle(e).backgroundColor; if (!okBg.has(bg)) out.push(`button colour off-system: "${e.textContent.trim().slice(0,24)}" ${bg}`); });
+  // 10. Education article parity: any page with the article hero (CMS post or static guide)
+  //     carries every part of the article template (DESIGN-SYSTEM.md, Education row).
+  if (document.querySelector('.c-post-hero')) {
+    const need = [
+      ['.c-post-hero .c-help-date [data-creb-read]', 'read time without data-creb-read (clock icon)'],
+      ['.c-post-layout__main > .c-person', 'author byline (c-person) above the body'],
+      ['.c-post-layout__main > .c-help-disclaimer', 'fine print as c-help-disclaimer under the body'],
+      ['.c-post-layout__main > .c-post-topics', 'topic chips (c-post-topics)'],
+      ['.c-post-layout__main > .c-post-bio', 'author bio card (c-post-bio)'],
+      ['.c-post-cta .c-way__icon', 'aside CTA card with its icon'],
+      ['[data-section="edu_article_related"]', 'Related content section'],
+    ];
+    need.forEach(([sel, what]) => { if (!document.querySelector(sel)) out.push(`article template: missing ${what}`); });
+    if (document.querySelector('.c-breadcrumb__current')) out.push('article template: breadcrumb is Education > topic link (no current-page crumb)');
+    const labels = [...document.querySelectorAll('.c-post-aside .c-help-toc__title')].map(e => e.textContent.trim());
+    ['In this article', 'Share this article'].forEach(l => { if (!labels.includes(l)) out.push(`article template: aside label "${l}" missing`); });
+    if (document.querySelector('.c-post-layout__main .c-legal')) out.push('article template: use c-help-disclaimer, not c-legal, in the article column');
+  }
   // 4. Type system: one eyebrow style, one section heading style.
   main.querySelectorAll('.t-overline').forEach(e => { if (!e.classList.contains('c-signup__or')) out.push(`eyebrow uses t-overline: "${e.textContent.trim().slice(0,30)}" (use t-eyebrow u-color-accent)`); });
   main.querySelectorAll('.t-eyebrow').forEach(e => { if (!e.classList.contains('u-color-accent')) out.push(`eyebrow without u-color-accent: "${e.textContent.trim().slice(0,30)}"`); });
