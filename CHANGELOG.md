@@ -2,6 +2,9 @@
 
 All notable changes to creb-web. Semver: major = renamed/removed tokens, minor = new tokens or modules, patch = fixes.
 
+## 0.46.1 — 2026-12-28
+- Education article body: system panels (`c-card`, `l-grid`, `c-spec`, `c-checklist`) get `space/24` before and after, for static guides such as /understanding-your-investment. Spec 3.31.0.
+
 ## 0.46.0 — 2026-12-26
 - Section-head guard: no top margin inside `c-section-head__title` (heading/lead tops align). QA: section-head margin rule, pixel alignment of heading vs lead at 1440, off-system button colours (incl. guide popup and drawer). Spec 3.30.0.
 

@@ -119,6 +119,10 @@ a.c-chip.is-tag:hover { color: var(--_co-theme---text--accent); }
 .c-post-layout__main .c-help-article__body .c-table td + td { font-weight: var(--_co-typography---weight--regular); color: var(--_co-theme---text--secondary); }
 .c-post-layout__main .c-help-article__body ol > li::marker { color: var(--_co-theme---text--accent); font-weight: var(--_co-typography---weight--medium); }
 .c-post-layout__main .c-help-article__body figure { overflow: hidden; border-radius: var(--_co-shape---radius--md); }
+/* Panels inside an article body (static guides: c-card, l-grid of cards, c-spec, c-checklist)
+   get the same space before and after them as figures, so text never touches a panel */
+.c-post-layout__main .c-help-article__body > :is(.c-card, .l-grid, .c-spec, .c-checklist) { margin-top: var(--_co-spacing---space--24); }
+.c-post-layout__main .c-help-article__body > :is(.c-card, .l-grid, .c-spec, .c-checklist) + :not(h2) { margin-top: var(--_co-spacing---space--24); }
 [data-creb="article-toc"] h2[data-creb-toc-target] { scroll-margin-top: var(--_co-spacing---space--96); }
 
 @media (prefers-reduced-motion: reduce) {
